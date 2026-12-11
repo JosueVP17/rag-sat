@@ -1,0 +1,8 @@
+# Python virtual environment (recreated with `uv sync`)
+.venv/
+
+# Python bytecode cache
+__pycache__/
+
+# Generated outputs (recreated by running the scripts)
+data/processed/
