@@ -1,8 +1,8 @@
 """
-chunk.py — Phase 1 (Ingestion), step 2: clean text -> chunks by article.
+chunk_laws.py — Phase 1 (Ingestion), step 2: clean text -> chunks by article.
 
 What it does:
-    1. Reads the clean pages produced by extract.py (data/processed/<ID>.jsonl).
+    1. Reads the clean pages produced by extract_laws.py (data/processed/<ID>.jsonl).
     2. Stops reading where the transitional material begins (transitorios),
        because it repeats article numbers and is rarely useful for
        personas físicas.
@@ -12,11 +12,11 @@ What it does:
        text and into the chunk metadata.
     5. Skips derogated articles ("Artículo 82-Ter. Se deroga.").
     6. Splits articles that are too long into parts, by paragraph.
-    7. Saves every chunk to data/processed/chunks.jsonl.
+    7. Saves every chunk to data/processed/chunks_laws.jsonl.
     8. Prints quality checks so silent mistakes become visible.
 
-Usage (from the project root, after running extract.py):
-    uv run python ingestion/chunk.py
+Usage (from the project root, after running extract_laws.py):
+    uv run python ingestion/chunk_laws.py
 """
 
 import json
@@ -30,7 +30,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 INPUT_DIR = Path("data/processed")
-OUTPUT_PATH = Path("data/processed/chunks.jsonl")
+OUTPUT_PATH = Path("data/processed/chunks_laws.jsonl")
 
 # For each law: the first line (exact, whole line) of the material we
 # exclude. Everything from that line on is ignored.
@@ -409,7 +409,7 @@ def make_chunks(document_id, articles):
         articles (list[dict]): output of split_into_articles().
     Output:
         tuple(list[dict], list[str]):
-            - chunks, in the format saved to chunks.jsonl.
+            - chunks, in the format saved to chunks_laws.jsonl.
             - numbers of the derogated articles that were skipped.
     Example of one chunk:
         {"chunk_id": "LISR-93-0", "document": "LISR", "article": "93",
@@ -520,7 +520,7 @@ def save_jsonl(chunks, output_path):
 
     Input:
         chunks (list[dict]): output of make_chunks() for all laws.
-        output_path (Path): e.g. Path("data/processed/chunks.jsonl").
+        output_path (Path): e.g. Path("data/processed/chunks_laws.jsonl").
     Output:
         None (writes the file).
     """

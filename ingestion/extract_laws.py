@@ -1,5 +1,5 @@
 """
-extract.py — Phase 1 (Ingestion), step 1: PDF -> clean text.
+extract_laws.py — Phase 1 (Ingestion), step 1: PDF -> clean text.
 
 What it does:
     1. Reads each law PDF (CFF and LISR) page by page.
@@ -13,7 +13,7 @@ What it does:
           finds header lines the patterns don't know about).
 
 Usage (from the project root):
-    uv run python ingestion/extract.py
+    uv run python ingestion/extract_laws.py
 
 Note: the RMF is NOT processed here. Its layout (Diario Oficial) is
 different and will get its own cleaner.
