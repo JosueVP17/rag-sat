@@ -14,6 +14,21 @@ data/Ley del ISR.pdf ─┘                              └─> processed/LISR.
 
 RMF (formato Diario Oficial, la estructura va en la fuente)
 data/Resolución Miscelánea Fiscal 2026.pdf ──> ingestion/extract_rmf.py ──> processed/RMF_lines.jsonl ──> ingestion/chunk_rmf.py ──> processed/chunks_rmf.jsonl
+
+EVAL SET (Fase 2)
+processed/chunks_laws.jsonl ─┐
+                             ├──> eval/generate_questions.py ──(usa)──> eval/question_generator.py ──> API OpenAI (gpt-6-luna)
+processed/chunks_rmf.jsonl ──┘              │
+                                            └──> eval/generated_questions.jsonl  (80 preguntas crudas, para revisar a mano)
+                                                        │
+                         eval/review_questions.py (export → revisión en CSV → import)
+                                                        │
+                                            eval/reviewed_questions.jsonl (67) ─┐
+                       eval/handwritten_questions.jsonl (20, escritas a mano) ──┼──> eval/build_eval_set.py ──> eval/eval_set.jsonl (102, CONGELADO)
+                      eval/unanswerable_questions.jsonl (15, sin respuesta) ────┘
+
+processed/chunks_laws.jsonl ──> eval/compare_generators.py ──(usa)──> eval/question_generator.py
+                                            └──> eval/results/generator_comparison.json  (experimento: qué modelo genera)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -232,3 +247,156 @@ CFF 27, LISR 113-E                            [cursiva]  fundamento de ESTA regl
 
 - El Glosario (páginas 1–8, definiciones de siglas como "CFDI" o "RFC") no se incluye todavía.
 - Si el nombre de una regla cruzara de bloque o de página, se cortaría. El chequeo (c) lo detectaría como regla sin nombre o con un nombre raro.
+
+---
+
+## `eval/question_generator.py`: un chunk → una pregunta (piezas reutilizables)
+
+No es un script: es un **módulo** con las piezas que usan `compare_generators.py` y `generate_questions.py`. Así el prompt vive en un solo lugar, y los dos scripts generan exactamente igual.
+
+### Recorrido de los datos
+
+1. **`source_label(chunk)`** arma la fuente estable: `"LISR 113-E"` (ley + artículo) o `"RMF 3.13.1"` (RMF + regla).
+2. **`build_prompt(chunk)`** rellena `PROMPT_TEMPLATE` con la fuente y el texto del chunk.
+3. **`generate_question(client, model, chunk)`** llama a la API de OpenAI en **modo JSON** (la API garantiza que la respuesta es JSON válido) y devuelve:
+   ```json
+   {"question": "...", "answer": "...", "model_requested": "gpt-6-luna",
+    "model_used": "<versión exacta que reporta la API>", "input_tokens": 812, "output_tokens": 64}
+   ```
+4. **`word_overlap(question, chunk_text)`** mide qué fracción de las palabras de la pregunta (de 4 letras o más, con **`words_of`**) también aparece en el chunk. Va de 0 a 1, y más bajo es mejor.
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| Regla 2 del prompt: lenguaje cotidiano, no copiar | Si la pregunta copia palabras del chunk, el retrieval la encuentra fácil y el Recall sale inflado (brecha de vocabulario). |
+| Regla 4 del prompt: pregunta autocontenida | En la primera prueba salió "¿…con **esta opción**?". Un usuario real no pregunta así, y la pregunta filtra la fuente. |
+| Guardar `model_used` | Un alias como `gpt-6-luna` puede apuntar a otra versión en el futuro; así queda registro de cuál generó cada pregunta. |
+| `word_overlap` como métrica | Es un número que detecta preguntas que copian la ley, sin tener que leerlas todas. |
+
+---
+
+## `eval/compare_generators.py`: experimento para elegir el modelo generador
+
+**Entrada:** `chunks_laws.jsonl`. **Salida:** `eval/results/generator_comparison.json`.
+
+1. **`pick_test_chunks`** elige 5 chunks al azar del Título IV de la LISR (semilla 42).
+2. Por cada chunk y cada modelo (`gpt-5.4-mini-2026-03-17` y `gpt-6-luna`) llama a `generate_question` y agrega fuente, overlap y costo (**`cost_usd`**).
+3. Guarda todo e imprime las preguntas lado a lado más un resumen por modelo.
+
+**Resultado:** se eligió **gpt-6-luna**. Es más concisa, cumplió la regla de autocontenida en 5 de 5 casos (mini falló 1) y cuesta ~6 veces menos ($0.0012 contra $0.0066 por 5 preguntas). Riesgo: su precio es un estimado sin verificar y no tiene versión fechada. Por eso se guarda `model_used`, y el eval final se congela en un archivo.
+
+---
+
+## `eval/generate_questions.py`: chunks → 80 preguntas generadas
+
+**Entrada:** `chunks_laws.jsonl` + `chunks_rmf.jsonl`.
+**Salida:** `eval/generated_questions.jsonl`, una pregunta por línea:
+
+```json
+{"id": "gen-001", "question": "¿Cuánto me retienen si mi patrón me paga horas extra?",
+ "answer": "...", "sources": ["LISR 93"], "topic": "salarios", "answerable": true,
+ "origin": "generated", "chunk_id": "LISR-93-0", "model_used": "...", "word_overlap": 0.25}
+```
+
+### Recorrido de los datos dentro del archivo
+
+1. **`main()`** revisa si el archivo de salida ya existe. Si existe, se detiene (ver decisiones).
+2. **`load_chunks`** lee los dos archivos de chunks y los junta en una sola lista (laws + RMF).
+3. **`pick_chunks_per_topic(chunks, TOPICS, SEED)`** hace el **muestreo estratificado**:
+   - Recorre `TOPICS` en orden. Cada tema tiene `name`, `quota` y `filters`.
+   - **`chunks_of_topic`** junta los chunks del tema: un chunk entra si cumple **cualquiera** de sus filtros.
+   - **`matches_filter`** revisa **un** filtro: cada campo debe *empezar con* el texto esperado, o estar vacío si el valor esperado es `None`.
+   - Si el tema tiene menos chunks que su cuota, lanza `ValueError` (fail loud).
+   - `generator.sample(candidates, quota)` elige `quota` chunks **sin repetir**, con un solo generador `random.Random(SEED)` para todos los temas.
+   - Devuelve una lista de pares `(nombre del tema, chunk)`.
+4. Por cada par llama a **`generate_question`** (de `question_generator.py`) y arma el registro con fuente estable, tema, `answerable: true` y datos de trazabilidad (`origin`, `chunk_id`, `model_used`, `word_overlap`).
+5. Escribe el `.jsonl` e imprime los tokens, el costo estimado y el overlap promedio.
+
+### Reparto (cuotas en `TOPICS`)
+
+| Fuente | Temas y cuotas | Total |
+|---|---|---|
+| LISR Título IV | salarios 7, act. empresariales 7, RESICO 6, plataformas 4, arrendamiento 5, venta de bienes 6, generales + deducciones + declaración anual 9, intereses/premios/dividendos 4, demás ingresos 2 | 50 |
+| RMF (cap. 3.11–3.17, 3.22) | generales PF 3, salarios 2, RESICO 5, arrendamiento 2, venta 2, intereses 1, declaración anual 4, demás ingresos 1 | 20 |
+| CFF | Título II derechos y obligaciones 6, medios electrónicos (e.firma, buzón) 2, infracciones (multas) 2 | 10 |
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| Cuotas por **relevancia**, no proporcionales a los chunks | El eval debe parecerse al usuario real. Al proporcional lo dominaría la RMF, con temas de personas morales y extranjeros. |
+| Temas tomados de títulos y capítulos de la ley | Es un criterio externo y objetivo: lo definió el legislador, no nosotros. Reduce el sesgo al elegir. |
+| Cuotas escritas en el código | Quedan versionadas y cualquiera puede auditarlas. |
+| Prefijo con nombre ("CAPÍTULO I DE LOS INGRESOS POR SALARIOS") | `"CAPÍTULO I"` solo también coincidiría con II, III, IV… |
+| Error si cuota > chunks | Bajar la cuota sin avisar cambia la distribución sin que nadie lo note. Dos preguntas del mismo chunk pesan doble. Pasó con salarios (7 chunks, cuota 8), y se ajustó a mano. |
+| No sobrescribir la salida | Las preguntas se revisan a mano y el LLM no es determinista: correr de nuevo daría preguntas distintas y borraría la revisión. |
+| `sources` como lista | Algunas preguntas tendrán más de una fuente válida (ley + regla RMF). |
+
+### Limitaciones conocidas
+
+- En salarios, RESICO, plataformas y arrendamiento la cuota es igual al total de chunks, así que ahí la semilla no elige nada: se usan todos.
+- Cambiar una cuota cambia también los chunks elegidos en los temas **siguientes**, porque comparten el generador. No importa, porque el resultado se congela en un archivo.
+- Una pregunta generada tiene **una sola** fuente (su chunk). Si la respuesta también está en otro artículo, hay que agregarlo en la revisión.
+
+---
+
+## `eval/review_questions.py`: revisión humana (JSONL ↔ CSV)
+
+```
+generated_questions.jsonl ──(export)──> review/questions_review.csv ──(Excel: tú revisas)──> (import) ──> reviewed_questions.jsonl
+```
+
+1. **`export`** (**`export_review_csv`**): por cada pregunta escribe una fila con id, tema, fuentes, overlap, pregunta, respuesta y el **texto del chunk** (con **`load_chunk_texts`**), para verificar la respuesta sin abrir la ley. Las columnas `decision`, `extra_sources` y `notes` quedan vacías.
+2. Tú llenas `decision` (aceptar / corregir / descartar) y, si aplica, corriges la pregunta o respuesta y agregas fuentes en `extra_sources` ("LISR 93; RMF 3.11.2").
+3. **`import`** (**`import_review_csv`**):
+   - **`validate_row`** revisa cada fila: decisión válida, fuentes con formato `LEY id`, nada vacío.
+   - Si hay **cualquier** problema, no escribe nada y los lista todos (fail loud).
+   - Si todo es válido, parte del registro original, aplica los cambios, suma las fuentes extra (**`split_sources`**), agrega `review` y `review_notes`, y omite las descartadas.
+
+| Decisión | Por qué |
+|---|---|
+| CSV con `utf-8-sig` | Excel necesita esa marca (BOM) para mostrar acentos. |
+| `generated_questions.jsonl` nunca se modifica | Queda la salida cruda del LLM para comparar contra la revisión. |
+| No sobrescribir el CSV al exportar | El CSV contiene tu trabajo de revisión. |
+| Todo o nada al importar | Un archivo revisado a medias nunca debe convertirse en eval set. |
+| CSV temporal (en `.gitignore`, se borró tras importar) | Es 90% copia del texto de los chunks. Las decisiones quedan en `reviewed_questions.jsonl` y los motivos en `review/revision_claude.md`. |
+
+---
+
+## `eval/build_eval_set.py`: 3 archivos → `eval_set.jsonl` (congelado)
+
+**Entrada:** `reviewed_questions.jsonl` (67), `handwritten_questions.jsonl` (20) y `unanswerable_questions.jsonl` (15).
+**Salida:** `eval/eval_set.jsonl`, con 102 preguntas. Es el archivo contra el que se mide **todo** desde la Fase 3.
+
+1. **`load_jsonl`** lee y junta los tres archivos.
+2. **`corpus_sources`** arma el conjunto de fuentes que existen en el corpus ("LISR 93", "RMF 3.13.7"…).
+3. **`check_question`** revisa cada pregunta:
+   - Que tenga los campos obligatorios.
+   - Si tiene respuesta: que tenga texto de respuesta y fuentes.
+   - Si no tiene respuesta: que **no** tenga fuentes.
+   - Que cada fuente (y cada `trap_sources`) tenga el formato correcto y **exista en el corpus**.
+4. **`main`** busca además ids y textos duplicados. Si hay cualquier problema no escribe nada (fail loud). Si todo pasa, escribe el archivo y un resumen.
+
+### Tipos de pregunta en el eval set
+
+| Origen | Cantidad | Campos propios |
+|---|---|---|
+| `generated` (gen-…) | 67 | `chunk_id`, `model_used`, `word_overlap`, `review` |
+| `handwritten` con respuesta (hw-…) | 20 | respuesta y fuente propuestas por Claude desde el corpus |
+| `handwritten` sin respuesta (na-…) | 15 | `answerable: false`, `type` (fuera_del_corpus / casi_respuesta), `trap_sources` |
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| Chequear que la fuente exista en el corpus | Una fuente mal escrita nunca se puede recuperar, así que el Recall la contaría como fallo para siempre. |
+| Regex de fuente que acepta espacio ("CFF 17-H Bis") | El primer chequeo rechazó "17-H Bis", que es una fuente real. |
+| `trap_sources` en las casi-respuesta | Permite diagnosticar si falló el retrieval (trajo la trampa) o la generación (usó la memoria). |
+| Archivo congelado en git, sin LLM | Las mejoras se comparan contra el mismo conjunto. Si cambia, git lo muestra. |
+
+### Limitaciones conocidas
+
+- La revisión de las 80 generadas la hizo otro Claude y el usuario la aceptó sin revisión propia; está anotado en `review_notes`.
+- Las respuestas de las 20 preguntas escritas a mano las propuso Claude desde el corpus.
+- El corpus dice "salario mínimo" donde hoy aplica la UMA. El eval sigue al corpus.

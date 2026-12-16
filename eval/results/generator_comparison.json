@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Si me perdonaron una deuda de mi negocio, ¿tengo que contar eso como ingreso para pagar impuestos?",
+    "answer": "Sí. Si la deuda se perdonó por una persona que no es una institución del sistema financiero, se acumula el monto total perdonado como ingreso; si fue por una institución del sistema financiero, solo se acumula la diferencia que resulte en los términos que señala el texto.",
+    "model_requested": "gpt-5.4-mini-2026-03-17",
+    "model_used": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 1147,
+    "output_tokens": 93,
+    "source": "LISR 101",
+    "chunk_id": "LISR-101-0",
+    "word_overlap": 0.5,
+    "cost_usd": 0.00127875
+  },
+  {
+    "question": "Trabajo por mi cuenta y un cliente me da dinero para pagar gastos por él. ¿Ese dinero cuenta como ingreso mío si los comprobantes salen a mi nombre?",
+    "answer": "Sí. Solo se exceptúa cuando los comprobantes se expiden a nombre de la persona por quien se hacen los gastos.",
+    "model_requested": "gpt-6-luna",
+    "model_used": "gpt-6-luna",
+    "input_tokens": 1147,
+    "output_tokens": 207,
+    "source": "LISR 101",
+    "chunk_id": "LISR-101-0",
+    "word_overlap": 0.67,
+    "cost_usd": 0.0002182
+  },
+  {
+    "question": "Si yo trabajo y me pagan horas extra, ¿tengo que pagar impuesto por todo ese dinero o hay una parte que no paga?",
+    "answer": "Si no eres trabajador que gana el salario mínimo, solo no pagas impuesto por el 50% de las horas extra o del trabajo en día de descanso, siempre que no rebasen lo que marca la ley laboral. Esa exención no puede ser mayor al equivalente de cinco veces el salario mínimo general de tu zona por cada semana.",
+    "model_requested": "gpt-5.4-mini-2026-03-17",
+    "model_used": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 1828,
+    "output_tokens": 108,
+    "source": "LISR 93",
+    "chunk_id": "LISR-93-0",
+    "word_overlap": 0.18,
+    "cost_usd": 0.001857
+  },
+  {
+    "question": "Si mi patrón me da dinero para un viaje de trabajo y lo gasto en ese viaje, ¿tengo que pagar ISR si tengo los comprobantes fiscales?",
+    "answer": "No, esos viáticos están exentos de ISR si se gastaron efectivamente al servicio de tu patrón y lo compruebas con los comprobantes fiscales correspondientes.",
+    "model_requested": "gpt-6-luna",
+    "model_used": "gpt-6-luna",
+    "input_tokens": 1828,
+    "output_tokens": 207,
+    "source": "LISR 93",
+    "chunk_id": "LISR-93-0",
+    "word_overlap": 0.5,
+    "cost_usd": 0.0002863
+  },
+  {
+    "question": "Si rento una parte de mi casa y yo también uso otro cuarto gratis, ¿puedo meter a la deducción la parte del predial y de los gastos que corresponde a ese cuarto que yo uso?",
+    "answer": "No. Cuando el dueño ocupa una parte del inmueble o lo presta gratis, no puede deducir la parte proporcional de los gastos, del predial ni de las contribuciones de obras públicas que correspondan a esa parte.",
+    "model_requested": "gpt-5.4-mini-2026-03-17",
+    "model_used": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 940,
+    "output_tokens": 101,
+    "source": "LISR 115",
+    "chunk_id": "LISR-115-0",
+    "word_overlap": 0.23,
+    "cost_usd": 0.0011595
+  },
+  {
+    "question": "Si rento una casa, ¿puedo usar el 35% de lo que recibo como deducción y también descontar el predial que pagué?",
+    "answer": "Sí. Puedes elegir deducir el 35% de tus ingresos por renta y, además, el predial correspondiente al año o al periodo en que recibiste esos ingresos.",
+    "model_requested": "gpt-6-luna",
+    "model_used": "gpt-6-luna",
+    "input_tokens": 940,
+    "output_tokens": 234,
+    "source": "LISR 115",
+    "chunk_id": "LISR-115-0",
+    "word_overlap": 0.18,
+    "cost_usd": 0.000211
+  },
+  {
+    "question": "Si quiero pagar mi impuesto sobre la renta en RESICO, ¿qué tengo que cumplir para poder entrar, por ejemplo si volví a trabajar después de parar un tiempo?",
+    "answer": "Debo estar activo en el RFC, estar al corriente con mis obligaciones fiscales y no aparecer en la lista publicada por el SAT. Si reanudé actividades, además mis ingresos del año anterior comprobados con facturas no deben haber pasado de 3 millones 500 mil pesos.",
+    "model_requested": "gpt-5.4-mini-2026-03-17",
+    "model_used": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 408,
+    "output_tokens": 103,
+    "source": "LISR 113-H",
+    "chunk_id": "LISR-113-H-0",
+    "word_overlap": 0.29,
+    "cost_usd": 0.0007695
+  },
+  {
+    "question": "¿Qué necesito cumplir para pagar mis impuestos en RESICO?",
+    "answer": "Debo estar activo en el RFC, al corriente con mis obligaciones fiscales y no aparecer en la lista del SAT por emitir comprobantes de operaciones inexistentes. Si estoy reanudando actividades, mis ingresos comprobados del año anterior no deben haber superado $3,500,000.",
+    "model_requested": "gpt-6-luna",
+    "model_used": "gpt-6-luna",
+    "input_tokens": 408,
+    "output_tokens": 256,
+    "source": "LISR 113-H",
+    "chunk_id": "LISR-113-H-0",
+    "word_overlap": 0.33,
+    "cost_usd": 0.0001688
+  },
+  {
+    "question": "Si yo trabajo por mi cuenta o rento un bien y el año pasado gané menos de 3 millones 500 mil pesos, ¿puedo pagar el impuesto con este esquema de pagos mensuales?",
+    "answer": "Sí, siempre que solo realices actividades empresariales, profesionales o de renta de bienes, y que tus ingresos del ejercicio inmediato anterior no hayan excedido de 3 millones 500 mil pesos. Si empiezas actividades, también puedes optar por este esquema si estimas que no vas a rebasar ese límite.",
+    "model_requested": "gpt-5.4-mini-2026-03-17",
+    "model_used": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 1373,
+    "output_tokens": 117,
+    "source": "LISR 113-E",
+    "chunk_id": "LISR-113-E-0",
+    "word_overlap": 0.44,
+    "cost_usd": 0.00155625
+  },
+  {
+    "question": "Estoy en RESICO como persona física y este mes cobré $40,000 por mis servicios, sin contar el IVA y con factura. ¿Qué porcentaje uso para calcular el impuesto y puedo restar mis gastos?",
+    "answer": "Te corresponde la tasa de 1.10%. No puedes restar gastos para calcular ese pago.",
+    "model_requested": "gpt-6-luna",
+    "model_used": "gpt-6-luna",
+    "input_tokens": 1373,
+    "output_tokens": 361,
+    "source": "LISR 113-E",
+    "chunk_id": "LISR-113-E-0",
+    "word_overlap": 0.18,
+    "cost_usd": 0.0003178
+  }
+]

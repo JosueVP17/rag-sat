@@ -4,5 +4,12 @@
 # Python bytecode cache
 __pycache__/
 
+# Secrets (API keys). NEVER commit this file.
+.env
+
 # Generated outputs (recreated by running the scripts)
 data/processed/
+
+# Temporary review spreadsheet (export -> edit -> import). Its decisions end
+# up in eval/reviewed_questions.jsonl, which IS committed.
+eval/review/*.csv
