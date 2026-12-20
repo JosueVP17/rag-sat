@@ -1,0 +1,210 @@
+"""
+evaluate_retrieval.py — Phase 3 (Baseline): measure retrieval alone (Recall@k).
+
+For every ANSWERABLE question of the eval set:
+    1. Embed the question (same model as the index).
+    2. Retrieve the top-k chunks with search().
+    3. Turn them into stable sources ("LISR 93") and compare with the
+       question's expected "sources".
+
+Metrics:
+    Recall@k "any" (main):      hit if AT LEAST ONE expected source is in the top-k.
+    Recall@k "all" (secondary): hit only if EVERY expected source is in the top-k.
+                                Catches cases like gen-015 (needs LISR 113-F AND RMF 3.13.7).
+Reported overall and by origin (generated vs handwritten): generated
+questions borrow words from their chunk, so they tend to look easier.
+
+Unanswerable questions are skipped: they have no source. They are measured
+with abstention in step 2 (generation).
+
+Output: eval/results/retrieval_baseline.json (config + metrics + every question).
+
+Usage (from the project root, after build_index.py):
+    uv run python retrieval/evaluate_retrieval.py
+"""
+
+import json
+from datetime import date
+from pathlib import Path
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from search import embed_questions, load_index, search, source_label
+
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
+EVAL_SET_PATH = Path("eval/eval_set.jsonl")
+OUTPUT_PATH = Path("eval/results/retrieval_baseline.json")
+
+K = 5  # top-k chunks retrieved per question (Recall@5)
+
+
+# ---------------------------------------------------------------------------
+# Functions
+# ---------------------------------------------------------------------------
+
+def load_answerable_questions(path):
+    """
+    Reads the eval set and keeps only the questions that have an answer.
+
+    Input:
+        path (Path): eval_set.jsonl.
+    Output:
+        list[dict]: answerable questions.
+    Example:
+        >>> len(load_answerable_questions(EVAL_SET_PATH))
+        87
+    """
+    questions = []
+    with open(path, encoding="utf-8") as file:
+        for raw_record in file:
+            question = json.loads(raw_record)
+            if question["answerable"]:
+                questions.append(question)
+    return questions
+
+
+def score_question(expected_sources, retrieved_sources):
+    """
+    Decides if one question is a hit under both definitions.
+
+    Input:
+        expected_sources (list[str]): the question's "sources".
+        retrieved_sources (list[str]): sources of the top-k chunks (may repeat:
+            two chunks of the same long article give the same source).
+    Output:
+        tuple[bool, bool]: (hit_any, hit_all).
+    Example:
+        >>> score_question(["LISR 113-F", "RMF 3.13.7"], ["LISR 113-F", "LISR 113-E"])
+        (True, False)
+    """
+    found = []
+    for source in expected_sources:
+        if source in retrieved_sources:
+            found.append(source)
+
+    hit_any = len(found) >= 1
+    hit_all = len(found) == len(expected_sources)
+    return hit_any, hit_all
+
+
+def recall(results, hit_field):
+    """
+    Fraction of questions that are a hit.
+
+    Input:
+        results (list[dict]): per-question results (each has "hit_any" and "hit_all").
+        hit_field (str): "hit_any" or "hit_all".
+    Output:
+        float: from 0.0 to 1.0; 0.0 if there are no results.
+    Example:
+        >>> recall([{"hit_any": True}, {"hit_any": False}], "hit_any")
+        0.5
+    """
+    if not results:
+        return 0.0
+    hits = 0
+    for result in results:
+        if result[hit_field]:
+            hits += 1
+    return hits / len(results)
+
+
+def summarize(results):
+    """
+    Computes both recalls for a group of questions.
+
+    Input:
+        results (list[dict]): per-question results.
+    Output:
+        dict: {"questions": n, "recall_any": float, "recall_all": float}.
+    Example:
+        >>> summarize([{"hit_any": True, "hit_all": False}])
+        {'questions': 1, 'recall_any': 1.0, 'recall_all': 0.0}
+    """
+    return {
+        "questions": len(results),
+        "recall_any": round(recall(results, "hit_any"), 3),
+        "recall_all": round(recall(results, "hit_all"), 3),
+    }
+
+
+def main():
+    """
+    Runs the retrieval eval, prints the metrics and saves everything.
+
+    Input: none (uses the configuration above).
+    Output: none (writes OUTPUT_PATH).
+    """
+    matrix, chunks, index_info = load_index()
+    questions = load_answerable_questions(EVAL_SET_PATH)
+    print(f"{len(questions)} answerable questions, index with {len(chunks)} chunks ({index_info['model_requested']})")
+
+    load_dotenv()
+    client = OpenAI()
+    # The questions MUST use the same model as the chunks.
+    question_vectors = embed_questions(client, index_info["model_requested"],
+                                       [question["question"] for question in questions])
+
+    results = []
+    for question, question_vector in zip(questions, question_vectors):
+        top_chunks = search(question_vector, matrix, chunks, K)
+        retrieved_sources = [source_label(chunk) for chunk, score in top_chunks]
+        hit_any, hit_all = score_question(question["sources"], retrieved_sources)
+
+        results.append({
+            "id": question["id"],
+            "origin": question["origin"],
+            "topic": question["topic"],
+            "question": question["question"],
+            "expected_sources": question["sources"],
+            "retrieved": [
+                {"chunk_id": chunk["chunk_id"], "source": source_label(chunk), "score": round(score, 4)}
+                for chunk, score in top_chunks
+            ],
+            "hit_any": hit_any,
+            "hit_all": hit_all,
+        })
+
+    # Metrics overall and by origin.
+    metrics = {"overall": summarize(results)}
+    for origin in ["generated", "handwritten"]:
+        origin_results = [result for result in results if result["origin"] == origin]
+        metrics[origin] = summarize(origin_results)
+
+    output = {
+        "config": {
+            "k": K,
+            "embedding_model": index_info["model_requested"],
+            "embedding_model_used": index_info["model_used"],
+            "embedded_text": index_info["embedded_text"],
+            "search": "exact (cosine, numpy)",
+            "eval_set": str(EVAL_SET_PATH),
+            "date": date.today().isoformat(),
+        },
+        "metrics": metrics,
+        "questions": results,
+    }
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
+        json.dump(output, file, ensure_ascii=False, indent=2)
+
+    print(f"\nRecall@{K}            any     all   (questions)")
+    for group, values in metrics.items():
+        print(f"  {group:<12}      {values['recall_any']:.3f}   {values['recall_all']:.3f}   ({values['questions']})")
+
+    misses = [result for result in results if not result["hit_any"]]
+    print(f"\nMisses (no expected source in top-{K}): {len(misses)}")
+    for result in misses:
+        retrieved = ", ".join(item["source"] for item in result["retrieved"])
+        print(f"  {result['id']} expected {result['expected_sources']} got [{retrieved}]")
+
+    print(f"\nSaved -> {OUTPUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()

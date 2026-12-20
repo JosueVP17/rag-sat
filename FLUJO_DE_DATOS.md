@@ -29,6 +29,13 @@ processed/chunks_rmf.jsonl ──┘              │
 
 processed/chunks_laws.jsonl ──> eval/compare_generators.py ──(usa)──> eval/question_generator.py
                                             └──> eval/results/generator_comparison.json  (experimento: qué modelo genera)
+
+RETRIEVAL (Fase 3)
+processed/chunks_laws.jsonl ─┐
+                             ├──> retrieval/build_index.py ──> API OpenAI (text-embedding-3-small)
+processed/chunks_rmf.jsonl ──┘              └──> processed/index/ (embeddings.npy + chunks.jsonl + index_info.json)
+                                                        │
+eval/eval_set.jsonl ──> retrieval/evaluate_retrieval.py ──(usa)──> retrieval/search.py ──> eval/results/retrieval_baseline.json
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -400,3 +407,69 @@ generated_questions.jsonl ──(export)──> review/questions_review.csv ─�
 - La revisión de las 80 generadas la hizo otro Claude y el usuario la aceptó sin revisión propia; está anotado en `review_notes`.
 - Las respuestas de las 20 preguntas escritas a mano las propuso Claude desde el corpus.
 - El corpus dice "salario mínimo" donde hoy aplica la UMA. El eval sigue al corpus.
+
+---
+
+## `retrieval/build_index.py`: chunks → embeddings (indexado)
+
+**Entrada:** `chunks_laws.jsonl` + `chunks_rmf.jsonl` (1,860 chunks).
+**Salida:** `data/processed/index/`:
+- `embeddings.npy`: la matriz de 1,860 × 1,536 (una fila por chunk), en float32 (11 MB).
+- `chunks.jsonl`: los chunks **en el mismo orden** que las filas. El orden es el único vínculo entre los dos archivos.
+- `index_info.json`: modelo pedido y usado, tamaño, tokens, costo, qué texto se embebió y la fecha.
+
+1. **`load_chunks`** junta las leyes y la RMF, conservando el orden.
+2. **`embed_texts`** manda los textos a la API en lotes de 100 (19 llamadas) y junta los vectores, el modelo usado y los tokens.
+3. **`main`** convierte a una matriz NumPy y escribe los tres archivos juntos.
+
+**Resultado:** 1,055,321 tokens reales, $0.02. El estimado de caracteres ÷ 4 daba 1,021,829, así que se quedaba ~3% corto.
+
+---
+
+## `retrieval/search.py`: pregunta → top-k chunks (módulo)
+
+1. **`load_index`** lee los tres archivos. Si el número de vectores no coincide con el de chunks, falla (fail loud). Después normaliza las filas.
+2. **`normalize_rows`** escala cada vector a largo 1. Así el coseno es un simple producto punto, y comparar una pregunta contra los 1,860 chunks es **una multiplicación de matriz**: `matrix @ vector`.
+3. **`embed_questions`** calcula el embedding de las preguntas con **el mismo modelo** del índice.
+4. **`search`** calcula las similitudes, ordena con `argsort` y devuelve los k mejores `(chunk, score)`.
+5. **`source_label`** convierte un chunk a su fuente estable ("LISR 93"), con el mismo formato que el eval.
+
+---
+
+## `retrieval/evaluate_retrieval.py`: Recall@5 del baseline
+
+**Entrada:** `eval_set.jsonl` (solo las 87 preguntas con respuesta) + el índice.
+**Salida:** `eval/results/retrieval_baseline.json`, con la config, las métricas y el top-5 de cada pregunta.
+
+1. Calcula el embedding de las 87 preguntas en una sola llamada.
+2. Por cada pregunta: `search` (top-5) → fuentes → **`score_question`**, que da dos aciertos:
+   - **any**: al menos una fuente esperada está en el top-5 (métrica principal).
+   - **all**: todas las fuentes esperadas están en el top-5. Atrapa casos como gen-015, que necesita la LISR y la RMF.
+3. **`summarize`** calcula las métricas global y **por origen**.
+4. Imprime la tabla y los fallos.
+
+### Resultado del baseline
+
+| | any | all | preguntas |
+|---|---|---|---|
+| global | 63.2% | 54.0% | 87 |
+| generadas | 70.1% | 59.7% | 67 |
+| escritas a mano | **40.0%** | 35.0% | 20 |
+
+- Las generadas salen ~30 puntos más fáciles, porque copian vocabulario del chunk. El número realista es el de las escritas a mano.
+- 31 de los 32 fallos esperaban un artículo de **ley**, y el 69% del top-5 en esos fallos son reglas RMF. La RMF es el 67% del corpus y trata los mismos temas que la ley.
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| `text-embedding-3-small` | Baseline simple; `large` queda como mejora de la Fase 4. OpenAI y no local: el deploy es ligero. |
+| NumPy y búsqueda exacta | Con 1,860 vectores toma milisegundos y la matemática queda a la vista. |
+| Embeber solo el texto | Los headings en el embedding son un experimento de la Fase 4. |
+| Recall any + all, y por origen | "any" solo es optimista con preguntas multi-fuente; el promedio global esconde la diferencia entre generadas y reales. |
+| `search()` aislada | Para cambiar a híbrido o a una base vectorial solo cambia esa función. |
+
+### Limitaciones conocidas
+
+- El índice está en `data/processed/` (ignorado por git). Se regenera con `build_index.py` por ~$0.02.
+- Con 20 preguntas escritas a mano, cada una vale 5 puntos de su Recall.
