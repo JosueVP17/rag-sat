@@ -36,6 +36,11 @@ processed/chunks_laws.jsonl ─┐
 processed/chunks_rmf.jsonl ──┘              └──> processed/index/ (embeddings.npy + chunks.jsonl + index_info.json)
                                                         │
 eval/eval_set.jsonl ──> retrieval/evaluate_retrieval.py ──(usa)──> retrieval/search.py ──> eval/results/retrieval_baseline.json
+
+GENERACIÓN (Fase 3)
+eval/eval_set.jsonl ──> generation/generate_answers.py ──(usa)──> retrieval/search.py (top-5)
+                                    ├──> API OpenAI (gpt-6-luna, modo JSON)
+                                    └──> eval/results/generated_answers.jsonl (102 respuestas, SIN calificar)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -473,3 +478,62 @@ generated_questions.jsonl ──(export)──> review/questions_review.csv ─�
 
 - El índice está en `data/processed/` (ignorado por git). Se regenera con `build_index.py` por ~$0.02.
 - Con 20 preguntas escritas a mano, cada una vale 5 puntos de su Recall.
+
+---
+
+## `generation/generate_answers.py`: pregunta → top-5 → respuesta con citas
+
+**Entrada:** `eval_set.jsonl` (las **102** preguntas, con y sin respuesta) + el índice.
+**Salida:** `eval/results/generated_answers.jsonl`, una línea por pregunta:
+
+```json
+{"id": "hw-006", "answerable": true, "expected_sources": ["LISR 150", "RMF 3.13.7"],
+ "retrieved": [{"source": "LISR 150", "score": 0.6}, "..."],
+ "answer": "...", "citations": ["LISR 150", "LISR 113-F"], "abstained": false,
+ "model_used": "gpt-6-luna", "input_tokens": 2900, "output_tokens": 120, "cost_usd": 0.0003,
+ "retrieval_seconds": 0.4, "generation_seconds": 1.8, "latency_seconds": 2.2}
+```
+
+### Recorrido de los datos
+
+1. **`main`** se niega a sobrescribir el archivo de salida, carga el índice (`load_index` de `search.py`) y el eval set (`load_eval_set`).
+2. Por cada pregunta:
+   - **Retrieval cronometrado:** un embedding por pregunta + `search` (top-5). Así la latencia es la que sentiría un usuario real.
+   - **`build_messages`** arma dos mensajes: `system` con las reglas (`SYSTEM_PROMPT`) y `user` con los fragmentos y la pregunta. **`format_context`** pone cada chunk con su etiqueta entre corchetes (`[LISR 113-E]`), el mismo formato de fuente que el eval set.
+   - **`generate_answer`** llama a la API en modo JSON, cronometra y revisa que vengan `answer`, `citations` y `abstained` (fail loud).
+   - **`cost_usd`** calcula el costo con los tokens reales.
+3. Escribe todo **al final** (todo o nada).
+
+`generation/` importa `search.py` agregando `retrieval/` a `sys.path`, porque Python solo busca módulos en la carpeta del script que corre.
+
+### Reglas del prompt (`SYSTEM_PROMPT`)
+
+1. Usar solo información **explícita** en los fragmentos, no conocimiento propio.
+2. Abstención **estricta**: si no está explícito → `abstained: true`, sin citas.
+3. Citar solo etiquetas que aparecen entre corchetes.
+4. Mencionar si un fragmento cambia o exceptúa a otro (caso gen-015: RMF 3.13.7 vs LISR 113-F).
+5. Español sencillo, máximo 4 oraciones.
+
+### Resultado (primera corrida, antes del juez)
+
+- 102 respuestas, **$0.036**, latencia mediana **2.2 s** (máx. 7.0 s).
+- **Abstención correcta:** 14/15 (falló na-010, que respondió con trampas de CFF y RMF).
+- **Abstención falsa:** 27/87 (31%). En **26 de 27** el chunk correcto no estaba en el top-5, así que el "no sé" era lo correcto: el cuello de botella es el **retrieval**.
+- **Citas fuera del contexto:** 0.
+- 6 preguntas respondieron **sin** la fuente correcta en el top-5: sospechosas de memoria o alucinación (las revisa el juez).
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| `gpt-6-luna` | Barato y conciso para el baseline; el modelo es una variable a medir en la Fase 4. |
+| Salida JSON | Las métricas (citas, abstención) se calculan con código, sin regex. |
+| Abstención estricta | En lo fiscal, responder sin evidencia es peor que decir "no sé". |
+| Generar y juzgar en scripts separados | Se puede re-juzgar sin pagar ni cambiar las respuestas. |
+| Las 102 preguntas | Las 15 sin respuesta son las que miden la abstención. |
+
+### Limitaciones conocidas
+
+- Sin `temperature` ni `seed`: dos corridas pueden dar respuestas distintas. Por eso se guardan y se juzga el archivo.
+- `gpt-6-luna` no tiene versión con fecha y su precio es un estimado no verificado.
+- La regla 3 solo **pide** citas válidas: se verifican con código en el juez. Tampoco garantiza **fidelidad** (que la cita respalde lo afirmado).
