@@ -23,13 +23,18 @@ Metrics (the Phase 3 list):
     Latencia:             median and p95 of retrieval + generation, in seconds.
     Costo:                generation + judge, total and per question.
 
-Output: eval/results/generation_baseline.json (config + metrics + every verdict).
-The script refuses to overwrite it: delete it on purpose to grade again.
+Method (--method): which answers to grade, one pair of files per method:
+    embeddings (default): generated_answers.jsonl        -> generation_baseline.json
+    rerank:               generated_answers_rerank.jsonl -> generation_rerank.json
+The output has config + metrics + every verdict. The script refuses to
+overwrite it: delete it on purpose to grade again.
 
 Usage (from the project root, after generation/generate_answers.py):
     uv run python eval/judge_answers.py
+    uv run python eval/judge_answers.py --method rerank
 """
 
+import argparse
 import json
 import statistics
 import sys
@@ -51,8 +56,12 @@ from search import INDEX_CHUNKS_PATH, source_label  # noqa: E402
 # Configuration
 # ---------------------------------------------------------------------------
 
-ANSWERS_PATH = Path("eval/results/generated_answers.jsonl")
-OUTPUT_PATH = Path("eval/results/generation_baseline.json")
+# method -> (answers to read, grades to write). Each method keeps its own
+# files, so grading the reranker never overwrites the baseline.
+PATHS = {
+    "embeddings": (Path("eval/results/generated_answers.jsonl"), Path("eval/results/generation_baseline.json")),
+    "rerank": (Path("eval/results/generated_answers_rerank.jsonl"), Path("eval/results/generation_rerank.json")),
+}
 
 # v1: the judge only saw the reference answer and returned a label. Agreed
 #     with 14 of 20 hand checks: it called omissions "incorrecta" and punished
@@ -126,7 +135,7 @@ def load_answers(path):
     Output:
         list[dict]: one record per question, as generate_answers.py saved it.
     Example:
-        >>> len(load_answers(ANSWERS_PATH))
+        >>> len(load_answers(Path("eval/results/generated_answers.jsonl")))
         102
     """
     records = []
@@ -378,12 +387,18 @@ def main():
     Grades every answer, prints the metrics and saves everything.
 
     Input: none (uses the configuration above).
-    Output: none (writes OUTPUT_PATH).
+    Output: none (writes the method's output file in PATHS).
     """
-    if OUTPUT_PATH.exists():
-        raise FileExistsError(f"{OUTPUT_PATH} already exists. Delete it on purpose to grade again.")
+    # argparse reads options from the command line: --method rerank.
+    parser = argparse.ArgumentParser(description="Grade the generated answers.")
+    parser.add_argument("--method", choices=["embeddings", "rerank"], default="embeddings")
+    method = parser.parse_args().method
+    answers_path, output_path = PATHS[method]
 
-    records = load_answers(ANSWERS_PATH)
+    if output_path.exists():
+        raise FileExistsError(f"{output_path} already exists. Delete it on purpose to grade again.")
+
+    records = load_answers(answers_path)
     source_texts = load_source_texts(INDEX_CHUNKS_PATH)
     load_dotenv()
     client = OpenAI()
@@ -403,6 +418,7 @@ def main():
         metrics[origin] = summarize(origin_results)
 
     latencies = [result["latency_seconds"] for result in results]
+    # "cost_usd" of each answer = generation + reranker (if the method has one).
     generation_cost = sum(result["cost_usd"] for result in results)
     judge_cost = sum(result["judge_cost_usd"] for result in results)
     metrics["latency_seconds"] = {
@@ -424,7 +440,8 @@ def main():
 
     output = {
         "config": {
-            "answers_file": str(ANSWERS_PATH),
+            "method": method,
+            "answers_file": str(answers_path),
             "generator_model": results[0]["model_requested"],
             "judge_model": JUDGE_MODEL,
             "judge_version": JUDGE_VERSION,
@@ -434,8 +451,8 @@ def main():
         "answered_without_source": answered_without_source,
         "results": results,
     }
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as file:
         json.dump(output, file, ensure_ascii=False, indent=2)
 
     print("\n=== Metrics")
@@ -449,7 +466,7 @@ def main():
           f"| citas fuera de contexto: {metrics['overall']['citations_outside_context']}")
     print(f"  latencia: {metrics['latency_seconds']} | costo: {metrics['cost_usd']}")
     print(f"  respondió sin la fuente correcta: {answered_without_source}")
-    print(f"\nSaved -> {OUTPUT_PATH}")
+    print(f"\nSaved -> {output_path}")
 
 
 if __name__ == "__main__":

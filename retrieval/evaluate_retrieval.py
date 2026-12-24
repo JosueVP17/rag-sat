@@ -20,15 +20,18 @@ with abstention in step 2 (generation).
 Methods (--method):
     embeddings (default): the Phase 3 baseline, search() from search.py.
     hybrid:               Phase 4, embeddings + BM25 fused with RRF (hybrid.py).
-Both use the SAME eval set, k and metrics, so their numbers compare directly.
+    rerank:               Phase 4, embedding top-20 reordered by an LLM (rerank.py).
+All use the SAME eval set, k and metrics, so their numbers compare directly.
 
 Output: one file per method (config + metrics + every question):
     embeddings -> eval/results/retrieval_baseline.json
     hybrid     -> eval/results/retrieval_hybrid.json
+    rerank     -> eval/results/retrieval_rerank.json
 
 Usage (from the project root, after build_index.py):
     uv run python retrieval/evaluate_retrieval.py
     uv run python retrieval/evaluate_retrieval.py --method hybrid
+    uv run python retrieval/evaluate_retrieval.py --method rerank
 """
 
 import argparse
@@ -40,6 +43,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from hybrid import CANDIDATES, RRF_K, build_bm25, hybrid_search
+from rerank import CANDIDATES as RERANK_CANDIDATES
+from rerank import RERANK_MODEL, rerank_search
 from search import embed_questions, load_index, search, source_label
 
 
@@ -52,12 +57,14 @@ EVAL_SET_PATH = Path("eval/eval_set.jsonl")
 OUTPUT_PATHS = {
     "embeddings": Path("eval/results/retrieval_baseline.json"),
     "hybrid": Path("eval/results/retrieval_hybrid.json"),
+    "rerank": Path("eval/results/retrieval_rerank.json"),
 }
 
 # How each method searches, saved in the results config.
 SEARCH_DESCRIPTIONS = {
     "embeddings": "exact (cosine, numpy)",
     "hybrid": f"embeddings top-{CANDIDATES} + BM25 top-{CANDIDATES}, fused with RRF (k={RRF_K})",
+    "rerank": f"embeddings top-{RERANK_CANDIDATES}, reordered listwise by {RERANK_MODEL}",
 }
 
 K = 5  # top-k chunks retrieved per question (Recall@5)
@@ -162,7 +169,7 @@ def main():
     """
     # argparse reads options from the command line: --method hybrid.
     parser = argparse.ArgumentParser(description="Measure retrieval Recall@k.")
-    parser.add_argument("--method", choices=["embeddings", "hybrid"], default="embeddings")
+    parser.add_argument("--method", choices=["embeddings", "hybrid", "rerank"], default="embeddings")
     method = parser.parse_args().method
     output_path = OUTPUT_PATHS[method]
 
@@ -182,8 +189,13 @@ def main():
 
     results = []
     for question, question_vector in zip(questions, question_vectors):
+        # Only the reranker returns extra info (its ranking, tokens, cost).
+        rerank_info = None
         if method == "hybrid":
             top_chunks = hybrid_search(question["question"], question_vector, matrix, chunks, bm25, K)
+        elif method == "rerank":
+            top_chunks, rerank_info = rerank_search(client, question["question"], question_vector,
+                                                    matrix, chunks, K)
         else:
             top_chunks = search(question_vector, matrix, chunks, K)
         retrieved_sources = [source_label(chunk) for chunk, score in top_chunks]
@@ -201,6 +213,7 @@ def main():
             ],
             "hit_any": hit_any,
             "hit_all": hit_all,
+            "rerank": rerank_info,
         })
 
     # Metrics overall and by origin.
@@ -208,6 +221,17 @@ def main():
     for origin in ["generated", "handwritten"]:
         origin_results = [result for result in results if result["origin"] == origin]
         metrics[origin] = summarize(origin_results)
+
+    # Reranker cost and latency: the price of the improvement, measured too.
+    if method == "rerank":
+        rerank_seconds = sorted(result["rerank"]["seconds"] for result in results)
+        metrics["rerank"] = {
+            "cost_usd_total": round(sum(result["rerank"]["cost_usd"] for result in results), 4),
+            "seconds_median": rerank_seconds[len(rerank_seconds) // 2],
+            "seconds_max": rerank_seconds[-1],
+            "questions_with_filled_places": sum(1 for result in results if result["rerank"]["filled"] > 0),
+            "model_used": results[0]["rerank"]["model_used"],
+        }
 
     output = {
         "config": {
@@ -228,7 +252,8 @@ def main():
         json.dump(output, file, ensure_ascii=False, indent=2)
 
     print(f"\nRecall@{K}            any     all   (questions)")
-    for group, values in metrics.items():
+    for group in ["overall", "generated", "handwritten"]:
+        values = metrics[group]
         print(f"  {group:<12}      {values['recall_any']:.3f}   {values['recall_all']:.3f}   ({values['questions']})")
 
     misses = [result for result in results if not result["hit_any"]]
@@ -237,6 +262,8 @@ def main():
         retrieved = ", ".join(item["source"] for item in result["retrieved"])
         print(f"  {result['id']} expected {result['expected_sources']} got [{retrieved}]")
 
+    if method == "rerank":
+        print(f"\nReranker: {metrics['rerank']}")
     print(f"\nSaved -> {output_path}")
 
 

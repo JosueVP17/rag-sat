@@ -37,6 +37,7 @@ processed/chunks_rmf.jsonl ──┘              └──> processed/index/ (e
                                                         │
 eval/eval_set.jsonl ──> retrieval/evaluate_retrieval.py ──(usa)──> retrieval/search.py ──> eval/results/retrieval_baseline.json
                                     └──(--method hybrid, usa)──> retrieval/hybrid.py (BM25 + RRF) ──> eval/results/retrieval_hybrid.json  (Fase 4, NO adoptado)
+                                    └──(--method rerank, usa)──> retrieval/rerank.py (top-20 + gpt-6-luna) ──> eval/results/retrieval_rerank.json  (Fase 4, ADOPTADO)
 
 GENERACIÓN (Fase 3)
 eval/eval_set.jsonl ──> generation/generate_answers.py ──(usa)──> retrieval/search.py (top-5)
@@ -45,6 +46,9 @@ eval/eval_set.jsonl ──> generation/generate_answers.py ──(usa)──> re
                                                         │
 processed/index/chunks.jsonl (texto legal) ──> eval/judge_answers.py ──> API OpenAI (gpt-5.4-mini, juez v4)
                                                         └──> eval/results/generation_baseline.json (métricas + veredictos)
+
+Con --method rerank (Fase 4): generate_answers.py usa rerank.py → generated_answers_rerank.jsonl
+                              judge_answers.py --method rerank      → generation_rerank.json
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -652,3 +656,61 @@ Por qué falla v1: el LLM escribe token por token y la etiqueta salía **antes**
 ### Limitaciones conocidas
 
 - No se probaron variantes (stemming, pesos) a propósito: probar muchas contra el mismo eval set hasta que una gane es **sobreajustar al eval**.
+
+---
+
+## Fase 4 — Experimento 2: `retrieval/rerank.py` (reranker con LLM), ADOPTADO
+
+**Idea:** dos etapas. Los embeddings traen el **top-20** (filtro barato) y `gpt-6-luna` lee la pregunta **junto** con los 20 chunks y elige los 5 más útiles (orden preciso). Los embeddings son un *bi-encoder* (cada texto se resume solo, antes de conocer la pregunta); el reranker compara pregunta y chunk juntos.
+
+**Techo medido antes de construirlo:** Recall@20 de embeddings = **80.5%** (a mano 65%). Un reranker solo reordena lo que llegó, así que no puede pasar de ahí. De los 32 fallos, 15 estaban entre el lugar 6 y el 20.
+
+### Recorrido de los datos
+
+1. **`rerank_search`** → `search()` top-20 → **`rerank`**.
+2. **`format_fragments`** numera los 20: `[1] LISR 151\n<texto>`, `[2] ...`.
+3. Prompt (`RERANK_PROMPT_TEMPLATE`) con el criterio de "útil": (1) contiene la respuesta, no solo el tema; (2) prefiere la regla **original** sobre las que la citan; (3) incluye lo que exceptúa o facilita otra regla. Responde JSON `{"ranking": [3, 1, 7, 12, 5]}` (*listwise*: una sola llamada).
+4. **`clean_ranking`** deja solo números válidos (enteros 1–20, sin repetir). Si faltan lugares, se rellenan con el orden de los embeddings y se cuentan en `filled` (no es silencioso).
+5. Devuelve `(top_chunks, info)`: los chunks con la misma forma que `search()` + ranking, tokens, costo y segundos.
+
+### `--method` en los tres scripts
+
+| script | `embeddings` (default) | `rerank` |
+|---|---|---|
+| `evaluate_retrieval.py` | `retrieval_baseline.json` | `retrieval_rerank.json` |
+| `generate_answers.py` | `generated_answers.jsonl` | `generated_answers_rerank.jsonl` |
+| `judge_answers.py` | `generation_baseline.json` | `generation_rerank.json` |
+
+Cada método tiene sus archivos: el baseline nunca se pisa. En `generate_answers.py` el tiempo y el costo del reranker cuentan como parte del retrieval y del `cost_usd` de cada respuesta.
+
+### Resultado
+
+| | baseline | reranker |
+|---|---|---|
+| Recall@5 any (global / a mano) | 63.2% / 40.0% | **80.5% / 65.0%** (= techo) |
+| Respuesta correcta (global / a mano) | 54.0% / 30.0% | **67.8% / 55.0%** |
+| Abstención falsa | 31.0% | 11.5% |
+| Incorrectas | 10 (de 60 respondidas, 16.7%) | 13 (de 77, 16.9%) |
+| Abstención correcta | 93.3% | 93.3% |
+| Latencia mediana / p95 | 2.2 / 5.0 s | 7.5 / 11.5 s |
+| Costo por pregunta | $0.0004 | $0.0018 |
+
+- Retrieval: ganó 15 preguntas y no perdió ninguna.
+- Respuestas: 17 pasaron a `correcta`, 5 dejaron de serlo (parte es ruido: generación no determinista y juez ~80%).
+- Las incorrectas suben porque responde **más**; la tasa de error por respuesta dada no cambió (~17%). Ese error es de **generación**: es el tema de la Fase 5.
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| Medir el techo primero | Si el chunk correcto casi nunca estuviera en el top-20, el reranker no podría ayudar. |
+| LLM (`gpt-6-luna`) y no cross-encoder local | Sin dependencias nuevas; el deploy sigue ligero. |
+| *Listwise* (una llamada) | Barato y compara los chunks entre sí. Riesgo: sesgo de posición; los candidatos van en orden de embeddings. |
+| Criterio "regla original sobre las que la citan" | Ataca el patrón observado: reglas RMF que citan un artículo lo tapaban. |
+| Aceptar +5 s de latencia | Pregunta fiscal: mejor correcta que rápida; se mitiga con streaming en la Fase 6. |
+
+### Limitaciones conocidas
+
+- Sin `temperature`: el ranking puede variar entre corridas.
+- El criterio de "útil" salió de analizar fallos de este mismo eval set: hay algo de riesgo de sobreajuste.
+- `gpt-6-luna` no tiene versión con fecha; su precio es un estimado no verificado.

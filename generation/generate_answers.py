@@ -11,13 +11,22 @@ This script does NOT grade the answers. judge_answers.py does that later,
 so the grading can be changed and re-run without paying for generation again
 (and without the answers changing between gradings).
 
-Output: eval/results/generated_answers.jsonl (one line per question).
+Retrieval method (--method), the same options as evaluate_retrieval.py:
+    embeddings (default): Phase 3 baseline, search().
+    rerank:               Phase 4, embedding top-20 reordered by an LLM (rerank.py).
+The reranker's time and cost are counted as part of retrieval.
+
+Output: one file per method (one line per question):
+    embeddings -> eval/results/generated_answers.jsonl
+    rerank     -> eval/results/generated_answers_rerank.jsonl
 The script refuses to overwrite it: delete it on purpose to regenerate.
 
 Usage (from the project root, after build_index.py and build_eval_set.py):
     uv run python generation/generate_answers.py
+    uv run python generation/generate_answers.py --method rerank
 """
 
+import argparse
 import json
 import sys
 import time
@@ -32,6 +41,7 @@ from openai import OpenAI
 RETRIEVAL_DIR = Path(__file__).resolve().parent.parent / "retrieval"
 sys.path.append(str(RETRIEVAL_DIR))
 
+from rerank import rerank_search  # noqa: E402
 from search import embed_questions, load_index, search, source_label  # noqa: E402
 
 
@@ -40,7 +50,11 @@ from search import embed_questions, load_index, search, source_label  # noqa: E4
 # ---------------------------------------------------------------------------
 
 EVAL_SET_PATH = Path("eval/eval_set.jsonl")
-OUTPUT_PATH = Path("eval/results/generated_answers.jsonl")
+# One output file per retrieval method, so one run never overwrites another.
+OUTPUT_PATHS = {
+    "embeddings": Path("eval/results/generated_answers.jsonl"),
+    "rerank": Path("eval/results/generated_answers_rerank.jsonl"),
+}
 
 MODEL = "gpt-6-luna"
 K = 5  # same k as the retrieval baseline (Recall@5)
@@ -204,15 +218,21 @@ def main():
     Answers every eval question and saves the results.
 
     Input: none (uses the configuration above).
-    Output: none (writes OUTPUT_PATH and prints a short summary).
+    Output: none (writes the method's file in OUTPUT_PATHS and prints a short summary).
     """
+    # argparse reads options from the command line: --method rerank.
+    parser = argparse.ArgumentParser(description="Answer every eval question.")
+    parser.add_argument("--method", choices=["embeddings", "rerank"], default="embeddings")
+    method = parser.parse_args().method
+    output_path = OUTPUT_PATHS[method]
+
     # Same rule as generate_questions.py: never overwrite results by accident.
-    if OUTPUT_PATH.exists():
-        raise FileExistsError(f"{OUTPUT_PATH} already exists. Delete it on purpose to regenerate.")
+    if output_path.exists():
+        raise FileExistsError(f"{output_path} already exists. Delete it on purpose to regenerate.")
 
     matrix, chunks, index_info = load_index()
     questions = load_eval_set(EVAL_SET_PATH)
-    print(f"{len(questions)} questions, index with {len(chunks)} chunks, model {MODEL}")
+    print(f"{len(questions)} questions, index with {len(chunks)} chunks, model {MODEL}, method {method}")
 
     load_dotenv()
     client = OpenAI()
@@ -223,13 +243,20 @@ def main():
         # latency is the one a real user would feel: retrieval + generation.
         start = time.perf_counter()
         question_vector = embed_questions(client, index_info["model_requested"], [question["question"]])[0]
-        top_chunks = search(question_vector, matrix, chunks, K)
+        rerank_cost = 0.0
+        if method == "rerank":
+            top_chunks, rerank_info = rerank_search(client, question["question"], question_vector,
+                                                    matrix, chunks, K)
+            rerank_cost = rerank_info["cost_usd"]
+        else:
+            top_chunks = search(question_vector, matrix, chunks, K)
         retrieval_seconds = time.perf_counter() - start
 
         generated = generate_answer(client, MODEL, question["question"], top_chunks)
 
         results.append({
             "id": question["id"],
+            "method": method,
             "origin": question["origin"],
             "topic": question["topic"],
             "answerable": question["answerable"],
@@ -250,7 +277,9 @@ def main():
             "model_used": generated["model_used"],
             "input_tokens": generated["input_tokens"],
             "output_tokens": generated["output_tokens"],
-            "cost_usd": cost_usd(generated["input_tokens"], generated["output_tokens"]),
+            # Total cost of answering this question: generation + reranker (0 without it).
+            "cost_usd": cost_usd(generated["input_tokens"], generated["output_tokens"]) + rerank_cost,
+            "rerank_cost_usd": rerank_cost,
             "retrieval_seconds": round(retrieval_seconds, 3),
             "generation_seconds": round(generated["generation_seconds"], 3),
             "latency_seconds": round(retrieval_seconds + generated["generation_seconds"], 3),
@@ -260,15 +289,15 @@ def main():
 
     # Written only at the end (all or nothing): a crash in question 80 leaves
     # no half file that judge_answers.py could mistake for a full run.
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as file:
         for result in results:
             file.write(json.dumps(result, ensure_ascii=False) + "\n")
 
     total_cost = sum(result["cost_usd"] for result in results)
     abstentions = sum(1 for result in results if result["abstained"])
     print(f"\nAbstained in {abstentions}/{len(results)} questions, total cost ${total_cost:.4f}")
-    print(f"Saved -> {OUTPUT_PATH}")
+    print(f"Saved -> {output_path}")
 
 
 if __name__ == "__main__":
