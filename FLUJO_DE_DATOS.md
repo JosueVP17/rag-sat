@@ -52,6 +52,7 @@ Con --method rerank (Fase 4): generate_answers.py usa rerank.py → generated_an
 
 CITAS POR ORACIÓN (Fase 5, prompt v2)
 generate_answers.py --method rerank ──> eval/results/answers_rerank_v2.jsonl  (cada oración con sus citas)
+generate_answers.py --method rerank ──> eval/results/answers_rerank_v3.jsonl  (v2 + regla de pertinencia, ADOPTADO)
         ├──> eval/judge_answers.py --answers <archivo>       ──> graded_answers_rerank_v2.json       (corrección, juez v4)
         └──> eval/judge_faithfulness.py --answers <archivo>  ──> faithfulness_answers_rerank_v2.json (fidelidad por oración)
                     (lee también processed/index/chunks.jsonl y, si existe, graded_*.json para el diagnóstico)
@@ -779,3 +780,32 @@ Ya no usa `--method`: recibe **`--answers <archivo>`** y escribe `graded_<nombre
 
 - El juez de fidelidad no fue validado contra etiquetas humanas.
 - Fidelidad no detecta reglas que no aplican al caso (pertinencia).
+
+---
+
+## Fase 5 — Paso 2: regla de pertinencia (prompt v3), ADOPTADO
+
+**Problema:** respuestas **fieles pero incorrectas**: citan bien un fragmento que habla del mismo tema pero de **otra situación** (hw-005: pensión del IMSS respondida con LISR 155). La fidelidad no lo detecta porque no mide **pertinencia**.
+
+**Cambio en `SYSTEM_PROMPT` (regla 3 nueva):** antes de usar un fragmento, verificar que aplica a la situación de la persona (régimen o tipo de ingreso, residencia); un fragmento del mismo tema pero de otra situación no responde. La regla de abstención (4) pasa a decir "si ningún fragmento **aplicable** contiene la respuesta".
+
+**Criterio de adopción fijado ANTES de correr** (anotado en el código junto a `PROMPT_VERSION`): incorrectas 10 → **≤ 7** y abstención falsa 11 → **≤ 15**.
+
+### Resultado (reranker, v2 → v3)
+
+| | v2 | v3 | criterio |
+|---|---|---|---|
+| Incorrectas | 10 | **7** | ≤ 7 ✅ |
+| Abstención falsa | 11 | **11** | ≤ 15 ✅ |
+| Respuesta correcta (global / a mano) | 71.3% / 45.0% | **73.6% / 60.0%** | |
+| Abstención correcta | 93.3% | 93.3% | |
+| Oraciones respaldadas / respuestas 100% fieles | 90.6% / 83.1% | 88.3% / 83.1% | |
+| Latencia mediana | 7.4 s | 7.8 s | |
+
+- **hw-005** ahora se abstiene en vez de citar una regla que no aplica.
+- **Evidencia débil:** las incorrectas bajaron justo al límite y **15 preguntas cambiaron de veredicto en ambas direcciones** entre corridas (generador, reranker y juez no deterministas). Se adopta porque cumplió el criterio fijado de antemano; mover la meta después sería trampa.
+- Las 7 `incorrecta` son 100% fieles según el juez de fidelidad: o el juez de corrección castiga detalles verdaderos, o son reglas que no aplican y la v3 no detectó.
+
+### Limitaciones conocidas
+
+- Una sola corrida por configuración. Para comparar diferencias chicas habría que repetir (~3 veces) y reportar promedio y rango, o fijar `temperature=0` si el modelo lo permite.

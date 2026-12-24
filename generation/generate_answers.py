@@ -55,7 +55,12 @@ RESULTS_DIR = Path("eval/results")
 #     the whole answer, so nobody knew which sentence came from which source.
 # v2 (Phase 5): every sentence brings its own citations, so faithfulness can
 #     be checked sentence by sentence.
-PROMPT_VERSION = "v2"
+# v3 (Phase 5): v2 + a relevance rule: use a fragment only if it applies to
+#     the person's situation (regime, type of income); if none applies, abstain.
+#     Target: answers faithful to a rule that does not apply (hw-005).
+#     Adoption criterion, fixed BEFORE running (vs reranker + v2):
+#     incorrect 10 -> 7 or fewer, AND false abstentions 11 -> 15 or fewer.
+PROMPT_VERSION = "v3"
 
 MODEL = "gpt-6-luna"
 K = 5  # same k as the retrieval baseline (Recall@5)
@@ -76,12 +81,17 @@ Reglas:
    EXACTA de el o los fragmentos que la respaldan, la que aparece entre corchetes
    (por ejemplo "LISR 113-E" o "RMF 3.13.7"). Solo una oración sin datos (por
    ejemplo "Hay dos casos:") puede ir con "citations": [].
-3. Si los fragmentos no contienen la respuesta de forma explícita, abstente:
-   "abstained": true y una sola oración, sin citas, que diga que no encontraste
-   la respuesta en los fragmentos.
-4. Si un fragmento cambia, exceptúa o facilita lo que dice otro (por ejemplo,
+3. Antes de usar un fragmento, verifica que APLICA a la situación de la persona
+   de la pregunta: su régimen o tipo de ingreso (sueldos, RESICO, arrendamiento,
+   actividad empresarial, etc.) y su caso (por ejemplo, residente en México o en
+   el extranjero). Un fragmento que habla del mismo tema pero de otra situación
+   NO responde la pregunta.
+4. Si ningún fragmento aplicable contiene la respuesta de forma explícita,
+   abstente: "abstained": true y una sola oración, sin citas, que diga que no
+   encontraste la respuesta en los fragmentos.
+5. Si un fragmento cambia, exceptúa o facilita lo que dice otro (por ejemplo,
    una regla de la RMF que libera de una obligación de la ley), menciónalo.
-5. Responde en español sencillo, en máximo 4 oraciones.
+6. Responde en español sencillo, en máximo 4 oraciones.
 
 Responde solo con JSON, con este formato exacto:
 {"sentences": [{"text": "...", "citations": ["..."]}], "abstained": false}"""
