@@ -41,6 +41,9 @@ GENERACIÓN (Fase 3)
 eval/eval_set.jsonl ──> generation/generate_answers.py ──(usa)──> retrieval/search.py (top-5)
                                     ├──> API OpenAI (gpt-6-luna, modo JSON)
                                     └──> eval/results/generated_answers.jsonl (102 respuestas, SIN calificar)
+                                                        │
+processed/index/chunks.jsonl (texto legal) ──> eval/judge_answers.py ──> API OpenAI (gpt-5.4-mini, juez v4)
+                                                        └──> eval/results/generation_baseline.json (métricas + veredictos)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -537,3 +540,68 @@ generated_questions.jsonl ──(export)──> review/questions_review.csv ─�
 - Sin `temperature` ni `seed`: dos corridas pueden dar respuestas distintas. Por eso se guardan y se juzga el archivo.
 - `gpt-6-luna` no tiene versión con fecha y su precio es un estimado no verificado.
 - La regla 3 solo **pide** citas válidas: se verifican con código en el juez. Tampoco garantiza **fidelidad** (que la cita respalde lo afirmado).
+
+---
+
+## `eval/judge_answers.py`: respuestas → veredictos → métricas
+
+**Entrada:** `generated_answers.jsonl` (no genera nada) + `data/processed/index/chunks.jsonl` (texto legal de las fuentes esperadas).
+**Salida:** `eval/results/generation_baseline.json`: config (con `judge_version`), métricas y el veredicto de cada pregunta. No sobrescribe: para re-juzgar se borra o renombra a propósito.
+
+### Quién califica qué
+
+| Caso | Veredicto | ¿Usa LLM? |
+|---|---|---|
+| Con respuesta, respondió | `correcta` / `incompleta` / `incorrecta` | Sí, el juez |
+| Con respuesta, dijo "no sé" | `abstencion_falsa` | No |
+| Sin respuesta, dijo "no sé" | `abstencion_correcta` | No |
+| Sin respuesta, respondió | `respondio_sin_respuesta` | No |
+
+### Recorrido de los datos
+
+1. **`load_answers`** lee las 102 respuestas; **`load_source_texts`** arma el texto completo de cada fuente (junta las partes de artículos largos) usando `source_label` de `search.py`.
+2. **`grade`** aplica la tabla de arriba. Solo para las ~60 respondidas con respuesta llama a **`judge_answer`**: pregunta + referencia + respuesta del RAG + texto legal de las fuentes esperadas → JSON `{"reasoning", "label"}`. Falla si la etiqueta no es una de las 3.
+3. **`summarize`** calcula las métricas para un grupo; se llama para global, generadas y escritas a mano. **`ratio`** devuelve `None` (no `0%`) si el grupo está vacío.
+4. **`percentile`** da el p95 de latencia; **`retrieved_sources`** sirve para contar citas fuera de contexto y las respuestas "sin la fuente correcta".
+
+### Las 4 versiones del juez (cómo se eligió)
+
+Validación contra 20 etiquetas (`eval/results/judge_validation.json`):
+
+| Versión | Idea | Coincide | Problema |
+|---|---|---|---|
+| v1 | Solo la referencia; `{"label", "reason"}` | 14/20 | Etiquetaba omisiones como `incorrecta`; castigaba detalles verdaderos |
+| v2 | + texto legal | 13/20 | La razón decía una cosa y la etiqueta otra |
+| v3 | Lista hallazgos; el código decide | 14/20 | "Omisiones" sacadas del texto legal; `["Ninguna"]` en vez de `[]` |
+| **v4** | **Razona primero, luego etiqueta** | **16/20** | Marca falsos detalles verdaderos que no puede comprobar |
+
+Por qué falla v1: el LLM escribe token por token y la etiqueta salía **antes** que la razón. v4 invierte el orden (*chain-of-thought*) y responde dos preguntas en orden: ¿afirma algo falso? → ¿omite algo de la referencia que cambie lo que hace el usuario?
+
+### Resultado del baseline (juez v4)
+
+| | correcta | cita correcta | abstención falsa | preguntas |
+|---|---|---|---|---|
+| global | **54.0%** | 88.3% | 31.0% | 87 |
+| generadas | 61.2% | 90.2% | 23.9% | 67 |
+| escritas a mano | **30.0%** | 77.8% | 55.0% | 20 |
+
+- Veredictos globales: 47 correcta, 3 incompleta, 10 incorrecta, 27 abstención falsa.
+- **Abstención correcta:** 93.3% (14/15). **Citas fuera de contexto:** 0.
+- **Latencia:** mediana 2.21 s, p95 5.01 s. **Costo:** generación $0.036 ($0.00036 por pregunta); juez $0.11.
+- Las 6 respuestas **sin la fuente correcta** en el top-5: todas `incorrecta` (memoria o alucinación).
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| Juez `gpt-5.4-mini-2026-03-17` | Distinto del generador (no se califica a sí mismo) y con fecha (no cambia sin aviso). |
+| 3 etiquetas | Distinguir omisión (suele ser retrieval) de afirmación falsa (alucinación). Solo `correcta` cuenta como acierto. |
+| "Cita correcta" sobre las respondidas | Cada métrica mide una cosa; las abstenciones ya tienen su métrica. Se reporta junto a la abstención falsa para que no se infle abstiéndose. |
+| Juez separado del generador | Se re-juzgó 4 veces con las mismas respuestas, sin pagar generación. |
+| Guardar v1–v3 | Historial del experimento y comparación gratis contra nuevas etiquetas. |
+
+### Limitaciones conocidas
+
+- La validación del juez usa etiquetas de **Claude**, no humanas, y v2–v4 se diseñaron mirando esos mismos 20 casos: el 80% de coincidencia es **optimista**.
+- El juez tiene ruido (~1 de 5 en desacuerdo). Las mejoras de la Fase 4 se comparan con el **mismo** juez v4, así que el ruido afecta a ambos lados.
+- El juez de v4 es el más caro (~$0.11 por corrida) porque escribe su razonamiento.

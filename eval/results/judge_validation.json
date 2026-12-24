@@ -1,0 +1,80 @@
+{
+  "labeled_by": "Claude (revisado contra el corpus), NO un humano",
+  "selection": "los 13 veredictos no 'correcta' del juez v1 + 7 'correcta' al azar (seed 42)",
+  "caveat": "v2-v4 se diseñaron mirando estos mismos 20 casos: la coincidencia es optimista",
+  "labels": {
+    "gen-037": "incorrecta",
+    "gen-071": "incorrecta",
+    "gen-075": "incorrecta",
+    "hw-005": "incorrecta",
+    "hw-018": "incorrecta",
+    "gen-038": "incorrecta",
+    "gen-039": "incompleta",
+    "gen-007": "incompleta",
+    "gen-050": "incompleta",
+    "gen-061": "incompleta",
+    "gen-011": "correcta",
+    "gen-026": "correcta",
+    "gen-030": "correcta",
+    "hw-003": "correcta",
+    "gen-013": "correcta",
+    "gen-003": "correcta",
+    "gen-034": "correcta",
+    "gen-031": "correcta",
+    "gen-029": "correcta",
+    "gen-015": "correcta"
+  },
+  "agreement": {
+    "v1": {
+      "agree": 14,
+      "of": 20,
+      "file": "eval/results/generation_judge_v1.json",
+      "disagreements": {
+        "gen-007": "incorrecta",
+        "gen-050": "incorrecta",
+        "gen-061": "incorrecta",
+        "gen-011": "incorrecta",
+        "gen-026": "incorrecta",
+        "gen-030": "incorrecta"
+      }
+    },
+    "v2": {
+      "agree": 13,
+      "of": 20,
+      "file": "eval/results/generation_judge_v2.json",
+      "disagreements": {
+        "gen-037": "correcta",
+        "gen-038": "correcta",
+        "gen-039": "incorrecta",
+        "gen-007": "incorrecta",
+        "gen-050": "correcta",
+        "gen-061": "correcta",
+        "gen-015": "incorrecta"
+      }
+    },
+    "v3": {
+      "agree": 14,
+      "of": 20,
+      "file": "eval/results/generation_judge_v3.json",
+      "disagreements": {
+        "gen-050": "incorrecta",
+        "gen-061": "incorrecta",
+        "gen-011": "incompleta",
+        "gen-026": "incorrecta",
+        "gen-030": "incorrecta",
+        "gen-015": "incorrecta"
+      }
+    },
+    "v4": {
+      "agree": 16,
+      "of": 20,
+      "file": "eval/results/generation_baseline.json",
+      "disagreements": {
+        "gen-050": "incorrecta",
+        "gen-061": "incorrecta",
+        "gen-011": "incorrecta",
+        "gen-015": "incorrecta"
+      }
+    }
+  }
+}
