@@ -1,28 +1,27 @@
 """
-generate_answers.py — Phase 3 (Baseline): question -> top-5 chunks -> LLM answer.
+generate_answers.py — question -> top-5 chunks -> LLM answer with citations per sentence.
 
 For EVERY question of the eval set (answerable AND unanswerable):
-    1. Embed the question and retrieve the top-k chunks (retrieval/search.py).
+    1. Embed the question and retrieve the top-k chunks (search.py, or rerank.py).
     2. Build the prompt: rules + the k chunks, each with its label ("[LISR 113-E]").
-    3. Ask the LLM for JSON: {"answer": ..., "citations": [...], "abstained": ...}.
+    3. Ask the LLM for JSON: {"sentences": [{"text", "citations"}], "abstained"}.
     4. Save the answer, what was retrieved, latency, tokens and cost.
 
-This script does NOT grade the answers. judge_answers.py does that later,
-so the grading can be changed and re-run without paying for generation again
-(and without the answers changing between gradings).
+This script does NOT grade the answers. judge_answers.py (correctness) and
+judge_faithfulness.py (every sentence backed by its citations) do that later,
+so the grading can change and run again while the answers stay fixed.
 
 Retrieval method (--method), the same options as evaluate_retrieval.py:
     embeddings (default): Phase 3 baseline, search().
-    rerank:               Phase 4, embedding top-20 reordered by an LLM (rerank.py).
+    rerank:               Phase 4 (adopted), embedding top-20 reordered by an LLM.
 The reranker's time and cost are counted as part of retrieval.
 
-Output: one file per method (one line per question):
-    embeddings -> eval/results/generated_answers.jsonl
-    rerank     -> eval/results/generated_answers_rerank.jsonl
-The script refuses to overwrite it: delete it on purpose to regenerate.
+Output: eval/results/answers_<method>_<PROMPT_VERSION>.jsonl, one line per
+question; e.g. answers_rerank_v2.jsonl. The script refuses to overwrite it.
+(Older prompt-v1 files keep their first names: generated_answers.jsonl and
+generated_answers_rerank.jsonl.)
 
 Usage (from the project root, after build_index.py and build_eval_set.py):
-    uv run python generation/generate_answers.py
     uv run python generation/generate_answers.py --method rerank
 """
 
@@ -50,11 +49,13 @@ from search import embed_questions, load_index, search, source_label  # noqa: E4
 # ---------------------------------------------------------------------------
 
 EVAL_SET_PATH = Path("eval/eval_set.jsonl")
-# One output file per retrieval method, so one run never overwrites another.
-OUTPUT_PATHS = {
-    "embeddings": Path("eval/results/generated_answers.jsonl"),
-    "rerank": Path("eval/results/generated_answers_rerank.jsonl"),
-}
+RESULTS_DIR = Path("eval/results")
+
+# v1 (Phase 3): {"answer", "citations", "abstained"}: one citation list for
+#     the whole answer, so nobody knew which sentence came from which source.
+# v2 (Phase 5): every sentence brings its own citations, so faithfulness can
+#     be checked sentence by sentence.
+PROMPT_VERSION = "v2"
 
 MODEL = "gpt-6-luna"
 K = 5  # same k as the retrieval baseline (Recall@5)
@@ -70,17 +71,20 @@ Respondes preguntas usando SOLO los fragmentos legales que te da el usuario.
 Reglas:
 1. Usa únicamente información que esté EXPLÍCITA en los fragmentos.
    No uses tu conocimiento propio, aunque creas saber la respuesta.
-2. Si los fragmentos no contienen la respuesta de forma explícita, abstente:
-   "abstained": true, "citations": [] y en "answer" explica en una oración
-   que no encontraste la respuesta en los fragmentos.
-3. Cita cada fragmento que uses con su etiqueta EXACTA, la que aparece entre
-   corchetes (por ejemplo "LISR 113-E" o "RMF 3.13.7"). No cites nada más.
+2. Escribe la respuesta como una lista de oraciones. Cada oración que tenga un
+   dato (cifra, plazo, tasa, condición o regla) lleva en "citations" la etiqueta
+   EXACTA de el o los fragmentos que la respaldan, la que aparece entre corchetes
+   (por ejemplo "LISR 113-E" o "RMF 3.13.7"). Solo una oración sin datos (por
+   ejemplo "Hay dos casos:") puede ir con "citations": [].
+3. Si los fragmentos no contienen la respuesta de forma explícita, abstente:
+   "abstained": true y una sola oración, sin citas, que diga que no encontraste
+   la respuesta en los fragmentos.
 4. Si un fragmento cambia, exceptúa o facilita lo que dice otro (por ejemplo,
    una regla de la RMF que libera de una obligación de la ley), menciónalo.
 5. Responde en español sencillo, en máximo 4 oraciones.
 
 Responde solo con JSON, con este formato exacto:
-{"answer": "...", "citations": ["..."], "abstained": false}"""
+{"sentences": [{"text": "...", "citations": ["..."]}], "abstained": false}"""
 
 
 # ---------------------------------------------------------------------------
@@ -148,25 +152,78 @@ def build_messages(question, top_chunks):
     ]
 
 
+def check_sentences(sentences):
+    """
+    Fails loud if the LLM's "sentences" do not have the expected shape.
+
+    JSON mode guarantees valid JSON, NOT this structure. A sentence without
+    "citations" would otherwise look like "a sentence with no source" and
+    silently distort the faithfulness metric.
+
+    Input:
+        sentences: what the LLM returned in "sentences".
+    Output:
+        None. Raises ValueError if something is wrong.
+    Example:
+        >>> check_sentences([{"text": "Está exenta.", "citations": ["LISR 93"]}])   # no error
+        >>> check_sentences([{"text": "Está exenta."}])
+        ValueError: Sentence without a 'citations' list: {'text': 'Está exenta.'}
+    """
+    if not isinstance(sentences, list) or len(sentences) == 0:
+        raise ValueError(f"'sentences' must be a non-empty list: {sentences}")
+    for sentence in sentences:
+        if not isinstance(sentence, dict) or not isinstance(sentence.get("text"), str):
+            raise ValueError(f"Sentence without a 'text' string: {sentence}")
+        if not isinstance(sentence.get("citations"), list):
+            raise ValueError(f"Sentence without a 'citations' list: {sentence}")
+
+
+def all_citations(sentences):
+    """
+    Joins the citations of every sentence, without repeats, in order of appearance.
+
+    Kept so the correctness judge and the "cita correcta" metric work the same
+    as with prompt v1 (one list for the whole answer).
+
+    Input:
+        sentences (list[dict]): [{"text": ..., "citations": [...]}, ...].
+    Output:
+        list[str]: e.g. ["LISR 93", "RMF 3.11.1"].
+    Example:
+        >>> all_citations([{"text": "a", "citations": ["LISR 93"]}, {"text": "b", "citations": ["LISR 93", "RMF 3.11.1"]}])
+        ['LISR 93', 'RMF 3.11.1']
+    """
+    citations = []
+    for sentence in sentences:
+        for citation in sentence["citations"]:
+            if citation not in citations:
+                citations.append(citation)
+    return citations
+
+
 def generate_answer(client, model, question, top_chunks):
     """
-    Asks the LLM to answer one question using only the given chunks.
+    Asks the LLM to answer one question using only the given chunks,
+    with the citations of every sentence.
 
     Input:
         client (openai.OpenAI): API client (reads OPENAI_API_KEY).
         model (str): e.g. "gpt-6-luna".
         question (str): the user's question.
-        top_chunks (list[tuple[dict, float]]): output of search().
+        top_chunks (list[tuple[dict, float]]): output of search() or rerank_search().
     Output:
         dict with keys:
-            "answer" (str), "citations" (list[str]), "abstained" (bool): what the LLM wrote.
+            "sentences" (list[dict]): [{"text", "citations"}], as the LLM wrote them.
+            "answer" (str): the sentences joined into one text.
+            "citations" (list[str]): all citations of the answer (all_citations()).
+            "abstained" (bool).
             "model_requested", "model_used" (str): alias vs exact version (reproducibility).
             "input_tokens", "output_tokens" (int): to compute the cost.
             "generation_seconds" (float): time of the API call.
     Example:
-        >>> result = generate_answer(client, "gpt-6-luna", "¿Pago ISR por mi aguinaldo?", top_chunks)
-        >>> result["citations"], result["abstained"]
-        (['LISR 93'], False)
+        >>> result = generate_answer(client, "gpt-6-luna", "¿La prima vacacional paga impuestos?", top_chunks)
+        >>> result["sentences"][0]
+        {'text': 'La prima vacacional está exenta hasta 15 días de salario mínimo.', 'citations': ['LISR 93']}
     """
     # perf_counter(): a clock made for measuring durations (not the date).
     start = time.perf_counter()
@@ -180,15 +237,20 @@ def generate_answer(client, model, question, top_chunks):
 
     parsed = json.loads(response.choices[0].message.content)
 
-    # Fail loud: JSON mode guarantees valid JSON, NOT these keys. A missing
-    # key would otherwise become a silent wrong value in the metrics.
-    for key in ["answer", "citations", "abstained"]:
+    # Fail loud: a missing key would otherwise become a silent wrong value in the metrics.
+    for key in ["sentences", "abstained"]:
         if key not in parsed:
             raise ValueError(f"LLM reply without '{key}': {parsed}")
+    check_sentences(parsed["sentences"])
+
+    texts = []
+    for sentence in parsed["sentences"]:
+        texts.append(sentence["text"])
 
     return {
-        "answer": parsed["answer"],
-        "citations": parsed["citations"],
+        "sentences": parsed["sentences"],
+        "answer": " ".join(texts),
+        "citations": all_citations(parsed["sentences"]),
         "abstained": parsed["abstained"],
         "model_requested": model,
         "model_used": response.model,
@@ -217,14 +279,14 @@ def main():
     """
     Answers every eval question and saves the results.
 
-    Input: none (uses the configuration above).
-    Output: none (writes the method's file in OUTPUT_PATHS and prints a short summary).
+    Input: none (uses the configuration above and --method).
+    Output: none (writes answers_<method>_<PROMPT_VERSION>.jsonl and prints a short summary).
     """
     # argparse reads options from the command line: --method rerank.
     parser = argparse.ArgumentParser(description="Answer every eval question.")
     parser.add_argument("--method", choices=["embeddings", "rerank"], default="embeddings")
     method = parser.parse_args().method
-    output_path = OUTPUT_PATHS[method]
+    output_path = RESULTS_DIR / f"answers_{method}_{PROMPT_VERSION}.jsonl"
 
     # Same rule as generate_questions.py: never overwrite results by accident.
     if output_path.exists():
@@ -232,7 +294,8 @@ def main():
 
     matrix, chunks, index_info = load_index()
     questions = load_eval_set(EVAL_SET_PATH)
-    print(f"{len(questions)} questions, index with {len(chunks)} chunks, model {MODEL}, method {method}")
+    print(f"{len(questions)} questions, index with {len(chunks)} chunks, model {MODEL}, "
+          f"method {method}, prompt {PROMPT_VERSION}")
 
     load_dotenv()
     client = OpenAI()
@@ -257,6 +320,7 @@ def main():
         results.append({
             "id": question["id"],
             "method": method,
+            "prompt_version": PROMPT_VERSION,
             "origin": question["origin"],
             "topic": question["topic"],
             "answerable": question["answerable"],
@@ -270,6 +334,7 @@ def main():
                 {"chunk_id": chunk["chunk_id"], "source": source_label(chunk), "score": round(score, 4)}
                 for chunk, score in top_chunks
             ],
+            "sentences": generated["sentences"],
             "answer": generated["answer"],
             "citations": generated["citations"],
             "abstained": generated["abstained"],
@@ -288,7 +353,7 @@ def main():
               f"citations={generated['citations']}")
 
     # Written only at the end (all or nothing): a crash in question 80 leaves
-    # no half file that judge_answers.py could mistake for a full run.
+    # no half file that a judge could mistake for a full run.
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as file:
         for result in results:

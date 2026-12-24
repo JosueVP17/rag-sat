@@ -23,15 +23,15 @@ Metrics (the Phase 3 list):
     Latencia:             median and p95 of retrieval + generation, in seconds.
     Costo:                generation + judge, total and per question.
 
-Method (--method): which answers to grade, one pair of files per method:
-    embeddings (default): generated_answers.jsonl        -> generation_baseline.json
-    rerank:               generated_answers_rerank.jsonl -> generation_rerank.json
-The output has config + metrics + every verdict. The script refuses to
-overwrite it: delete it on purpose to grade again.
+Input (--answers): the answers file to grade, e.g. eval/results/answers_rerank_v2.jsonl.
+Output: eval/results/graded_<answers file name>.json (config + metrics + every
+verdict), e.g. graded_answers_rerank_v2.json. The script refuses to overwrite
+it: delete it on purpose to grade again.
+(The first gradings kept their first names: generation_baseline.json for
+generated_answers.jsonl and generation_rerank.json for generated_answers_rerank.jsonl.)
 
 Usage (from the project root, after generation/generate_answers.py):
-    uv run python eval/judge_answers.py
-    uv run python eval/judge_answers.py --method rerank
+    uv run python eval/judge_answers.py --answers eval/results/answers_rerank_v2.jsonl
 """
 
 import argparse
@@ -56,12 +56,7 @@ from search import INDEX_CHUNKS_PATH, source_label  # noqa: E402
 # Configuration
 # ---------------------------------------------------------------------------
 
-# method -> (answers to read, grades to write). Each method keeps its own
-# files, so grading the reranker never overwrites the baseline.
-PATHS = {
-    "embeddings": (Path("eval/results/generated_answers.jsonl"), Path("eval/results/generation_baseline.json")),
-    "rerank": (Path("eval/results/generated_answers_rerank.jsonl"), Path("eval/results/generation_rerank.json")),
-}
+RESULTS_DIR = Path("eval/results")
 
 # v1: the judge only saw the reference answer and returned a label. Agreed
 #     with 14 of 20 hand checks: it called omissions "incorrecta" and punished
@@ -387,13 +382,14 @@ def main():
     Grades every answer, prints the metrics and saves everything.
 
     Input: none (uses the configuration above).
-    Output: none (writes the method's output file in PATHS).
+    Output: none (writes graded_<answers file name>.json).
     """
-    # argparse reads options from the command line: --method rerank.
+    # argparse reads options from the command line: --answers <file>.
     parser = argparse.ArgumentParser(description="Grade the generated answers.")
-    parser.add_argument("--method", choices=["embeddings", "rerank"], default="embeddings")
-    method = parser.parse_args().method
-    answers_path, output_path = PATHS[method]
+    parser.add_argument("--answers", required=True, help="e.g. eval/results/answers_rerank_v2.jsonl")
+    answers_path = Path(parser.parse_args().answers)
+    # .stem = the file name without its extension ("answers_rerank_v2").
+    output_path = RESULTS_DIR / f"graded_{answers_path.stem}.json"
 
     if output_path.exists():
         raise FileExistsError(f"{output_path} already exists. Delete it on purpose to grade again.")
@@ -440,7 +436,8 @@ def main():
 
     output = {
         "config": {
-            "method": method,
+            "method": results[0].get("method", "embeddings"),
+            "prompt_version": results[0].get("prompt_version", "v1"),
             "answers_file": str(answers_path),
             "generator_model": results[0]["model_requested"],
             "judge_model": JUDGE_MODEL,

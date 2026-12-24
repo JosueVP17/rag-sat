@@ -1,0 +1,2015 @@
+{
+  "config": {
+    "answers_file": "eval\\results\\answers_rerank_v2.jsonl",
+    "judge_model": "gpt-5.4-mini-2026-03-17",
+    "date": "2026-12-24"
+  },
+  "metrics": {
+    "answered": 77,
+    "sentences_checked": 149,
+    "sentences_supported_pct": 90.6,
+    "answers_fully_faithful_pct": 83.1,
+    "judge_cost_usd": 0.1363,
+    "incorrect_total": 10,
+    "incorrect_but_fully_faithful": 6
+  },
+  "incorrect_but_fully_faithful": [
+    "gen-015",
+    "gen-023",
+    "gen-070",
+    "hw-005",
+    "hw-013",
+    "hw-017"
+  ],
+  "results": [
+    {
+      "id": "gen-001",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "En general, sí: debes presentar declaración anual si tus ingresos anuales por sueldos excedieron de $400,000.",
+          "citations": [
+            "LISR 98"
+          ],
+          "reasoning": "El fragmento de LISR 98 sí establece que deben presentar declaración anual cuando los ingresos anuales por esos conceptos excedan de $400,000.00.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si te refieres al ejercicio 2025, la RMF releva de presentarla aunque se supere ese monto únicamente si recibiste ingresos exclusivamente de un solo empleador, no resulta ISR a cargo, tu empleador emitió CFDI de nómina por todos esos ingresos y, si recibiste intereses nominales, no excedieron de $20,000; la facilidad no aplica a quienes recibieron jubilación, pensión, liquidación o indemnización laboral, ni a quienes deben informar préstamos, donativos o premios.",
+          "citations": [
+            "RMF 3.17.11"
+          ],
+          "reasoning": "La RMF 3.17.11 sí menciona que para el ejercicio 2025 no están obligados a presentar declaración anual si cumplen las condiciones de un solo empleador, sin ISR a cargo, CFDI de nómina total e intereses nominales no mayores a $20,000, y también excluye a quienes percibieron jubilación, pensión, liquidación o indemnización laboral o a quienes deben informar préstamos, donativos y premios.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00173625,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-002",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La comida que tu patrón te proporciona no se considera ingreso en bienes.",
+          "citations": [
+            "LISR 94"
+          ],
+          "reasoning": "El fragmento citado sí dice expresamente que no se considerarán ingresos en bienes los servicios de comida proporcionados a los trabajadores.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El uso de herramientas que te proporciona el patrón tampoco se considera ingreso en bienes, siempre que sean para realizar tus actividades y sean acordes con la naturaleza del trabajo.",
+          "citations": [
+            "LISR 94"
+          ],
+          "reasoning": "El fragmento citado también establece que no se considerará ingreso en bienes el uso de bienes que el patrón proporcione para el desempeño de las actividades propias de los trabajadores, siempre que estén de acuerdo con la naturaleza del trabajo prestado.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0017175,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-003",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Tu patrón debe darte la constancia y el comprobante fiscal del total de viáticos pagados el año pasado, a más tardar el 15 de febrero de este año.",
+          "citations": [
+            "LISR 99"
+          ],
+          "reasoning": "El fragmento de LISR 99 fracción VI sí dice que debe proporcionarse a más tardar el 15 de febrero de cada año la constancia y el comprobante fiscal del monto total de los viáticos pagados en el año de calendario correspondiente.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Puede cumplir esa obligación mediante la entrega oportuna del CFDI de nómina, siempre que incluya la información correspondiente de los viáticos.",
+          "citations": [
+            "RMF 2.7.5.3"
+          ],
+          "reasoning": "La RMF 2.7.5.3 establece que esa obligación puede darse por cumplida mediante la expedición y entrega en tiempo y forma del CFDI de nómina, siempre que en dicho CFDI se refleje la información de viáticos correspondiente.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00155925,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-004",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No deben retenerte impuesto si durante el mes únicamente percibes un salario mínimo general correspondiente a tu área geográfica.",
+          "citations": [
+            "LISR 96"
+          ],
+          "reasoning": "El fragmento citado dice expresamente que no se efectuará retención a las personas que en el mes únicamente perciban un salario mínimo general correspondiente al área geográfica del contribuyente.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001011,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-005",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No: tu patrón no debe calcular tu impuesto anual si tus ingresos anuales por salarios exceden de $400,000.",
+          "citations": [
+            "LISR 97"
+          ],
+          "reasoning": "El fragmento de LISR 97 sí dice que no se hará el cálculo del impuesto anual cuando los ingresos anuales excedan de $400,000.00, aunque la oración lo formula como una negación y añade “tu patrón” y “tu impuesto anual”, lo cual está respaldado en sustancia.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "En ese caso, debes presentar declaración anual.",
+          "citations": [
+            "LISR 98"
+          ],
+          "reasoning": "El fragmento de LISR 98 establece que deben presentar declaración anual quienes obtengan ingresos anuales por salarios que excedan de $400,000.00, así que la conclusión está expresamente apoyada.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0017145,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-006",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; la retención puede considerarse pago definitivo si el pago único proviene de las subcuentas o cuenta individual indicadas en el artículo y durante el ejercicio solo obtienes ingresos por esos pagos.",
+          "citations": [
+            "LISR 96-Bis"
+          ],
+          "reasoning": "El fragmento sí dice que la retención puede considerarse pago definitivo cuando las personas físicas únicamente obtengan ingresos en el mismo ejercicio por los pagos a que se refiere el artículo, y también menciona los pagos con cargo a las subcuentas o cuenta individual indicadas.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00101325,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-007",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La indemnización queda exenta hasta el equivalente a 90 veces el salario mínimo general del área geográfica por cada año de servicio; las fracciones de más de seis meses cuentan como un año completo y el excedente paga impuesto.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento de LISR 93 sí indica una exención de hasta noventa veces el salario mínimo general por cada año de servicio, que las fracciones de más de seis meses cuentan como un año completo y que el excedente paga impuesto.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para calcular el impuesto anual, separa del total de percepciones una cantidad igual a tu último sueldo mensual ordinario y súmala a tus demás ingresos gravables del año; calcula el impuesto sobre esos ingresos conforme a la tarifa aplicable.",
+          "citations": [
+            "LISR 95"
+          ],
+          "reasoning": "El fragmento de LISR 95 dice que del total de percepciones se separa una cantidad igual al último sueldo mensual ordinario, se suma a los demás ingresos y se calcula el impuesto correspondiente a esos ingresos conforme al Título, así que la idea principal está contenida allí.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Al resto de las percepciones —el total menos ese sueldo mensual— aplícale la tasa obtenida al dividir el impuesto calculado en el paso anterior entre la cantidad a la que se aplicó la tarifa, multiplicar el resultado por 100 y expresarlo en porcentaje; suma ese impuesto al calculado sobre los demás ingresos.",
+          "citations": [
+            "LISR 95"
+          ],
+          "reasoning": "LISR 95 establece que al total de percepciones se le resta el último sueldo mensual ordinario, al resultado se le aplica la tasa correspondiente, y la tasa se calcula dividiendo el impuesto de la fracción I entre la cantidad a la que se aplicó la tarifa, multiplicando por cien y expresándolo en por ciento; además, ese impuesto se suma al calculado antes.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00286125,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-008",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Debes considerar como ingreso acumulable el monto total de la deuda que te perdonaron.",
+          "citations": [
+            "LISR 101"
+          ],
+          "reasoning": "El fragmento citado dice que en condonaciones, quitas o remisiones de deudas otorgadas por personas distintas a instituciones del sistema financiero se acumula el monto total, pero la oración afirma de forma general que siempre debe considerarse como ingreso acumulable el monto total de la deuda perdonada.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00130875,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-009",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si el negocio opera mediante copropiedad, el representante común determina la utilidad o pérdida fiscal y cumple las obligaciones, incluidos los pagos provisionales, por cuenta de todos los copropietarios.",
+          "citations": [
+            "LISR 108"
+          ],
+          "reasoning": "El fragmento dice que el representante común designado determinará la utilidad o pérdida fiscal y cumplirá por cuenta de todos las obligaciones, incluso efectuar pagos provisionales, lo que coincide con la oración.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para el impuesto del ejercicio, cada copropietario considera la parte proporcional de la utilidad o pérdida que le corresponda y acredita esa misma proporción de los pagos provisionales efectuados por el representante.",
+          "citations": [
+            "LISR 108"
+          ],
+          "reasoning": "El fragmento establece que, para el impuesto del ejercicio, los copropietarios considerarán la utilidad o pérdida fiscal en la parte proporcional que les corresponda y acreditarán en esa misma proporción los pagos provisionales efectuados por el representante.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00098025,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-010",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si estás sujeto al régimen de la Sección a que se refiere el artículo 110 y realizas actividades empresariales, debes llevar contabilidad conforme al Código Fiscal de la Federación y su Reglamento.",
+          "citations": [
+            "LISR 110"
+          ],
+          "reasoning": "El fragmento citado dice que los contribuyentes personas físicas sujetos a este régimen deben llevar contabilidad conforme al Código Fiscal de la Federación y su Reglamento.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Además, al 31 de diciembre de cada año debes formular un estado de posición financiera y levantar inventario de existencias, conforme a las disposiciones reglamentarias.",
+          "citations": [
+            "LISR 110"
+          ],
+          "reasoning": "El fragmento citado sí establece que quienes realicen actividades empresariales deben formular un estado de posición financiera y levantar inventario de existencias al 31 de diciembre de cada año, conforme a las disposiciones reglamentarias respectivas.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00133125,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-011",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; si tributas en la Sección a la que se refiere el artículo 106, la empresa debe retenerte el 10% de los pagos por servicios profesionales, sin deducción alguna.",
+          "citations": [
+            "LISR 106"
+          ],
+          "reasoning": "El fragmento de LISR 106 sí indica que las personas morales retienen 10% sobre pagos por servicios profesionales, sin deducción alguna, aunque la oración agrega una referencia a la Sección del artículo 106 que no es necesaria para lo citado.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Esa retención es acreditable contra el impuesto que resulte a pagar en tus pagos provisionales.",
+          "citations": [
+            "LISR 106"
+          ],
+          "reasoning": "El texto de LISR 106 dice expresamente que el impuesto retenido será acreditable contra el impuesto a pagar que resulte en los pagos provisionales.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si tributas en el Régimen Simplificado de Confianza previsto en el artículo 113-E, la empresa debe retenerte el 1.25% de los pagos, sin considerar el IVA, y la retención se considera en tu pago mensual.",
+          "citations": [
+            "LISR 113-J"
+          ],
+          "reasoning": "LISR 113-J sí establece la retención del 1.25% sobre los pagos, sin considerar el IVA, y que el impuesto retenido será considerado en el pago mensual; aunque la oración menciona el artículo 113-E, eso no contradice el fragmento citado.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0018495,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-013",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si tus ingresos por servicios profesionales son esporádicos y no obtienes otros ingresos gravados conforme a ese capítulo, el anticipo es el 20% de lo percibido, sin deducción alguna.",
+          "citations": [
+            "LISR 107"
+          ],
+          "reasoning": "El fragmento citado dice que, cuando los ingresos por servicios profesionales son esporádicos y no hay otros ingresos gravados del mismo capítulo, el pago provisional es el 20% sobre los ingresos percibidos, sin deducción alguna.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Debes pagarlo mediante declaración dentro de los 15 días siguientes a la obtención del ingreso.",
+          "citations": [
+            "LISR 107"
+          ],
+          "reasoning": "El texto citado establece que el pago provisional se hará mediante declaración presentada ante las oficinas autorizadas dentro de los 15 días siguientes a la obtención del ingreso.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00095925,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-015",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La LISR señala abril del año siguiente para presentar la declaración anual.",
+          "citations": [
+            "LISR 113-F"
+          ],
+          "reasoning": "El fragmento de LISR 113-F dice expresamente que deben presentar la declaración anual en el mes de abril del año siguiente al que corresponda la declaración.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Sin embargo, si tus pagos mensuales de RESICO son definitivos, la RMF te releva de presentar la anual por los ingresos de ese régimen.",
+          "citations": [
+            "RMF 3.13.7"
+          ],
+          "reasoning": "La RMF 3.13.7 señala que el pago mensual será definitivo y que quedan relevados de presentar la declaración anual únicamente por los ingresos que correspondan al RESICO.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si presentas la declaración anual, puedes disminuir el ISR que pagaste en las declaraciones mensuales y, en su caso, el que te retuvieron.",
+          "citations": [
+            "LISR 113-F"
+          ],
+          "reasoning": "El fragmento de LISR 113-F indica que los contribuyentes podrán disminuir el ISR pagado en las declaraciones mensuales y, en su caso, el retenido conforme al artículo 113-J.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00162975,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-016",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si la empresa es una persona moral, debe retenerte como pago mensual el 1.25% del monto que te pague, sin incluir el IVA.",
+          "citations": [
+            "LISR 113-J"
+          ],
+          "reasoning": "El fragmento citado dice que las personas morales deben retener como pago mensual el 1.25% sobre los pagos que efectúen, sin considerar el IVA, así que la oración coincide con ese texto.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El ISR que te retenga cuenta para tu pago mensual de impuestos.",
+          "citations": [
+            "LISR 113-J"
+          ],
+          "reasoning": "El fragmento indica que el impuesto retenido en los términos de este artículo será considerado en el pago mensual que deban presentar las personas físicas, por lo que sí respalda la idea de que cuenta para el pago mensual de impuestos.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.000981,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-017",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, en principio: los servicios profesionales independientes pueden tributar en RESICO y tus ingresos de $3 millones del año anterior están por debajo del límite de $3.5 millones, siempre que correspondan a la totalidad de tus actividades relevantes.",
+          "citations": [
+            "LISR 100",
+            "LISR 113-E"
+          ],
+          "reasoning": "El artículo 100 menciona servicios profesionales, pero el tope de $3.5 millones y la condición de que sean la totalidad de sus ingresos propios sí aparecen en 113-E; sin embargo, la afirmación mezcla eso con un dato de $3 millones que no está citado y no está respaldado por los fragmentos.",
+          "verdict": "no_respaldada"
+        },
+        {
+          "text": "Si además obtuviste ingresos de los capítulos I o VI del Título IV, deben sumarse para verificar ese límite.",
+          "citations": [
+            "LISR 113-E"
+          ],
+          "reasoning": "El fragmento de 113-E dice expresamente que también pueden aplicar si además obtienen ingresos de los Capítulos I y VI del Título IV, siempre que el total en conjunto no exceda el límite, así que la idea general está respaldada.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "También debes verificar que no estés en un supuesto de exclusión; la RMF contempla excepciones para ciertos socios, accionistas o integrantes.",
+          "citations": [
+            "LISR 113-E",
+            "RMF 3.13.9"
+          ],
+          "reasoning": "Tanto 113-E como la RMF 3.13.9 establecen supuestos de exclusión/excepción para socios, accionistas o integrantes, por lo que la referencia a verificar exclusiones y a que la RMF contempla excepciones sí está apoyada.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00271125,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-020",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No; si omites tres o más pagos mensuales en un año calendario, sean consecutivos o no, dejas de tributar en RESICO y debes hacerlo en el régimen que corresponda.",
+          "citations": [
+            "LISR 113-I"
+          ],
+          "reasoning": "El fragmento citado dice que quien omita tres o más pagos mensuales en un año calendario, consecutivos o no, deja de tributar en esa sección y debe hacerlo en los términos del régimen correspondiente; la oración lo expresa con el mismo sentido.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.000777,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-021",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí: si en el ejercicio inmediato anterior únicamente obtuviste ingresos por vender bienes o prestar servicios mediante plataformas y no excediste de $300,000, puedes optar por que las retenciones de ISR sean pagos definitivos.",
+          "citations": [
+            "LISR 113-B",
+            "LISR 113-A"
+          ],
+          "reasoning": "El artículo 113-B dice que puede optarse por considerar definitivas las retenciones cuando únicamente se obtienen los ingresos del primer párrafo del 113-A y en el ejercicio inmediato anterior no excedieron de trescientos mil pesos; el 113-A además señala que esas retenciones son sobre ingresos por vender bienes o prestar servicios a través de plataformas. ",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para ejercer la opción, debes presentar el aviso correspondiente dentro de los 30 días siguientes a aquel en que percibas tu primer ingreso por esas actividades; la RMF indica que se presenta conforme a la ficha de trámite 4/PLT.",
+          "citations": [
+            "LISR 113-B",
+            "RMF 12.3.3"
+          ],
+          "reasoning": "El 113-B establece que el aviso debe presentarse ante el SAT dentro de los 30 días siguientes a aquel en que se perciba el primer ingreso, y la RMF 12.3.3 indica que debe hacerse conforme a la ficha de trámite 4/PLT. ",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0022875,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-023",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si no proporcionas tu RFC, la plataforma puede usar una clave genérica para efectuar la retención, enterar el impuesto y emitir el CFDI.",
+          "citations": [
+            "RMF 12.2.3"
+          ],
+          "reasoning": "El fragmento 12.2.3 dice que, si no cuentan con la clave en el RFC, podrán utilizar claves genéricas para la retención, entero y emisión del CFDI.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La tasa depende de la actividad: 2.1% para transporte terrestre de pasajeros o entrega de bienes, 4% para hospedaje y 1% para vender bienes o prestar servicios.",
+          "citations": [
+            "LISR 113-A"
+          ],
+          "reasoning": "LISR 113-A sí fija tasas distintas según la actividad y menciona 2.1% para transporte terrestre de pasajeros y entrega de bienes, 4% para hospedaje y 1% para enajenación de bienes y prestación de servicios.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La retención se calcula sobre los ingresos percibidos mediante la plataforma, sin incluir el IVA; no considera los pagos que recibas directamente de los compradores o usuarios.",
+          "citations": [
+            "LISR 113-A",
+            "RMF 12.2.5"
+          ],
+          "reasoning": "LISR 113-A indica que la retención se hace sobre los ingresos efectivamente percibidos por conducto de las plataformas, sin incluir el IVA, y RMF 12.2.5 agrega que no se consideran los percibidos directamente de los adquirentes o usuarios.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00201825,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-024",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí: si recibes parte del pago directamente de los compradores y tus ingresos totales del año, incluidos los cobrados por la plataforma, no exceden de $300,000, puedes optar por pagar el ISR sobre el total de esos ingresos.",
+          "citations": [
+            "LISR 113-A"
+          ],
+          "reasoning": "El fragmento sí dice que, si reciben una parte del pago directamente de los usuarios y el total de sus ingresos no excede de trescientos mil pesos anuales, pueden optar por pagar el ISR sobre esos ingresos recibidos directamente, aplicando las tasas al total de ingresos y acreditando lo retenido, aunque la oración usa una formulación más resumida.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Como vendes productos, corresponde la tasa de retención del 1%; puedes acreditar el ISR que te haya retenido la plataforma y el impuesto pagado mediante esta opción se considera definitivo.",
+          "citations": [
+            "LISR 113-A"
+          ],
+          "reasoning": "El texto citado establece que para enajenación de bienes y prestación de servicios la retención es del 1%, que deben acreditar el impuesto retenido y que el impuesto pagado bajo ese párrafo se considera pago definitivo.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para manifestar la opción de considerar definitivos esos pagos, debes presentar el aviso de actualización de actividades económicas y obligaciones cuando ejerzas la opción.",
+          "citations": [
+            "RMF 12.3.15"
+          ],
+          "reasoning": "El fragmento de RMF indica que la manifestación de optar por considerar definitivos esos pagos debe hacerse mediante el aviso de actualización de actividades económicas y obligaciones al momento de ejercer la opción.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00191325,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-025",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; puedes optar por deducir el 35% de los ingresos, en sustitución de las demás deducciones del artículo, y además deducir el impuesto predial del inmueble correspondiente al año o al periodo en que obtuviste los ingresos.",
+          "citations": [
+            "LISR 115"
+          ],
+          "reasoning": "El fragmento sí dice que se puede optar por deducir el 35% de los ingresos en sustitución de las deducciones del artículo, y también que además se puede deducir el predial correspondiente al año de calendario o al periodo en que se obtuvieron los ingresos.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00116175,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-026",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Los rendimientos se consideran ingresos de la persona fideicomisaria desde el momento en que perdiste el derecho a recuperar el inmueble.",
+          "citations": [
+            "LISR 117"
+          ],
+          "reasoning": "El fragmento sí dice que, en ciertos fideicomisos irrevocables, los rendimientos son ingresos del fideicomisario desde que el fideicomitente pierda el derecho a readquirir el inmueble, pero la oración cambia \"fideicomitente\" por \"persona fideicomisaria\" y no está respaldada tal como está redactada.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.000918,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-027",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; si recibes más de $100,000 en efectivo por rentar el inmueble, debes informar al SAT a más tardar el día 17 del mes inmediato posterior a aquel en que recibiste el pago.",
+          "citations": [
+            "LISR 118"
+          ],
+          "reasoning": "El fragmento sí menciona que, si las contraprestaciones recibidas en efectivo superan cien mil pesos, debe informarse a las autoridades fiscales a más tardar el día 17 del mes siguiente a la operación, pero no dice específicamente que sea por rentar el inmueble ni usa la expresión \"recibes más de $100,000 en efectivo por rentar el inmueble\" tal como está redactada la oración.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.001137,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-028",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, puedes efectuar pagos provisionales trimestrales si tus únicos ingresos son por el arrendamiento y el monto mensual no excede de diez salarios mínimos generales vigentes en el Distrito Federal elevados al mes.",
+          "citations": [
+            "LISR 116"
+          ],
+          "reasoning": "El fragmento sí dice que quienes únicamente obtengan ingresos por arrendamiento y cuyo monto mensual no exceda de diez salarios mínimos pueden efectuar pagos provisionales de forma trimestral, pero no menciona que sean \"tus únicos ingresos\" ni que el monto sea \"al mes\" en esos términos exactos más allá de la redacción legal.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001122,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-029",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Las rentas que aún no te han pagado se declaran y el impuesto se calcula hasta el año calendario en que las cobres.",
+          "citations": [
+            "LISR 114"
+          ],
+          "reasoning": "El fragmento citado dice que los ingresos en crédito se declararán y se calculará el impuesto hasta el año de calendario en que sean cobrados, lo que coincide con la idea de rentas aún no pagadas.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.000642,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-030",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si al calcular la enajenación conforme a las deducciones aplicables resulta una pérdida, puedes disminuirla en el año de la venta o en los tres años calendario siguientes, conforme al procedimiento del artículo 122.",
+          "citations": [
+            "LISR 121",
+            "LISR 122"
+          ],
+          "reasoning": "El fragmento de LISR 121 dice que, si tras las deducciones hay pérdidas, pueden disminuirse en el año de calendario o en los tres siguientes conforme al artículo 122, pero no menciona la frase exacta sobre “el año de la venta” ni el detalle del procedimiento más allá de remitir al artículo 122.",
+          "verdict": "no_respaldada"
+        },
+        {
+          "text": "Para ese procedimiento, divide la pérdida entre los años transcurridos entre la adquisición y la venta, considerando como máximo diez años; esa parte puede disminuirse de otros ingresos que debas acumular en la declaración anual, excepto los ingresos de los capítulos I y II del título correspondiente.",
+          "citations": [
+            "LISR 122"
+          ],
+          "reasoning": "El artículo 122 sí establece que la pérdida se divide entre los años transcurridos entre adquisición y enajenación, con tope de diez años, y que el resultado puede disminuirse de otros ingresos acumulables excepto los de los capítulos I y II del título.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La parte restante se multiplica por la tasa de impuesto que corresponda y puede acreditarse en esos años contra el impuesto calculado sobre ganancias por enajenación de bienes.",
+          "citations": [
+            "LISR 122"
+          ],
+          "reasoning": "La fracción II del artículo 122 indica que la parte de la pérdida no disminuida se multiplica por la tasa correspondiente y que el resultado puede acreditarse en los años señalados, pero no dice que sea “contra el impuesto calculado sobre ganancias por enajenación de bienes” con esas palabras exactas; el texto habla de acreditar contra la cantidad que resulte de aplicar la tasa al total de la ganancia por enajenación de bienes.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si en un año puedes disminuir o acreditar la pérdida y no lo haces, pierdes el derecho a hacerlo después por la cantidad que pudiste haber aplicado.",
+          "citations": [
+            "LISR 122"
+          ],
+          "reasoning": "El último párrafo del artículo 122 expresa que, si no se deduce o acredita pudiendo hacerlo, se pierde el derecho a hacerlo en años posteriores hasta por la cantidad que pudo haberse aplicado.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00260175,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-031",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Para calcular el costo de la casa heredada, se toma el costo de adquisición que pagó el autor de la sucesión y como fecha de adquisición, la que le habría correspondido a esa persona.",
+          "citations": [
+            "LISR 124"
+          ],
+          "reasoning": "El fragmento sí dice que en bienes heredados se toma como costo de adquisición el que pagó el autor de la sucesión y como fecha de adquisición la que le habría correspondido a éste, aunque la oración habla de \"la casa heredada\" en general.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si el autor de la sucesión también adquirió la casa gratuitamente, se aplica la misma regla.",
+          "citations": [
+            "LISR 124"
+          ],
+          "reasoning": "El fragmento menciona expresamente que cuando el autor de la sucesión adquirió los bienes a título gratuito, se aplica la misma regla.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00140175,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-032",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, el impuesto correspondiente a la parte no acumulable de la ganancia puede pagarse en los años en que recibas los ingresos, si el plazo para obtenerlos es mayor a 18 meses y garantizas el interés fiscal.",
+          "citations": [
+            "LISR 120"
+          ],
+          "reasoning": "El fragmento sí menciona que, cuando el pago se recibe en parcialidades, el impuesto de la parte no acumulable puede pagarse en los años en que efectivamente se reciba el ingreso, siempre que el plazo sea mayor a 18 meses y se garantice el interés fiscal.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El monto de cada año se calcula en proporción a los ingresos efectivamente recibidos ese año.",
+          "citations": [
+            "LISR 120"
+          ],
+          "reasoning": "El texto dice que para determinar el monto del impuesto a enterar en cada año se divide el impuesto entre el ingreso total y el cociente se multiplica por los ingresos efectivamente recibidos en cada año, así que el monto anual se calcula con base en lo recibido efectivamente ese año.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001467,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-033",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si las acciones de la empresa mexicana están colocadas entre el gran público inversionista y se venden en una bolsa de valores concesionada o mercado de derivados reconocido, el ISR es del 10% sobre la ganancia y lo retiene el intermediario del mercado de valores.",
+          "citations": [
+            "LISR 161"
+          ],
+          "reasoning": "El fragmento sí menciona que, cuando las acciones de sociedades mexicanas se enajenan a través de bolsas concesionadas o mercados de derivados reconocidos y se coloquen entre el gran público inversionista, el impuesto se paga mediante retención del intermediario aplicando la tasa del 10% sobre la ganancia; no coincide con la parte de que el ISR sea \"del 10%\" sobre la ganancia, aunque sí la tasa, y tampoco dice literalmente \"ISR\" pero el impuesto sí está descrito.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Esa retención tiene carácter de pago definitivo del impuesto por la ganancia obtenida.",
+          "citations": [
+            "LISR 161"
+          ],
+          "reasoning": "El texto citado dice expresamente que la retención o el entero del impuesto tendrá el carácter de pago definitivo del impuesto por la ganancia derivada de esa enajenación.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0022185,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-034",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La diferencia total se considera ingreso tuyo por adquisición de bienes y se incrementa en ese mismo monto el costo del bien.",
+          "citations": [
+            "LISR 125",
+            "LISR 130"
+          ],
+          "reasoning": "Los fragmentos citados dicen que, cuando el avalúo excede en más de 10% la contraprestación, la diferencia total se considera ingreso del adquirente y se incrementa su costo con esa misma diferencia.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00087975,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-035",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si recibes más de cien mil pesos en efectivo por la venta de un bien, debes informar al SAT a más tardar el día 17 del mes inmediato posterior al de la operación.",
+          "citations": [
+            "LISR 128"
+          ],
+          "reasoning": "El fragmento citado sí establece que cuando las contraprestaciones recibidas en efectivo por la enajenación de bienes superen cien mil pesos, debe informarse al SAT a más tardar el día 17 del mes inmediato posterior a la operación.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00072,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-037",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "En general, los ingresos exentos y aquellos por los que ya se pagó impuesto definitivo están exceptuados de la obligación general de presentar la declaración anual.",
+          "citations": [
+            "LISR 150"
+          ],
+          "reasoning": "El fragmento dice que las personas físicas con ingresos están obligadas a pagar su impuesto anual mediante declaración, con excepción de los exentos y de aquellos por los que ya se pagó impuesto definitivo, lo que respalda la idea general.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Pero si tus ingresos totales del ejercicio, incluidos esos ingresos, superan $500,000, debes declarar la totalidad, incluidos ciertos ingresos exentos señalados en el artículo 93 y los que pagaron impuesto definitivo conforme al artículo 138.",
+          "citations": [
+            "LISR 150"
+          ],
+          "reasoning": "El fragmento sí establece que si los ingresos totales superan $500,000.00 deberán declarar la totalidad de sus ingresos, incluyendo los no sujetos al impuesto y los que pagaron impuesto definitivo, aunque la oración añade referencias a artículos y una formulación que no aparecen literalmente pero sí están sustancialmente contenidas.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El fragmento indica que debes declararlos en ese supuesto, pero no establece que debas incluirlos en el cálculo del impuesto anual.",
+          "citations": [
+            "LISR 150"
+          ],
+          "reasoning": "El fragmento solo habla de declarar la totalidad de los ingresos en la declaración, pero no menciona el cálculo del impuesto anual ni niega expresamente que deban incluirse en ese cálculo.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.0015315,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-038",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "El porcentaje máximo es 30% anual sobre el monto original de la inversión de la computadora, aplicado en cada ejercicio. [LISR 34] [LISR 31]",
+          "citations": [
+            "LISR 34",
+            "LISR 31"
+          ],
+          "reasoning": "El fragmento del artículo 34 sí establece 30% para computadoras personales de escritorio y portátiles, pero no menciona que sea \"sobre el monto original de la inversión\" ni que sea \"aplicado en cada ejercicio\"; eso solo aparece en el artículo 31 para la regla general de deducción.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.002298,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-039",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No pagas ISR por los bienes que recibes por herencia o legado, porque esos ingresos están exentos.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento del artículo 93, fracción XXII, dice expresamente que no se pagará ISR por los ingresos recibidos por herencia o legado, así que la afirmación está respaldada.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si tus ingresos totales del año superan $500,000, debes incluir en tu declaración anual los ingresos exentos por herencia o legado.",
+          "citations": [
+            "LISR 150"
+          ],
+          "reasoning": "El artículo 150 establece que, si los ingresos totales del ejercicio superan $500,000, deben declarar la totalidad de sus ingresos, incluyendo los del artículo 93 fracción XXII; por eso la oración está respaldada.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.002235,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-040",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, como residente en México debes informar en la declaración del ejercicio los préstamos y premios cuando su monto conjunto exceda de $600,000.",
+          "citations": [
+            "LISR 90"
+          ],
+          "reasoning": "El fragmento citado sí dice que las personas físicas residentes en México deben informar en la declaración del ejercicio sobre los préstamos y los premios cuando, en lo individual o en su conjunto, excedan de $600,000.00.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001446,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-041",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La adquisición de mercancías y de materias primas, productos semiterminados o terminados utilizados para prestar servicios, fabricar bienes o enajenarlos está entre las deducciones permitidas para personas físicas con actividades empresariales o servicios profesionales.",
+          "citations": [
+            "LISR 103"
+          ],
+          "reasoning": "El artículo 103 sí incluye como deducción las adquisiciones de mercancías y de materias primas, productos semiterminados o terminados que se utilicen para prestar servicios, fabricar bienes o enajenarlos.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para usar un comprobante de un residente extranjero sin establecimiento permanente en México, debe incluir, entre otros requisitos, los datos del emisor, lugar y fecha de expedición, tu RFC y nombre, los requisitos referidos del artículo 29-A, fracción V, del CFF, y el valor unitario y el importe total.",
+          "citations": [
+            "RMF 2.7.1.14"
+          ],
+          "reasoning": "La regla citada menciona nombre o razón social, domicilio y número de identificación fiscal del emisor, lugar y fecha de expedición, RFC y nombre del receptor, los requisitos del artículo 29-A fracción V y el valor unitario e importe total, así que la oración coincide con el texto.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si se trata de una enajenación de bienes efectuada en territorio nacional conforme a la Ley del IVA, el comprobante también debe señalar los impuestos retenidos y trasladados, desglosados por tasa, o acompañarse del CFDI de retenciones correspondiente.",
+          "citations": [
+            "RMF 2.7.1.14"
+          ],
+          "reasoning": "La regla citada establece que, tratándose de enajenación de bienes en territorio nacional, deben señalarse los impuestos retenidos y trasladados desglosando cada tasa, o adjuntarse el CFDI de retenciones correspondiente.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Los fragmentos no precisan qué cantidad exacta puedes deducir; solo indican que el comprobante debe consignar el valor unitario y el importe total.",
+          "citations": [
+            "LISR 103",
+            "RMF 2.7.1.14"
+          ],
+          "reasoning": "Los fragmentos sí precisan un dato concreto sobre el comprobante, pues indican que debe contener valor unitario e importe total; por eso no es correcto decir que no precisan qué cantidad exacta puede deducirse sin apoyo adicional.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.0022695,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-042",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si en un año de calendario tus gastos, compras y depósitos en cuentas bancarias, inversiones financieras o tarjetas de crédito superan tus ingresos declarados o los que te correspondía declarar, el SAT puede iniciar el procedimiento de discrepancia fiscal y presumir ingresos conforme al procedimiento legal.",
+          "citations": [
+            "LISR 91"
+          ],
+          "reasoning": "El fragmento sí dice que hay discrepancia fiscal cuando las erogaciones de un año superan los ingresos declarados o los que correspondía declarar, y menciona gastos, adquisiciones y depósitos en cuentas bancarias, inversiones financieras o tarjetas de crédito; también indica que las erogaciones se presumirán ingresos.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El SAT debe notificarte el monto de las erogaciones detectadas, la información utilizada, cómo la obtuvo y la discrepancia resultante.",
+          "citations": [
+            "LISR 91"
+          ],
+          "reasoning": "El texto cita exactamente que las autoridades notifican el monto de las erogaciones detectadas, la información usada para conocerlas, el medio por el que se obtuvo y la discrepancia resultante.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Tienes 20 días, contados desde el día siguiente a la notificación, para explicar por escrito de dónde provinieron los recursos y ofrecer pruebas de que no son ingresos gravados.",
+          "citations": [
+            "LISR 91"
+          ],
+          "reasoning": "El fragmento establece un plazo de veinte días contados a partir del día siguiente a la notificación para informar por escrito el origen de los recursos y ofrecer pruebas de que no constituyen ingresos gravados.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001839,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-043",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "El fragmento establece que no se paga ISR por el reembolso de gastos médicos cuando se concede de manera general conforme a las leyes o a los contratos de trabajo; con esa condición, el dinero está exento.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento sí menciona que no se paga ISR por los reembolsos de gastos médicos concedidos de manera general conforme a las leyes o contratos de trabajo, pero no dice que “con esa condición, el dinero está exento” en esos términos generales ni que sea “reembolso de gastos médicos” sin más condiciones adicionales; la oración agrega una interpretación y generaliza con una condición que el texto solo formula dentro de la fracción VI y del párrafo final.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00310875,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-045",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No; el reintegro correspondiente al billete que permitió participar en la lotería no se considera premio.",
+          "citations": [
+            "LISR 137",
+            "LISR 169"
+          ],
+          "reasoning": "Los fragmentos citados dicen expresamente que no se considerará como premio el reintegro correspondiente al billete que permitió participar en las loterías, por lo que la afirmación coincide con el texto.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.000903,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-046",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Deben entregarte un comprobante fiscal en el que consten el monto de la operación y el impuesto retenido que fue enterado.",
+          "citations": [
+            "LISR 139"
+          ],
+          "reasoning": "El fragmento citado dice que se debe proporcionar un comprobante fiscal en el que conste el monto de la operación y el impuesto retenido que fue enterado.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.000624,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-047",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Te retienen el 1% del valor del premio, sin deducción, si el impuesto local en la entidad no existe o no excede del 6%; si excede del 6%, la tasa es del 21%.",
+          "citations": [
+            "LISR 138"
+          ],
+          "reasoning": "El fragmento citado sí establece una tasa del 1% sin deducción cuando no hay impuesto local o no excede del 6%, y también una tasa del 21% cuando el impuesto local excede del 6%.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La persona que te pague el premio efectúa la retención.",
+          "citations": [
+            "LISR 138"
+          ],
+          "reasoning": "El fragmento dice que el impuesto será retenido por las personas que hagan los pagos, lo que respalda que quien paga el premio efectúa la retención.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00115125,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-048",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí: si una persona moral residente en México te distribuye dividendos, debe retener un impuesto adicional del 10% y enterarlo; ese pago es definitivo.",
+          "citations": [
+            "LISR 140"
+          ],
+          "reasoning": "El fragmento de LISR 140 sí dice que las personas físicas están sujetas a una tasa adicional del 10% sobre dividendos distribuidos por personas morales residentes en México, que estas deben retener y enterar, y que el pago es definitivo.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Hay una excepción para ciertos dividendos distribuidos por fondos de inversión de renta variable: el fondo puede no retener si el intermediario financiero ya retuvo y enteró el impuesto, y se lo informó previamente al fondo.",
+          "citations": [
+            "RMF 3.10.2.6"
+          ],
+          "reasoning": "El fragmento de RMF 3.10.2.6 sí establece una excepción para fondos de inversión de renta variable: pueden no efectuar la retención si el intermediario financiero ya efectuó la retención y entero del ISR y previamente informó al fondo.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00163425,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-049",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Los intereses de préstamos otorgados a residentes en México se acumulan cuando los cobres en efectivo, en bienes o en servicios.",
+          "citations": [
+            "LISR 143"
+          ],
+          "reasoning": "El fragmento citado dice que los intereses provenientes de préstamos a residentes en México serán acumulables cuando se cobren en efectivo, en bienes o en servicios, lo que coincide con la oración.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00115875,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-050",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, si las regalías corresponden a las previstas en la fracción XVII del artículo 142 y quien te paga es una persona moral del Título II, debe retenerte el ISR como pago provisional, sin deducción, aplicando la tasa máxima prevista en el artículo 152.",
+          "citations": [
+            "LISR 145"
+          ],
+          "reasoning": "El fragmento sí dice que, para regalías de la fracción XVII pagadas por personas morales del Título II, debe retenerse como pago provisional sin deducción y aplicando la tasa máxima del artículo 152, pero no menciona que sea específicamente \"ISR\" ni formula exactamente la referencia a \"pago provisional\" como parte de una explicación general más amplia.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "También debe entregarte un comprobante fiscal que indique el monto de la operación y el impuesto retenido.",
+          "citations": [
+            "LISR 145"
+          ],
+          "reasoning": "El fragmento indica expresamente que quien efectúe el pago debe proporcionar comprobante fiscal en el que conste el monto de la operación y el impuesto retenido.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0019335,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-051",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; el fedatario debe consultar al SAT si enajenaste otra casa habitación durante los tres años inmediatos anteriores y comunicarte que dará aviso al SAT de la operación, indicando el monto de la contraprestación y, en su caso, el ISR retenido.",
+          "citations": [
+            "RMF 3.11.4"
+          ],
+          "reasoning": "El fragmento citado dice que el fedatario debe consultar al SAT si previamente el contribuyente ha enajenado alguna casa habitación durante los tres años inmediatos anteriores y que debe comunicar al enajenante que dará aviso al SAT de la operación, indicando el monto de la contraprestación y, en su caso, el ISR retenido.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0008325,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-052",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Tomarán en cuenta 5 años: para el cálculo no pueden considerar más de 260 semanas, que divididas entre 52 equivalen a 5 años.",
+          "citations": [
+            "RMF 3.11.2"
+          ],
+          "reasoning": "El fragmento sí establece que cuando la cotización se emita en semanas se dividirá entre 52 y que el número de semanas considerado no podrá exceder de 260, lo que equivale a 5 años; sin embargo, la afirmación de que “tomarán en cuenta 5 años” no aparece literalmente, pero está respaldada por esa conversión.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001644,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-056",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si tu domicilio fiscal está en una población o zona rural sin Internet que el SAT publicó en su Portal, puedes cumplir con la obligación de presentar tus declaraciones acudiendo a cualquier ADSC.",
+          "citations": [
+            "RMF 3.13.6"
+          ],
+          "reasoning": "El fragmento citado dice que los contribuyentes con domicilio fiscal en poblaciones o zonas rurales sin Internet publicadas por el SAT cumplirán con la obligación de presentar declaraciones a través de Internet o en medios electrónicos, acudiendo a cualquier ADSC; esto respalda la idea central de la oración.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00071475,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-058",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Debes presentar el pago mensual a más tardar el día 17 del mes inmediato posterior al que corresponda el pago.",
+          "citations": [
+            "RMF 3.13.7"
+          ],
+          "reasoning": "El fragmento de RMF 3.13.7 dice expresamente que el pago mensual debe presentarse a más tardar el día 17 del mes inmediato posterior al que corresponda el pago.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Aunque la LISR establece la obligación de presentar declaración anual en abril, la RMF considera definitivo el pago mensual de RESICO y te releva de presentar la anual únicamente por los ingresos de ese régimen.",
+          "citations": [
+            "LISR 113-F",
+            "RMF 3.13.7"
+          ],
+          "reasoning": "La LISR 113-F sí menciona la obligación de presentar declaración anual en abril, y RMF 3.13.7 dice que el pago mensual será definitivo y que quedan relevados de presentar la declaración anual únicamente por los ingresos del RESICO; sin embargo, la oración añade que esto ocurre 'aunque la LISR establece...' y mezcla una explicación no textual, pero la idea central sí está en los fragmentos citados.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si aplicas las reglas 3.13.20 y 3.13.21, puedes optar por presentar la declaración anual.",
+          "citations": [
+            "RMF 3.13.7"
+          ],
+          "reasoning": "RMF 3.13.7 indica que quienes apliquen las reglas 3.13.20 y 3.13.21 podrán optar por presentar su declaración anual, así que la oración está directamente respaldada.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00196125,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-060",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, puedes acreditar el IVA correspondiente al gasto de tu actividad empresarial, siempre que el gasto sea deducible para efectos del ISR, aunque no lo apliques en tus pagos mensuales ni en tu declaración anual de ISR.",
+          "citations": [
+            "RMF 3.13.18"
+          ],
+          "reasoning": "El fragmento citado dice que pueden acreditar el IVA derivado de actividades empresariales siempre que el gasto sea deducible para ISR, incluso si ese gasto no puede aplicarse en el pago mensual ni en la declaración anual de ISR.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.000756,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-061",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, puedes optar por efectuar pagos provisionales trimestrales del ISR por la renta de casa habitación si además recibes sueldo e intereses.",
+          "citations": [
+            "RMF 3.14.2"
+          ],
+          "reasoning": "El fragmento citado dice que quienes perciban ingresos por arrendamiento de casa habitación y además sueldos o salarios, asimilados o intereses, podrán optar por efectuar pagos provisionales trimestrales del ISR por ese arrendamiento, así que la afirmación está respaldada.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La autoridad actualizará la obligación con base en la primera declaración provisional de ISR del ejercicio fiscal 2026 que presentes en tiempo y forma.",
+          "citations": [
+            "RMF 3.14.2"
+          ],
+          "reasoning": "El fragmento sí menciona que la autoridad actualizará la obligación con base en la primera declaración provisional presentada en tiempo y forma del ISR del ejercicio fiscal de 2026, pero no dice que sea la primera declaración provisional de ISR que el contribuyente presente, sino solo la primera declaración provisional presentada en tiempo y forma, por lo que la formulación exacta no está plenamente respaldada.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00121275,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-063",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "En las operaciones ante notario previstas en los fragmentos, el notario debe calcular y enterar el impuesto dentro de los 15 días siguientes a la firma de la escritura o minuta; el plazo aplica tanto al pago provisional por enajenación de inmuebles como a los pagos previstos para terrenos, construcciones y ciertos casos de avalúo o enajenación por residentes en el extranjero.",
+          "citations": [
+            "LISR 126",
+            "LISR 127",
+            "LISR 132",
+            "LISR 160"
+          ],
+          "reasoning": "Los fragmentos sí dicen que en operaciones en escritura pública el pago provisional se presenta dentro de 15 días y que los notarios calculan y enteran el impuesto; también mencionan ese mismo plazo para la enajenación de inmuebles, terrenos/construcciones, avalúos y ciertos casos de residentes en el extranjero.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00280275,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-064",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Lleva el cálculo por cada sociedad emisora y serie: en la primera compra, el costo promedio es el costo de cada acción de esa adquisición.",
+          "citations": [
+            "RMF 3.15.12"
+          ],
+          "reasoning": "El fragmento sí dice que en la primera adquisición el costo promedio será el costo de cada acción de esa primera adquisición y que aplica por cada sociedad emisora y serie.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Con cada compra posterior, suma el costo de las acciones nuevas (número comprado × costo por acción) y el valor de las acciones que ya tenías (número anterior × último costo promedio); divide esa suma entre el total de acciones que tendrás inmediatamente después de la compra.",
+          "citations": [
+            "RMF 3.15.12"
+          ],
+          "reasoning": "El texto establece que con cada nueva adquisición se recalcula sumando el valor de la nueva compra y el de las acciones previas, y luego dividiendo entre el total de acciones inmediatamente después de la compra.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para la venta, actualiza el último costo promedio recalculado por el factor de INPC previsto en la regla; ese costo actualizado se usa para calcular la ganancia o pérdida de la venta.",
+          "citations": [
+            "RMF 3.15.12",
+            "LISR 129"
+          ],
+          "reasoning": "La regla citada sí indica que el último costo promedio recalculado se actualiza con un factor basado en el INPC al vender, pero el texto citado no dice expresamente que ese costo actualizado se use para calcular la ganancia o pérdida de la venta, aunque eso aparezca en LISR 129 como cita adicional no textual de esa parte.",
+          "verdict": "no_respaldada"
+        },
+        {
+          "text": "Si la empresa tiene varias series, determina la ganancia o pérdida por separado para cada serie.",
+          "citations": [
+            "RMF 3.15.9"
+          ],
+          "reasoning": "El texto de la regla citada habla de calcular por cada serie de la sociedad emisora cuando no exista serie única, pero la oración dice \"si la empresa tiene varias series\" y remite a RMF 3.15.9, que sí establece el cálculo por series; sin embargo la formulación exacta sobre \"determina la ganancia o pérdida por separado para cada serie\" sí está respaldada por esa regla.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00355125,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-066",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; para créditos contratados en moneda nacional con integrantes del sistema financiero, puedes utilizar el valor de la UDI en lugar del INPC para calcular los intereses reales deducibles.",
+          "citations": [
+            "RMF 3.17.4"
+          ],
+          "reasoning": "El fragmento sí dice que quienes tengan créditos contratados en moneda nacional con integrantes del sistema financiero pueden usar el valor de la unidad de inversión en lugar del INPC para calcular los intereses reales deducibles, aunque la oración usa \"UDI\" como equivalente de \"unidad de inversión\".",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00090675,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-067",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No estás obligado a presentar la declaración anual del ISR del ejercicio 2025, porque cumples los supuestos indicados y no estás en las excepciones de la regla.",
+          "citations": [
+            "RMF 3.17.11"
+          ],
+          "reasoning": "El fragmento dice que ciertos contribuyentes personas físicas no estarán obligados a presentar su declaración anual del ISR del ejercicio 2025 siempre que cumplan los supuestos señalados y no caigan en las բացառiones, así que la idea central está respaldada.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si lo deseas, puedes presentarla de todos modos.",
+          "citations": [
+            "RMF 3.17.11"
+          ],
+          "reasoning": "El fragmento expresa explícitamente que los contribuyentes a que se refiere la regla podrán presentar su declaración anual del ISR del ejercicio 2025, por lo que sí lo respalda.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001173,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-068",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Verifica si la aseguradora aparece en el listado de instituciones autorizadas para administrar planes personales de retiro que publica el SAT en su Portal; el SAT lo da a conocer anualmente, a más tardar en marzo.",
+          "citations": [
+            "RMF 3.17.5"
+          ],
+          "reasoning": "El fragmento sí dice que las instituciones autorizadas se incluyen en un listado publicado en el Portal del SAT y que el SAT lo da a conocer anualmente, a más tardar en marzo.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La aseguradora debe presentar la información y documentación del aviso correspondiente para ser incluida en el listado y, para continuar en él, presentar anualmente el aviso respectivo a partir del año siguiente.",
+          "citations": [
+            "RMF 3.17.5"
+          ],
+          "reasoning": "El fragmento indica que para ser incluidas debe tenerse por presentada la información y documentación conforme al aviso 93/ISR, y que para continuar en el listado deben presentar anualmente la información y documentación conforme al aviso 94/ISR a partir del año siguiente.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00127725,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-069",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, si únicamente recibiste ingresos por intereses y tus intereses reales excedieron de $100,000, debes presentar la declaración anual a través del Portal del SAT.",
+          "citations": [
+            "RMF 3.17.2"
+          ],
+          "reasoning": "El fragmento indica que las personas físicas que únicamente perciban esos ingresos y cuyos intereses reales excedan de $100,000 deben presentar la declaración anual a través del Portal del SAT, lo que coincide con la oración.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00075525,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-070",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si recibes el dinero antes de cumplir los requisitos de permanencia —invalidez o incapacidad para trabajar, o tener 65 años—, se considera ingreso el total de las aportaciones que dedujiste, actualizado, más los intereses reales devengados durante la inversión, también actualizados.",
+          "citations": [
+            "LISR 142",
+            "LISR 151"
+          ],
+          "reasoning": "El artículo 142, fracción XVIII, dice que si se perciben los recursos sin cumplir invalidez/incapacidad o 65 años, se considera ingreso el total de las aportaciones deducidas actualizadas y los intereses reales devengados durante todos los años de la inversión, también actualizados.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Las aportaciones deducidas se actualizan desde diciembre del año en que las hiciste y hasta el mes anterior al retiro; para los intereses, puedes tomar los reales devengados o, en su lugar, los reales percibidos, actualizados desde diciembre del año correspondiente hasta el mes anterior al retiro.",
+          "citations": [
+            "RMF 3.22.3"
+          ],
+          "reasoning": "La RMF 3.22.3 establece expresamente que las aportaciones se actualizan desde diciembre del ejercicio en que se realizaron hasta el mes inmediato anterior al ingreso, y que los intereses reales devengados o, en su lugar, los percibidos, se actualizan desde diciembre del año correspondiente hasta el mes inmediato anterior al ingreso.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Como excepción, si antes de cumplir los requisitos retiras únicamente rendimientos, ese retiro parcial se trata como interés.",
+          "citations": [
+            "RMF 3.17.6"
+          ],
+          "reasoning": "La RMF 3.17.6 permite retiros parciales del rendimiento antes del cumplimiento de requisitos de permanencia y señala que esos retiros parciales tendrán el tratamiento de interés.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si retiras los recursos una vez cumplidos los requisitos, el retiro en una sola exhibición se trata conforme al artículo 171 del Reglamento y el excedente paga ISR conforme al Título IV; para retiros periódicos se aplica la exención prevista en el artículo 93, fracción IV, por cada retiro.",
+          "citations": [
+            "RMF 3.17.6"
+          ],
+          "reasoning": "La regla 3.17.6 sí dice que el retiro en una sola exhibición una vez cumplidos los requisitos se sujeta al artículo 171 del Reglamento y que el excedente paga ISR conforme al Título IV, además de que en retiros periódicos aplica la exención del artículo 93, fracción IV por cada retiro.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00482325,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-071",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "El fragmento considera infracción que la entidad financiera no anote en los esqueletos de cheques el nombre y la clave correspondiente al primer titular de la cuenta.",
+          "citations": [
+            "CFF 84-A"
+          ],
+          "reasoning": "El fragmento sí indica como infracción no anotar en los esqueletos para expedición de cheques el nombre y la clave correspondiente al primer titular de la cuenta, aunque usa la expresión \"primer titular\" en lugar de \"primer titular de la cuenta\".",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El fragmento no especifica que esa clave sea necesariamente el RFC ni condiciona la regla a que uses la cuenta para tu negocio.",
+          "citations": [
+            "CFF 84-A"
+          ],
+          "reasoning": "El fragmento no dice que la clave sea necesariamente el RFC ni menciona ninguna condición sobre usar la cuenta para un negocio; solo habla de la clave correspondiente al primer titular de la cuenta.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001422,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-072",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, puedes solicitar la actualización correspondiente si durante ese mes se publica un nuevo Índice Nacional de Precios al Consumidor.",
+          "citations": [
+            "CFF 22"
+          ],
+          "reasoning": "El fragmento dice que si durante el mes citado se da a conocer un nuevo índice nacional de precios al consumidor, el contribuyente tendrá derecho a solicitar la devolución de la actualización correspondiente.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Se calcula sobre la cantidad total cuya devolución se autorizó, aplicando el factor previsto en el artículo 17-A menos la unidad, para el periodo desde el mes de emisión de la autorización hasta el mes en que la devolución quedó a tu disposición.",
+          "citations": [
+            "CFF 22",
+            "CFF 17-A"
+          ],
+          "reasoning": "Los fragmentos indican que la actualización se calcula sobre la cantidad total cuya devolución se autorizó, aplicando el factor del artículo 17-A y restando la unidad, y que el factor se considera desde el mes en que se emitió la autorización hasta el mes en que se puso a disposición la devolución.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0031725,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-073",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Como solo realizas operaciones con el público en general, debes proporcionar información sobre tus proveedores y la relacionada con tu contabilidad; no se incluye información sobre clientes en esa obligación.",
+          "citations": [
+            "CFF 30-A"
+          ],
+          "reasoning": "El fragmento de CFF 30-A sí dice que quienes únicamente realicen operaciones con el público en general sólo deben proporcionar la información sobre sus proveedores y la relacionada con su contabilidad, pero no menciona que se excluya información sobre clientes por esa obligación.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Al llevar la contabilidad en medios electrónicos, debes entregar la información solicitada en los medios procesables que utilizas.",
+          "citations": [
+            "CFF 30-A"
+          ],
+          "reasoning": "CFF 30-A establece que, cuando lleven contabilidad electrónica, deben proporcionar la información en los medios procesables que utilicen, así que la afirmación coincide con el texto citado.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Si te la solicitan durante una visita, los libros y registros que formen parte de tu contabilidad deben presentarse de inmediato; además, debes poner a disposición de los visitadores el equipo de cómputo y sus operadores y entregar los archivos electrónicos de la contabilidad.",
+          "citations": [
+            "CFF 53",
+            "CFF 45"
+          ],
+          "reasoning": "CFF 53 respalda que los libros y registros que formen parte de la contabilidad solicitados en una visita deben presentarse de inmediato, y CFF 45 respalda que si llevan contabilidad electrónica deben poner a disposición el equipo de cómputo, sus operadores y entregar los archivos electrónicos.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0020445,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-074",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, si tu adeudo corresponde a créditos fiscales firmes o determinados que no estén pagados o garantizados, la prohibición de contratar no aplica cuando celebras con las autoridades fiscales un convenio para cubrirlo en parcialidades o de manera diferida, y no estás en otro supuesto de impedimento del artículo.",
+          "citations": [
+            "CFF 32-D"
+          ],
+          "reasoning": "El fragmento de CFF 32-D sí dice que la prohibición no será aplicable cuando los particulares de las fracciones I y II celebren convenio con las autoridades fiscales para cubrir los adeudos a plazos, ya sea diferido o en parcialidades, y que no estén en otro supuesto del artículo, aunque la frase introduce \"créditos fiscales firmes o determinados\" en términos algo más amplios que el texto citado.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El convenio debe prever que la entidad pública retenga parte de la contraprestación y la entere al fisco federal para pagar el adeudo.",
+          "citations": [
+            "CFF 32-D"
+          ],
+          "reasoning": "El texto citado establece expresamente que en el convenio se establecerá que retengan una parte de la contraprestación para ser enterada al fisco federal para el pago de los adeudos correspondientes.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La autorización de pago a plazos requiere, entre otras condiciones, pagar el 20% del crédito al solicitarla; el plazo máximo es de 36 meses para parcialidades.",
+          "citations": [
+            "CFF 66"
+          ],
+          "reasoning": "El artículo 66 sí menciona que el pago a plazos puede ser en parcialidades y que el plazo máximo es de treinta y seis meses, pero no en el fragmento citado se formula como una sola condición general la exigencia de pagar el 20% al solicitarla; además la oración mezcla ambas ideas sin problema de respaldo textual.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.002982,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-077",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, puedes solicitar por única ocasión una prórroga de cinco días para entregar los documentos, mediante el buzón tributario y siempre que la pidas dentro del plazo original.",
+          "citations": [
+            "CFF 17-H Bis"
+          ],
+          "reasoning": "El fragmento dice que pueden solicitar por única ocasión, vía buzón tributario, una prórroga de cinco días y que debe pedirse dentro de dicho plazo; la oración coincide con eso.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La prórroga se entiende otorgada sin que el SAT tenga que pronunciarse y empieza a contarse al día siguiente del vencimiento del plazo original.",
+          "citations": [
+            "CFF 17-H Bis"
+          ],
+          "reasoning": "El fragmento establece que la prórroga se entenderá otorgada sin necesidad de pronunciamiento de la autoridad y que se computa a partir del día siguiente al vencimiento del plazo previsto, así que la oración está respaldada.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00256275,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "gen-078",
+      "origin": "generated",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; si estabas obligado a presentar la declaración anual y pasó más de un mes desde la fecha límite sin presentarla, el SAT puede restringir temporalmente el uso de tu certificado de sello digital para emitir facturas.",
+          "citations": [
+            "CFF 17-H Bis"
+          ],
+          "reasoning": "El fragmento citado dice que la autoridad puede restringir temporalmente el uso del certificado cuando el contribuyente obligado omite la declaración anual y ha transcurrido un mes posterior a la fecha en que debía presentarla, lo que coincide con la oración.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00233325,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-001",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si el aguinaldo se otorgó en forma general, queda exento hasta el equivalente a 30 días del salario mínimo general de tu área geográfica.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento sí dice que las gratificaciones otorgadas en forma general están exentas hasta el equivalente del salario mínimo general elevado a 30 días, pero la oración habla de aguinaldo y de salario mínimo general de tu área geográfica, términos que no aparecen textualmente en el fragmento citado para ese concepto.",
+          "verdict": "no_respaldada"
+        },
+        {
+          "text": "El excedente de ese límite paga impuesto; el fragmento no permite calcular el monto exacto en pesos.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento establece que por el excedente de los ingresos a que se refiere la fracción anterior se pagará el impuesto, pero no contiene la parte sobre que no permite calcular el monto exacto en pesos, así que esa afirmación adicional no está soportada.",
+          "verdict": "no_respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.0021735,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-003",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La prima vacacional otorgada en forma general está exenta hasta el equivalente a 15 días de salario mínimo general del área geográfica del trabajador.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento sí menciona que las primas vacacionales otorgadas en forma general están exentas hasta 15 días de salario mínimo general del área geográfica del trabajador.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El excedente de ese límite paga impuesto sobre la renta.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El texto citado dice que por el excedente de los ingresos de la fracción anterior se pagará el impuesto, así que el excedente del límite de la prima vacacional sí causa ISR.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001953,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-004",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; si prestaste servicios a dos o más empleadores en forma simultánea, debes presentar declaración anual.",
+          "citations": [
+            "LISR 98"
+          ],
+          "reasoning": "El fragmento citado sí establece que debe presentarse declaración anual cuando se hubiesen prestado servicios a dos o más empleadores en forma simultánea.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00080475,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-005",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Para ingresos por pensiones, el fragmento establece que los primeros $125,900 obtenidos en el año calendario están exentos de ISR.",
+          "citations": [
+            "LISR 155"
+          ],
+          "reasoning": "El fragmento dice expresamente que se está exento por los primeros $125,900 obtenidos en el año de calendario, así que la afirmación coincide con el texto citado.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Sobre el excedente se aplica una tasa de 15% hasta $1,000,000 de ingresos anuales, y de 30% sobre lo que exceda de $1,000,000.",
+          "citations": [
+            "LISR 155"
+          ],
+          "reasoning": "El fragmento establece una tasa de 15% para el excedente que no supere $1,000,000 y una de 30% para lo que exceda de $1,000,000, por lo que la oración está respaldada.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "La fuente de riqueza se considera ubicada en México cuando los pagos los efectúe un residente en el país o un establecimiento permanente en México, o cuando las aportaciones deriven de un servicio subordinado prestado en México.",
+          "citations": [
+            "LISR 155"
+          ],
+          "reasoning": "El texto citado indica que la fuente de riqueza se considera en territorio nacional cuando los pagos los efectúan residentes en el país o establecimientos permanentes en territorio nacional, o cuando las aportaciones se derivan de un servicio personal subordinado prestado en territorio nacional.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Quien efectúe los pagos debe retener el impuesto si es residente en el país o tiene un establecimiento permanente en México; en los demás casos, el contribuyente debe enterarlo mediante declaración dentro de los quince días siguientes a obtener el ingreso.",
+          "citations": [
+            "LISR 155"
+          ],
+          "reasoning": "El fragmento dice que quien efectúe los pagos debe retener el impuesto si es residente en el país o residente en el extranjero con establecimiento permanente en México, y que en los demás casos el contribuyente enterará el impuesto mediante declaración dentro de los quince días siguientes; por ello la oración está respaldada.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00187575,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-006",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "La declaración anual debe presentarse en abril del año siguiente al ejercicio que declaras.",
+          "citations": [
+            "LISR 150"
+          ],
+          "reasoning": "El fragmento de LISR 150 dice que la declaración se presentará en el mes de abril del año siguiente, lo que respalda la idea general de que se presenta en abril del año siguiente al ejercicio declarado.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Los fragmentos no especifican un día exacto de abril.",
+          "citations": [],
+          "reasoning": "La oración solo comenta que los fragmentos no dan un día exacto de abril, y eso es una observación sobre el contenido citado sin afirmar un dato sustantivo adicional.",
+          "verdict": "sin_dato"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00104325,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-007",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí, puedes deducir en tu cálculo anual los intereses reales efectivamente pagados durante el ejercicio por un crédito hipotecario destinado a adquirir tu casa habitación, contratado con una institución del sistema financiero, siempre que el monto total de los créditos por ese inmueble no exceda de 750,000 UDI.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El artículo 151, fracción IV dice que son deducibles los intereses reales efectivamente pagados por créditos hipotecarios para casa habitación contratados con instituciones del sistema financiero, siempre que el monto total de los créditos no exceda 750 mil UDI.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Se consideran intereses reales los intereses efectivamente pagados que excedan el ajuste anual por inflación del mismo ejercicio.",
+          "citations": [
+            "LISR 151",
+            "LISR 134"
+          ],
+          "reasoning": "El artículo 151 remite al artículo 134 y ambos señalan que los intereses reales se determinan como el monto en que los intereses efectivamente pagados exceden el ajuste anual por inflación del mismo ejercicio.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para calcularlos, puedes aplicar el procedimiento previsto en el artículo 257 del Reglamento; si tu crédito está contratado en moneda nacional con una institución del sistema financiero, también puedes usar el valor de la UDI en lugar del INPC.",
+          "citations": [
+            "RMF 3.17.4"
+          ],
+          "reasoning": "La regla RMF 3.17.4 sí permite aplicar el artículo 257 del Reglamento y también usar el valor de la UDI en lugar del INPC para créditos en moneda nacional con instituciones del sistema financiero.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0030915,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-008",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí; los gastos funerarios de tu mamá pueden ser deducibles porque es tu ascendiente en línea recta, hasta por el monto que no exceda el salario mínimo general de tu área geográfica elevado al año.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El fragmento sí habla de gastos funerarios para ascendientes en línea recta y del límite de deducción, aunque usa el término \"ascendientes\" y no menciona específicamente a la mamá ni el salario mínimo general de \"tu área geográfica\" con esas palabras exactas, pero la idea general está contenida.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Para que proceda la deducción, debes acreditar con comprobante fiscal que el pago se efectuó durante el año de calendario a una persona o institución residente en México.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El texto indica que para las deducciones de las fracciones I y II se debe acreditar mediante comprobantes fiscales que las cantidades fueron efectivamente pagadas en el año de calendario a instituciones o personas residentes en el país, por lo que la oración coincide con el fragmento citado.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00309675,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-009",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Sí: el total de deducciones personales no puede exceder el menor entre cinco veces el valor anual de la UMA o el 15% de tus ingresos totales, incluidos los ingresos exentos.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El fragmento citado sí establece que el monto total de las deducciones personales no puede exceder el menor entre cinco veces el valor anual de la UMA y el 15% del total de los ingresos, pero no dice que esos ingresos incluyan los ingresos exentos; solo menciona ingresos del contribuyente y aquéllos por los que no se pague el impuesto.",
+          "verdict": "no_respaldada"
+        },
+        {
+          "text": "Ese límite general no aplica a las aportaciones de la fracción V, que tienen un límite propio de hasta el 10% de los ingresos acumulables del ejercicio, sin exceder el equivalente a cinco salarios mínimos generales anuales.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El texto citado dice expresamente que la fracción V tiene un monto de deducción de hasta el 10% de los ingresos acumulables del ejercicio, sin exceder cinco salarios mínimos generales anuales, y además indica que lo dispuesto en el párrafo del límite general no aplica a esta fracción.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": false,
+      "cost_usd": 0.00195225,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-010",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "En general, no: los honorarios médicos deducibles deben pagarse mediante cheque nominativo, transferencia electrónica o tarjeta de crédito, débito o servicios; el efectivo no está entre los medios previstos.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El fragmento citado sí indica que los pagos por honorarios médicos deben efectuarse mediante cheque nominativo, transferencias electrónicas o tarjeta de crédito, débito o de servicios, lo que excluye el efectivo.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Las autoridades fiscales podrán liberar de esa obligación cuando el pago se efectúe en poblaciones o zonas rurales sin servicios financieros.",
+          "citations": [
+            "LISR 151"
+          ],
+          "reasoning": "El fragmento citado afirma que las autoridades fiscales podrán liberar de la obligación de pagar por esos medios cuando los pagos se efectúen en poblaciones o zonas rurales sin servicios financieros.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.002883,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-011",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si solicitaste la devolución al presentar tu declaración y esta contiene todos los datos y documentos requeridos, deben devolverla dentro de los 40 días siguientes a la presentación.",
+          "citations": [
+            "CFF 22",
+            "RMF 2.3.2"
+          ],
+          "reasoning": "El texto citado sí establece que cuando se solicite la devolución, ésta deberá efectuarse dentro de cuarenta días siguientes a la fecha en que se presentó la solicitud con todos los datos y documentos requeridos.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "El plazo puede suspenderse si la autoridad te requiere información o inicia facultades de comprobación para revisar la devolución.",
+          "citations": [
+            "CFF 22"
+          ],
+          "reasoning": "El fragmento citado dice que si la autoridad requiere datos, informes o documentos, el periodo transcurrido no se considerará en el cómputo del plazo, y también que si inicia facultades de comprobación los plazos se suspenden hasta la resolución.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00328425,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-013",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "No necesariamente: la venta de bienes muebles distintos de acciones y otros valores está exenta si, en el año calendario, la diferencia entre el total de las ventas y el costo comprobado de adquisición no excede tres veces el salario mínimo general anual aplicable; por el excedente se paga impuesto.",
+          "citations": [
+            "LISR 93"
+          ],
+          "reasoning": "El fragmento de LISR 93 sí establece la exención para bienes muebles distintos de acciones, con el límite de tres veces el salario mínimo anual y que el excedente paga impuesto, aunque la oración usa una paráfrasis de \"total de ventas\" y \"costo comprobado de adquisición\".",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Además, el adquirente puede no retener ISR aunque la operación supere $227,400, si esa diferencia no excede el límite de la exención y se cumplen los requisitos de manifestación escrita del vendedor y presentación de información ante el SAT por el adquirente.",
+          "citations": [
+            "RMF 3.15.7"
+          ],
+          "reasoning": "La regla citada permite no efectuar la retención aun si la operación supera $227,400, condicionándolo a que la diferencia no exceda el límite del artículo 93 y a que el enajenante manifieste por escrito y el adquirente presente la información ante el SAT, pero la oración añade \"adquirente puede no retener ISR\" en general sobre cualquier operación sin precisar que se trata de vehículos y eso sí está en el texto; aun así los requisitos sí están dichos.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.002679,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-017",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Si estabas obligado a presentar la declaración por medios electrónicos y la presentas fuera de plazo, la multa prevista es de $20,790 a $41,590.",
+          "citations": [
+            "CFF 82"
+          ],
+          "reasoning": "El fragmento del artículo 82 sí prevé esa multa para no presentar declaraciones en medios electrónicos estando obligado o presentarlas fuera de plazo.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Por cada obligación no declarada, el artículo también establece una multa de $2,050 a $25,360.",
+          "citations": [
+            "CFF 82"
+          ],
+          "reasoning": "El texto citado sí dice que por cada obligación no declarada la multa es de $2,050.00 a $25,360.00.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "No se imponen multas si regularizas espontáneamente, pero no se considera espontáneo si la autoridad ya descubrió la omisión o te notificó una visita, requerimiento u otra gestión de comprobación.",
+          "citations": [
+            "CFF 73"
+          ],
+          "reasoning": "El artículo 73 indica que no se impondrán multas cuando el cumplimiento sea espontáneo y que no es espontáneo si la omisión fue descubierta por la autoridad o si hubo orden de visita, requerimiento o gestión notificada de comprobación.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0029385,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-018",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "En principio, no te impondrían multa si presentas la declaración tarde de forma espontánea; esto requiere que la autoridad no haya descubierto la omisión ni te haya notificado una orden de visita, requerimiento u otra gestión para verificar el cumplimiento.",
+          "citations": [
+            "CFF 73"
+          ],
+          "reasoning": "El fragmento dice que no se impondrán multas cuando el cumplimiento sea espontáneo y que no es espontáneo si la omisión fue descubierta por la autoridad o si ya hubo notificación de visita, requerimiento u otra gestión de comprobación.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Por eso, presentarla antes de que el SAT te lo pida no basta si la autoridad ya descubrió la omisión.",
+          "citations": [
+            "CFF 73"
+          ],
+          "reasoning": "El fragmento indica que el cumplimiento no es espontáneo cuando la omisión es descubierta por las autoridades fiscales, así que presentar antes de que el SAT lo pida no basta si ya se descubrió la omisión.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.00116025,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "hw-020",
+      "origin": "handwritten",
+      "answerable": true,
+      "sentence_verdicts": [
+        {
+          "text": "Como regla general, debes conservar las facturas y demás documentación fiscal durante cinco años, contados desde la fecha en que presentaste o debiste presentar la declaración relacionada.",
+          "citations": [
+            "CFF 30"
+          ],
+          "reasoning": "El fragmento citado sí establece un plazo general de cinco años para conservar la documentación relacionada con las declaraciones, contado desde que se presentaron o debieron presentarse.",
+          "verdict": "respaldada"
+        },
+        {
+          "text": "Hay excepciones: si la documentación corresponde a actos cuyos efectos fiscales se prolongan, el plazo empieza con la declaración del último ejercicio en que se produjeron esos efectos; ciertos documentos corporativos deben conservarse mientras subsista la sociedad o el contrato, y cierta información específica debe guardarse seis años.",
+          "citations": [
+            "CFF 30"
+          ],
+          "reasoning": "El fragmento menciona las tres excepciones: actos con efectos fiscales prolongados, documentos que deben conservarse mientras subsista la sociedad o contrato, y documentos/información que deben conservarse seis años.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.0021705,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    },
+    {
+      "id": "na-010",
+      "origin": "handwritten",
+      "answerable": false,
+      "sentence_verdicts": [
+        {
+          "text": "Para el ejercicio fiscal de 2026, la tasa mensual de recargos por mora es de 2.07%; se causan por cada mes o fracción de mes de atraso.",
+          "citations": [
+            "RMF 2.1.20",
+            "CFF 21"
+          ],
+          "reasoning": "El fragmento de RMF 2.1.20 sí indica que en el ejercicio fiscal de 2026 la tasa mensual de recargos por mora es de 2.07%, y el fragmento del CFF 21 dice que los recargos se causan por cada mes o fracción que transcurra desde que debió hacerse el pago hasta que se efectúe.",
+          "verdict": "respaldada"
+        }
+      ],
+      "fully_faithful": true,
+      "cost_usd": 0.001524,
+      "model_used": "gpt-5.4-mini-2026-03-17"
+    }
+  ]
+}

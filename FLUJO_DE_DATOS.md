@@ -48,7 +48,13 @@ processed/index/chunks.jsonl (texto legal) ──> eval/judge_answers.py ──>
                                                         └──> eval/results/generation_baseline.json (métricas + veredictos)
 
 Con --method rerank (Fase 4): generate_answers.py usa rerank.py → generated_answers_rerank.jsonl
-                              judge_answers.py --method rerank      → generation_rerank.json
+                              judge_answers.py                      → generation_rerank.json
+
+CITAS POR ORACIÓN (Fase 5, prompt v2)
+generate_answers.py --method rerank ──> eval/results/answers_rerank_v2.jsonl  (cada oración con sus citas)
+        ├──> eval/judge_answers.py --answers <archivo>       ──> graded_answers_rerank_v2.json       (corrección, juez v4)
+        └──> eval/judge_faithfulness.py --answers <archivo>  ──> faithfulness_answers_rerank_v2.json (fidelidad por oración)
+                    (lee también processed/index/chunks.jsonl y, si existe, graded_*.json para el diagnóstico)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -673,7 +679,7 @@ Por qué falla v1: el LLM escribe token por token y la etiqueta salía **antes**
 4. **`clean_ranking`** deja solo números válidos (enteros 1–20, sin repetir). Si faltan lugares, se rellenan con el orden de los embeddings y se cuentan en `filled` (no es silencioso).
 5. Devuelve `(top_chunks, info)`: los chunks con la misma forma que `search()` + ranking, tokens, costo y segundos.
 
-### `--method` en los tres scripts
+### `--method` en los tres scripts (estado en la Fase 4; ver Fase 5 para los nombres actuales)
 
 | script | `embeddings` (default) | `rerank` |
 |---|---|---|
@@ -714,3 +720,62 @@ Cada método tiene sus archivos: el baseline nunca se pisa. En `generate_answers
 - Sin `temperature`: el ranking puede variar entre corridas.
 - El criterio de "útil" salió de analizar fallos de este mismo eval set: hay algo de riesgo de sobreajuste.
 - `gpt-6-luna` no tiene versión con fecha; su precio es un estimado no verificado.
+
+---
+
+## Fase 5 — Paso 1: citas por oración + fidelidad
+
+### `generation/generate_answers.py` (prompt v2)
+
+**Cambio:** el LLM ya no devuelve una lista de citas para toda la respuesta, sino una lista de **oraciones**, cada una con sus citas:
+
+```json
+{"sentences": [{"text": "La prima vacacional está exenta hasta 15 días de salario mínimo.", "citations": ["LISR 93"]},
+               {"text": "Por el excedente pagas ISR.", "citations": ["LISR 93"]}],
+ "abstained": false}
+```
+
+- Regla 2 del prompt: toda oración con un dato (cifra, plazo, tasa, condición o regla) lleva al menos una cita; solo un conector ("Hay dos casos:") puede ir sin citas.
+- **`check_sentences`** falla si la forma no es la esperada (fail loud).
+- Para que el juez de corrección y la métrica "cita correcta" sigan igual, se guardan también `answer` (las oraciones unidas) y `citations` (**`all_citations`**: todas las citas, sin repetir).
+- **Nombres con versión:** `answers_<método>_<PROMPT_VERSION>.jsonl` (por ejemplo `answers_rerank_v2.jsonl`). Los archivos del prompt v1 conservan sus nombres originales (`generated_answers.jsonl`, `generated_answers_rerank.jsonl`).
+
+### `eval/judge_answers.py`
+
+Ya no usa `--method`: recibe **`--answers <archivo>`** y escribe `graded_<nombre del archivo>.json`. Así califica cualquier método o versión de prompt sin agregar opciones. Las primeras calificaciones conservan sus nombres (`generation_baseline.json`, `generation_rerank.json`).
+
+### `eval/judge_faithfulness.py` (nuevo)
+
+**Fidelidad ≠ corrección:** corrección compara contra la **referencia**; fidelidad revisa que cada oración esté respaldada por los chunks que el LLM **vio y citó**. Una oración verdadera que no está en sus chunks citados salió de la memoria del LLM: el usuario no puede verificarla.
+
+1. **`load_chunk_texts`**: `chunk_id` → texto, para reconstruir exactamente lo que vio el generador.
+2. Por cada respuesta **no abstenida**: **`format_sentences`** (oraciones numeradas con sus citas) + **`cited_fragments`** (texto de los chunks **recuperados** que la respuesta cita).
+3. **`judge_record`**: una llamada a `gpt-5.4-mini` por respuesta; por oración devuelve razonamiento **y después** veredicto: `respaldada`, `no_respaldada` o `sin_dato` (conector, no cuenta). **`check_verdicts`** exige un veredicto válido por oración y en orden.
+4. Métricas: % de oraciones respaldadas y % de respuestas 100% fieles. **Diagnóstico:** si existe `graded_<archivo>.json`, cuenta las `incorrecta` que son 100% fieles.
+
+### Resultado (reranker, prompt v1 → v2)
+
+| | v1 | v2 |
+|---|---|---|
+| Respuesta correcta (global / a mano) | 67.8% / 55.0% | 71.3% / 45.0% |
+| Incorrectas | 13 | 10 |
+| Abstención correcta / falsa | 93.3% / 11.5% | 93.3% / 12.6% |
+| Latencia mediana | 7.5 s | 7.4 s |
+
+- Diferencias dentro del ruido (+3 / −2 preguntas): las citas por oración **no empeoran** la corrección y hacen verificable cada frase.
+- **Fidelidad:** 90.6% de oraciones respaldadas (149), **83.1%** de respuestas 100% fieles. El juez de fidelidad también es estricto: varias razones dicen "el fragmento sí dice X, pero…" y marca `no_respaldada` por matices de redacción.
+- **Diagnóstico:** 6 de las 10 `incorrecta` son 100% fieles. 4 (gen-015, gen-070, hw-013, hw-017) probablemente son errores del juez de corrección. 2 (gen-023, hw-005) son fieles a un chunk que **no aplica al caso** (no tenían la fuente correcta): fidelidad no mide **pertinencia**.
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| Citas por oración | La fidelidad se revisa frase por frase y la UI podrá mostrar la fuente junto a cada frase. |
+| Lista de oraciones en JSON | Sin regex; cada oración trae sus citas explícitas. |
+| Una llamada de fidelidad por respuesta | Barato (~$0.14); riesgo de revisar con menos cuidado respuestas largas. |
+| El juez v4 de corrección no cambia | Para seguir comparando contra el baseline. |
+
+### Limitaciones conocidas
+
+- El juez de fidelidad no fue validado contra etiquetas humanas.
+- Fidelidad no detecta reglas que no aplican al caso (pertinencia).
