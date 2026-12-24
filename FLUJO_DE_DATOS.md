@@ -36,6 +36,7 @@ processed/chunks_laws.jsonl ─┐
 processed/chunks_rmf.jsonl ──┘              └──> processed/index/ (embeddings.npy + chunks.jsonl + index_info.json)
                                                         │
 eval/eval_set.jsonl ──> retrieval/evaluate_retrieval.py ──(usa)──> retrieval/search.py ──> eval/results/retrieval_baseline.json
+                                    └──(--method hybrid, usa)──> retrieval/hybrid.py (BM25 + RRF) ──> eval/results/retrieval_hybrid.json  (Fase 4, NO adoptado)
 
 GENERACIÓN (Fase 3)
 eval/eval_set.jsonl ──> generation/generate_answers.py ──(usa)──> retrieval/search.py (top-5)
@@ -605,3 +606,49 @@ Por qué falla v1: el LLM escribe token por token y la etiqueta salía **antes**
 - La validación del juez usa etiquetas de **Claude**, no humanas, y v2–v4 se diseñaron mirando esos mismos 20 casos: el 80% de coincidencia es **optimista**.
 - El juez tiene ruido (~1 de 5 en desacuerdo). Las mejoras de la Fase 4 se comparan con el **mismo** juez v4, así que el ruido afecta a ambos lados.
 - El juez de v4 es el más caro (~$0.11 por corrida) porque escribe su razonamiento.
+
+---
+
+## Fase 4 — Experimento 1: `retrieval/hybrid.py` (búsqueda híbrida), NO adoptado
+
+**Idea:** embeddings (significado) + BM25 (palabras exactas), fusionados con RRF. Cada uno cubre el punto débil del otro.
+
+**Uso:** `uv run python retrieval/evaluate_retrieval.py --method hybrid` → `eval/results/retrieval_hybrid.json`. Sin `--method` (o `--method embeddings`) corre el baseline y escribe `retrieval_baseline.json`: un archivo por método, ninguno pisa al otro.
+
+### Recorrido de los datos
+
+1. **`tokenize`**: minúsculas → **`strip_accents`** (NFD y quitar marcas "Mn"; también ñ → n) → regex `\w+(?:-\w+)*`, que conserva "113-e" como un solo token. Pregunta y chunks usan la misma función.
+2. **`build_bm25`**: índice `BM25Okapi` (librería `rank-bm25`) sobre el texto de los 1,860 chunks, en memoria (< 1 s); la posición i corresponde a `chunks[i]`, igual que la fila i de la matriz.
+3. **`bm25_search`**: un score por chunk → `argsort` → top-n.
+4. **`rrf_fuse`**: cada chunk suma `1/(60 + posición)` en cada lista donde aparece; se ordena por esa suma. Usa solo posiciones, porque coseno (0–1) y BM25 (sin tope) no son comparables.
+5. **`hybrid_search`**: top-20 de embeddings + top-20 de BM25 → RRF → top-5. Devuelve lo mismo que `search()` `(chunk, score)`, así que el resto del pipeline no cambia.
+
+### Resultado
+
+| Recall@5 any | embeddings | híbrido |
+|---|---|---|
+| global (87) | 63.2% | 65.5% |
+| generadas (67) | 70.1% | 76.1% |
+| escritas a mano (20) | 40.0% | 30.0% |
+
+- Ganó 8 preguntas, perdió 6 (neto +2, dentro del ruido de ~1.15 puntos por pregunta).
+- Sube en las **generadas** porque copian palabras del chunk, justo lo que BM25 premia. En las preguntas reales no mejora.
+- **hw-014** (RESICO) se arregló: aunque "RESICO" no está en el corpus, "tasa", "mes", "pesos", "isr" coinciden con la tabla de LISR 113-E (BM25 la puso 1.ª).
+- **hw-008** (funeral) se perdió: el embedding tenía LISR 151 en 2.º lugar, pero BM25 no la encontró ("funeral" ≠ "funerales", sin stemming) y RRF prefirió chunks presentes en ambas listas.
+
+### Decisión
+
+**No se adopta**: no hay evidencia de mejora en preguntas reales y agrega una dependencia y más código en el camino de cada pregunta. El código queda como experimento documentado; `generate_answers.py` sigue usando `search()`.
+
+### Decisiones y por qué
+
+| Decisión | Por qué |
+|---|---|
+| `rank-bm25` | Pequeña, Python puro, ~3 líneas de uso. |
+| Tokenización simple (sin stemming ni stopwords) | BM25 ya da poco peso a palabras comunes; stemming es otra dependencia y otro experimento. |
+| RRF con k=60 | Sin normalizar ni ajustar; 60 es el valor del paper original, no se afinó con nuestro eval. |
+| Top-20 por buscador | Con top-5 por lista, un chunk 6.º en ambas nunca podría ganar por consenso. |
+
+### Limitaciones conocidas
+
+- No se probaron variantes (stemming, pesos) a propósito: probar muchas contra el mismo eval set hasta que una gane es **sobreajustar al eval**.

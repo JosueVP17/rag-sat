@@ -17,12 +17,21 @@ questions borrow words from their chunk, so they tend to look easier.
 Unanswerable questions are skipped: they have no source. They are measured
 with abstention in step 2 (generation).
 
-Output: eval/results/retrieval_baseline.json (config + metrics + every question).
+Methods (--method):
+    embeddings (default): the Phase 3 baseline, search() from search.py.
+    hybrid:               Phase 4, embeddings + BM25 fused with RRF (hybrid.py).
+Both use the SAME eval set, k and metrics, so their numbers compare directly.
+
+Output: one file per method (config + metrics + every question):
+    embeddings -> eval/results/retrieval_baseline.json
+    hybrid     -> eval/results/retrieval_hybrid.json
 
 Usage (from the project root, after build_index.py):
     uv run python retrieval/evaluate_retrieval.py
+    uv run python retrieval/evaluate_retrieval.py --method hybrid
 """
 
+import argparse
 import json
 from datetime import date
 from pathlib import Path
@@ -30,6 +39,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from hybrid import CANDIDATES, RRF_K, build_bm25, hybrid_search
 from search import embed_questions, load_index, search, source_label
 
 
@@ -38,7 +48,17 @@ from search import embed_questions, load_index, search, source_label
 # ---------------------------------------------------------------------------
 
 EVAL_SET_PATH = Path("eval/eval_set.jsonl")
-OUTPUT_PATH = Path("eval/results/retrieval_baseline.json")
+# One output file per method, so running one never overwrites the other.
+OUTPUT_PATHS = {
+    "embeddings": Path("eval/results/retrieval_baseline.json"),
+    "hybrid": Path("eval/results/retrieval_hybrid.json"),
+}
+
+# How each method searches, saved in the results config.
+SEARCH_DESCRIPTIONS = {
+    "embeddings": "exact (cosine, numpy)",
+    "hybrid": f"embeddings top-{CANDIDATES} + BM25 top-{CANDIDATES}, fused with RRF (k={RRF_K})",
+}
 
 K = 5  # top-k chunks retrieved per question (Recall@5)
 
@@ -138,8 +158,14 @@ def main():
     Runs the retrieval eval, prints the metrics and saves everything.
 
     Input: none (uses the configuration above).
-    Output: none (writes OUTPUT_PATH).
+    Output: none (writes the method's file in OUTPUT_PATHS).
     """
+    # argparse reads options from the command line: --method hybrid.
+    parser = argparse.ArgumentParser(description="Measure retrieval Recall@k.")
+    parser.add_argument("--method", choices=["embeddings", "hybrid"], default="embeddings")
+    method = parser.parse_args().method
+    output_path = OUTPUT_PATHS[method]
+
     matrix, chunks, index_info = load_index()
     questions = load_answerable_questions(EVAL_SET_PATH)
     print(f"{len(questions)} answerable questions, index with {len(chunks)} chunks ({index_info['model_requested']})")
@@ -150,9 +176,16 @@ def main():
     question_vectors = embed_questions(client, index_info["model_requested"],
                                        [question["question"] for question in questions])
 
+    # The BM25 index is only needed (and built) for the hybrid method.
+    if method == "hybrid":
+        bm25 = build_bm25(chunks)
+
     results = []
     for question, question_vector in zip(questions, question_vectors):
-        top_chunks = search(question_vector, matrix, chunks, K)
+        if method == "hybrid":
+            top_chunks = hybrid_search(question["question"], question_vector, matrix, chunks, bm25, K)
+        else:
+            top_chunks = search(question_vector, matrix, chunks, K)
         retrieved_sources = [source_label(chunk) for chunk, score in top_chunks]
         hit_any, hit_all = score_question(question["sources"], retrieved_sources)
 
@@ -178,19 +211,20 @@ def main():
 
     output = {
         "config": {
+            "method": method,
             "k": K,
             "embedding_model": index_info["model_requested"],
             "embedding_model_used": index_info["model_used"],
             "embedded_text": index_info["embedded_text"],
-            "search": "exact (cosine, numpy)",
+            "search": SEARCH_DESCRIPTIONS[method],
             "eval_set": str(EVAL_SET_PATH),
             "date": date.today().isoformat(),
         },
         "metrics": metrics,
         "questions": results,
     }
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as file:
         json.dump(output, file, ensure_ascii=False, indent=2)
 
     print(f"\nRecall@{K}            any     all   (questions)")
@@ -203,7 +237,7 @@ def main():
         retrieved = ", ".join(item["source"] for item in result["retrieved"])
         print(f"  {result['id']} expected {result['expected_sources']} got [{retrieved}]")
 
-    print(f"\nSaved -> {OUTPUT_PATH}")
+    print(f"\nSaved -> {output_path}")
 
 
 if __name__ == "__main__":
