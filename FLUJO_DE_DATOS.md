@@ -56,6 +56,13 @@ generate_answers.py --method rerank ──> eval/results/answers_rerank_v3.jsonl
         ├──> eval/judge_answers.py --answers <archivo>       ──> graded_answers_rerank_v2.json       (corrección, juez v4)
         └──> eval/judge_faithfulness.py --answers <archivo>  ──> faithfulness_answers_rerank_v2.json (fidelidad por oración)
                     (lee también processed/index/chunks.jsonl y, si existe, graded_*.json para el diagnóstico)
+
+API (Fase 6): el pipeline vive en UN solo lugar, generation/pipeline.py (answer_question)
+                              ┌──> generation/generate_answers.py  (eval: recorre las 102 preguntas)
+generation/pipeline.py ◄──usa─┤
+   (usa search.py + rerank.py)└──> api/app.py  (POST /ask: una pregunta del usuario)
+                                         │
+cliente HTTP ── {"question"} ──> api/app.py ──> {"sentences", "abstained", "sources", "latency_seconds"}
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -498,6 +505,8 @@ generated_questions.jsonl ──(export)──> review/questions_review.csv ─�
 
 ## `generation/generate_answers.py`: pregunta → top-5 → respuesta con citas
 
+> **Desde la Fase 6** el prompt y las funciones de generación de esta sección viven en `generation/pipeline.py` (`answer_question`); `generate_answers.py` solo recorre el eval set. Ver "Fase 6 — Paso 1".
+
 **Entrada:** `eval_set.jsonl` (las **102** preguntas, con y sin respuesta) + el índice.
 **Salida:** `eval/results/generated_answers.jsonl`, una línea por pregunta:
 
@@ -809,3 +818,85 @@ Ya no usa `--method`: recibe **`--answers <archivo>`** y escribe `graded_<nombre
 ### Limitaciones conocidas
 
 - Una sola corrida por configuración. Para comparar diferencias chicas habría que repetir (~3 veces) y reportar promedio y rango, o fijar `temperature=0` si el modelo lo permite.
+
+---
+
+## Fase 6 — Paso 1: la API (`generation/pipeline.py` + `api/app.py`)
+
+### Refactor: `generation/pipeline.py` es el centro
+
+Antes, los pasos "buscar → rerank → generar" vivían dentro del `main()` de `generate_answers.py`, mezclados con leer el eval set y escribir archivos. Ahora:
+
+| Archivo | Qué tiene | Quién lo usa |
+|---|---|---|
+| `generation/pipeline.py` | `SYSTEM_PROMPT` (v3), `MODEL`, `K`, precios, `format_context`, `build_messages`, `check_sentences`, `all_citations`, `generate_answer`, `cost_usd` y **`answer_question`** | el eval y la API |
+| `generation/generate_answers.py` | solo `load_eval_set` y `main()`: recorre el eval set, llama a `answer_question` y guarda cada registro | se corre a mano para medir |
+| `api/app.py` | contrato Pydantic, `lifespan`, `cited_sources` y `POST /ask` | `uvicorn` |
+
+**Por qué:** el eval debe medir **exactamente** el código que se despliega. Con una sola función, cambiar el prompt cambia el eval y la API a la vez; con dos copias, el 73.6% podría ser de un sistema que ningún usuario ve.
+
+**`answer_question(question, client, matrix, chunks, index_info, method="rerank")`:**
+1. `embed_questions` (search.py) → vector de la pregunta.
+2. `rerank_search` (rerank.py): embeddings top-20 → gpt-6-luna elige 5. Con `method="embeddings"`, `search()` top-5 (baseline Fase 3, solo para el eval).
+3. `generate_answer` → JSON `{"sentences": [...], "abstained"}`, validado con `check_sentences`.
+4. Devuelve lo de `generate_answer` + `top_chunks`, `rerank_cost_usd`, `cost_usd`, `retrieval_seconds`, `latency_seconds`.
+
+`answer_question` **no** carga el índice ni crea el cliente: los recibe. Quien la llama los crea **una vez** (la API al arrancar, el eval antes de su loop).
+
+Los archivos `answers_*.jsonl` tienen exactamente los mismos campos que antes del refactor.
+
+### Recorrido de una petición en `api/app.py`
+
+```
+Arranque (lifespan, una sola vez):
+  load_dotenv() → load_index() → resources = {matrix, chunks, index_info, client=OpenAI()}
+
+POST /ask {"question": "..."}
+  1. AskRequest (Pydantic): quita espacios de los extremos, exige 1–1000 caracteres
+        └─ si falla → 422 automático (la función ask() ni siquiera corre)
+  2. ask(): answer_question(question, resources[...])  → ~8–15 s (3 llamadas a OpenAI)
+  3. cited_sources(citations, top_chunks): por cada etiqueta citada, junta el texto
+     de los chunks del top-5 con esa etiqueta (un artículo largo puede venir en partes);
+     si la etiqueta no está en el top-5 → text = None (visible, no se esconde)
+  4. AskResponse (Pydantic) valida la salida → JSON
+```
+
+**Contrato:**
+
+```
+Entrada:  {"question": "Me dieron 15 días de aguinaldo, ¿cuánto de eso está libre de impuestos?"}
+Salida:   {"sentences": [{"text": "...", "citations": ["LISR 93"]}],
+           "abstained": false,
+           "sources": [{"label": "LISR 93", "text": "Artículo 93. No se pagará..."}],
+           "latency_seconds": 15.16}
+```
+
+`GET /docs` (documentación interactiva) lo genera FastAPI a partir de los modelos Pydantic.
+
+Uso (desde la raíz, porque las rutas del índice son relativas a ella):
+```
+uv run uvicorn api.app:app --port 8000
+```
+
+### Prueba manual
+
+| Petición | Resultado |
+|---|---|
+| hw-001 (aguinaldo) | 200, cita LISR 93 con su texto, 15.2 s |
+| hw-014 (RESICO) | 200, se abstiene (igual que en el eval v3: LISR 113-E no llega al top-5), 11.1 s |
+| `""`, `"   "`, 1001 caracteres, body sin `question` | 422 los cuatro |
+
+### Decisiones y por qué
+
+- **FastAPI** (no Flask): valida entrada/salida con Pydantic y genera `/docs` solo.
+- **Índice y cliente en `lifespan`:** se crean una vez; el cliente reutiliza conexiones HTTP con OpenAI (cada pregunta hace 3 llamadas).
+- **`def ask` y no `async def`:** el cliente de OpenAI es síncrono; dentro de `async def` bloquearía el event loop y congelaría a todos los usuarios. Con `def`, FastAPI usa un pool de hilos.
+- **Máximo 1000 caracteres:** la pregunta más larga del eval tiene 345; el límite acota el costo por petición y el espacio para *prompt injection*.
+- **`sources` con el texto legal:** la UI puede mostrar el artículo junto a la respuesta para que el usuario verifique.
+
+### Limitaciones conocidas
+
+- Sin **rate limiting**: el máximo de caracteres no limita el **número** de peticiones (se decide en el deploy).
+- Latencia: 11–15 s en las 2 pruebas, contra 7.8 s de mediana en el eval. Con 2 muestras no es concluyente; el *streaming* se decide con la UI.
+- Si OpenAI falla o el LLM devuelve un JSON con otra forma, la API responde 500 sin mensaje claro.
+- Tras el refactor no se volvió a correr el eval completo (~13 min, ~$0.18); se verificó que los imports funcionan y la API ejercita `answer_question` de punta a punta.
