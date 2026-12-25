@@ -63,6 +63,11 @@ generation/pipeline.py ◄──usa─┤
    (usa search.py + rerank.py)└──> api/app.py  (POST /ask: una pregunta del usuario)
                                          │
 cliente HTTP ── {"question"} ──> api/app.py ──> {"sentences", "abstained", "sources", "latency_seconds"}
+
+UI (Fase 6): un solo servicio sirve la página y la API
+navegador ── GET / ──> api/app.py ──> api/static/index.html ── carga ──> /static/app.js
+                                                                              │
+                                    app.js ── fetch POST /ask ──> api/app.py ─┘ (dibuja oraciones, citas y fuentes)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -900,3 +905,54 @@ uv run uvicorn api.app:app --port 8000
 - Latencia: 11–15 s en las 2 pruebas, contra 7.8 s de mediana en el eval. Con 2 muestras no es concluyente; el *streaming* se decide con la UI.
 - Si OpenAI falla o el LLM devuelve un JSON con otra forma, la API responde 500 sin mensaje claro.
 - Tras el refactor no se volvió a correr el eval completo (~13 min, ~$0.18); se verificó que los imports funcionan y la API ejercita `answer_question` de punta a punta.
+
+---
+
+## Fase 6 — Paso 2: la UI (`api/static/index.html` + `api/static/app.js`)
+
+Una página HTML + JavaScript simple, servida por la **misma** FastAPI: un solo servicio, un solo contenedor, un solo deploy. La página usa `POST /ask` igual que cualquier cliente externo.
+
+| Archivo | Qué tiene |
+|---|---|
+| `api/static/index.html` | estructura y estilo: caja de texto (`maxlength=1000`), botón, línea de estado, zona de respuesta, sección "Fuentes citadas" (oculta al inicio) y aviso "no es asesoría fiscal" |
+| `api/static/app.js` | la lógica, en 6 funciones (abajo) |
+| `api/app.py` | `GET /` → `index.html` (`FileResponse`); `app.mount("/static", StaticFiles(...))` sirve `app.js` |
+
+### Recorrido en `app.js`
+
+```
+El usuario envía el formulario
+  └─> handleSubmit(event)
+        1. event.preventDefault()        (sin esto el navegador recarga la página)
+        2. clearResults()                (borra la respuesta anterior)
+        3. estado "Buscando en la ley… (~10 s)" y botón deshabilitado
+              (un segundo clic mandaría una segunda petición pagada)
+        4. askQuestion(texto) ── fetch POST /ask ──> {ok, status, body}
+              body = JSON, o null si la respuesta no era JSON (un 500 en texto plano)
+        5a. ok    → renderAnswer(body)    un <p> por oración + una etiqueta por cita
+                    renderSources(body.sources)  un <details> desplegable por fuente
+        5b. error → errorMessage(status)  422 → "vacía o muy larga"; otro → "error del servidor"
+        5c. fetch falló (servidor apagado) → "No se pudo conectar con el servidor"
+        6. finally: el botón se vuelve a habilitar (en éxito o en error)
+```
+
+- **Abstención:** `renderAnswer` le pone la clase `abstained` (fondo amarillo), para que "no lo encontré" no se confunda con una respuesta.
+- **Fuente con `text: null`** (cita que no estaba en el top-5): se muestra "Esta cita no estaba entre los fragmentos que leyó el modelo", en vez de esconderla.
+
+### Decisiones y por qué
+
+- **HTML + JS servido por FastAPI** (no Streamlit): Streamlit sería un segundo servicio que desplegar.
+- **`textContent`, nunca `innerHTML`:** todo texto del usuario o del LLM se inserta como texto. Con `innerHTML`, un `<script>` que el LLM escribiera por *prompt injection* se ejecutaría en la página (**XSS**).
+- **Sin streaming por ahora:** la respuesta es JSON (oraciones + citas + `abstained`), que no se puede leer a medias, y el rerank (~3–4 s) no tiene nada que mostrar. Streamear de verdad pediría cambiar el formato del prompt y volver a medir el eval. Por ahora, un mensaje de espera.
+- **`maxlength=1000` en el HTML** es solo comodidad; quien valida es la API (cualquiera puede llamar a `/ask` sin la página).
+
+### Prueba
+
+- `GET /` → 200 HTML; `GET /static/app.js` → 200 JS; archivo inexistente → 404.
+- Sintaxis de `app.js` verificada con un parser (esprima); los 7 `id` que usa el JS existen en el HTML.
+- Prueba manual en el navegador (usuario): pregunta respondida, abstención y pregunta vacía funcionan.
+
+### Limitaciones conocidas
+
+- Espera de 8–15 s con solo un mensaje fijo (streaming o eventos de progreso, más adelante si hace falta).
+- Un 500 muestra un mensaje genérico; el detalle solo queda en la terminal del servidor.

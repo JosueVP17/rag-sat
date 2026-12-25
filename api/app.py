@@ -1,9 +1,11 @@
 """
 app.py — Phase 6: the RAG as an HTTP API (FastAPI).
 
-One endpoint:
+Endpoints:
     POST /ask   {"question": "..."}  ->  sentences with citations, abstained,
                                          the text of the cited sources, latency.
+    GET /       the UI page (api/static/index.html), which calls POST /ask.
+    /static/... the UI files (app.js).
 FastAPI also serves, with no extra code:
     GET /docs   interactive documentation (try the endpoint from the browser).
 
@@ -25,6 +27,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -44,6 +48,10 @@ from search import load_index, source_label  # noqa: E402
 # The longest eval question has 345 characters (median 110). 1000 leaves room
 # for real questions and caps the cost of one request (characters = tokens = money).
 MAX_QUESTION_CHARS = 1000
+
+# The UI files (index.html, app.js). One service serves the API AND the page:
+# one container, one deploy.
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 # Things created once at startup and shared by every request. A plain dict
 # filled by lifespan() below; requests only read it.
@@ -170,6 +178,22 @@ async def lifespan(app):
 
 
 app = FastAPI(title="RAG fiscal personas físicas", lifespan=lifespan)
+
+# Every file in api/static/ is served as is under /static/ (e.g. /static/app.js).
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/")
+def home():
+    """
+    Serves the UI page.
+
+    Input:  none.
+    Output: FileResponse: api/static/index.html.
+    Example:
+        GET / -> the page with the question box.
+    """
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 # A plain "def" (not "async def") on purpose: the OpenAI client used inside is

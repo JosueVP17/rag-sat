@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  index.html — Phase 6: the page the user sees (served by api/app.py at GET /).
+
+  Only structure and style live here. The logic (call POST /ask, draw the
+  answer) is in app.js. Every element the JS touches has an id.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit the phone screen instead of a zoomed-out desktop view. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente fiscal — personas físicas</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      color: #1f2328;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .subtitle { color: #59636e; margin-top: 0; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;  /* the padding counts inside the 100% width */
+      font: inherit;
+      padding: 0.6rem;
+      border: 1px solid #d1d9e0;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 0.5rem;
+      padding: 0.5rem 1.2rem;
+      font: inherit;
+      border: none;
+      border-radius: 6px;
+      background: #1f6feb;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { background: #8c959f; cursor: wait; }
+    #status { color: #59636e; min-height: 1.5rem; }
+    #status.error { color: #cf222e; }
+    #answer p { margin: 0.4rem 0; }
+    /* The abstention ("no lo encontré") looks different from a real answer. */
+    #answer.abstained {
+      background: #fff8c5;
+      border-left: 4px solid #d4a72c;
+      padding: 0.5rem 0.8rem;
+    }
+    .citation {
+      display: inline-block;
+      margin-left: 0.3rem;
+      padding: 0 0.4rem;
+      font-size: 0.8rem;
+      background: #ddf4ff;
+      border-radius: 4px;
+      color: #0969da;
+    }
+    details {
+      border: 1px solid #d1d9e0;
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      margin: 0.4rem 0;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    /* pre-wrap: keeps the line breaks of the legal text but wraps long lines. */
+    .source-text { white-space: pre-wrap; font-size: 0.85rem; }
+    .disclaimer { margin-top: 2rem; font-size: 0.8rem; color: #59636e; }
+  </style>
+</head>
+<body>
+  <h1>Asistente fiscal para personas físicas</h1>
+  <p class="subtitle">Responde con citas a la LISR, el CFF y la Resolución Miscelánea Fiscal 2026.</p>
+
+  <form id="ask-form">
+    <!-- maxlength mirrors the API limit (1000) for comfort; the API still validates. -->
+    <textarea id="question" rows="3" maxlength="1000" required
+              placeholder="Ej.: Me dieron 15 días de aguinaldo, ¿cuánto está libre de impuestos?"></textarea>
+    <button id="ask-button" type="submit">Preguntar</button>
+  </form>
+
+  <p id="status"></p>
+
+  <section id="answer"></section>
+
+  <section id="sources-section" hidden>
+    <h2>Fuentes citadas</h2>
+    <div id="sources"></div>
+  </section>
+
+  <p class="disclaimer">
+    Herramienta educativa, no es asesoría fiscal. Verifica siempre el texto legal
+    citado o consulta a un contador.
+  </p>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
