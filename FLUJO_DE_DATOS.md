@@ -68,6 +68,10 @@ UI (Fase 6): un solo servicio sirve la página y la API
 navegador ── GET / ──> api/app.py ──> api/static/index.html ── carga ──> /static/app.js
                                                                               │
                                     app.js ── fetch POST /ask ──> api/app.py ─┘ (dibuja oraciones, citas y fuentes)
+
+DOCKER (Fase 6): una imagen con API + UI + índice; la key entra al correr
+pyproject.toml + uv.lock + retrieval/ + generation/ + api/ + processed/index/ ──> docker build ──> imagen rag-sat
+.env (OPENAI_API_KEY) ──> docker run --env-file .env -p 8000:8000 rag-sat ──> contenedor (uvicorn en 0.0.0.0:8000)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera.)
@@ -956,3 +960,63 @@ El usuario envía el formulario
 
 - Espera de 8–15 s con solo un mensaje fijo (streaming o eventos de progreso, más adelante si hace falta).
 - Un 500 muestra un mensaje genérico; el detalle solo queda en la terminal del servidor.
+
+---
+
+## Fase 6 — Paso 3: Docker (`Dockerfile` + `.dockerignore`)
+
+Una **imagen** empaqueta Python 3.12, las dependencias exactas de `uv.lock`, el código y el índice; un **contenedor** es esa imagen corriendo. El servidor de deploy corre la misma caja que se probó en local.
+
+Uso (desde la raíz; `data/processed/index/` debe existir):
+```
+docker build -t rag-sat .
+docker run --rm --env-file .env -p 8000:8000 rag-sat
+```
+
+### Qué entra a la imagen y qué no
+
+| Entra | No entra (`.dockerignore` o simplemente no se copia) |
+|---|---|
+| `pyproject.toml`, `uv.lock`, `.python-version` | `.env` (**la key**), `.venv/`, `__pycache__/`, `.git/` |
+| `retrieval/`, `generation/`, `api/` | `data/*.pdf`, `ingestion/`, `eval/`, `*.md` |
+| `data/processed/index/` (el índice que midió el eval) | |
+
+El Dockerfile copia carpeta por carpeta (no `COPY . .`); `.dockerignore` es una **segunda red**: aunque un `COPY` futuro fuera más amplio, `.env` no puede entrar.
+
+### Orden de las capas (por qué así)
+
+```
+FROM python:3.12-slim                       base: Debian + Python 3.12
+COPY --from=ghcr.io/astral-sh/uv:0.14.0     uv, misma versión que en local
+ENV UV_PYTHON_DOWNLOADS=never               usar el Python de la base, no descargar otro
+WORKDIR /app                                rutas relativas igual que en la raíz del proyecto
+COPY pyproject.toml uv.lock .python-version ┐ cambian poco → quedan en caché
+RUN uv sync --frozen --no-install-project   ┘ (instalar dependencias: ~19 s)
+COPY retrieval/ generation/ api/            ┐ cambian seguido → solo se rehace esto
+COPY data/processed/index/                  ┘
+ENV PATH=/app/.venv/bin:$PATH               "uvicorn" = el del .venv de uv
+CMD uvicorn api.app:app --host 0.0.0.0 --port 8000
+```
+
+- **Caché de capas:** Docker reutiliza cada paso que no cambió; en el primero que cambió, rehace ese y todos los de abajo. Cambiar `app.py` solo rehace los últimos `COPY` (segundos); `uv add` rehace desde `COPY pyproject.toml uv.lock`.
+- **`--frozen`:** instala exactamente lo que dice `uv.lock`; falla si el lock no corresponde a `pyproject.toml`.
+- **`--host 0.0.0.0`:** escucha en todas las interfaces del contenedor. Con el default `127.0.0.1` solo lo alcanzarían programas **dentro** del contenedor, y `-p 8000:8000` no serviría.
+
+### La key: en tiempo de ejecución, nunca en la imagen
+
+- Una imagen son capas que cualquiera con la imagen puede extraer; una key copiada (aunque se borre después) queda en su capa.
+- Entra con `docker run --env-file .env` (en el deploy, con los "secrets" de la plataforma). `load_dotenv()` en `lifespan` no encuentra `.env` dentro del contenedor y no hace nada; la variable ya viene del entorno.
+- **Bug encontrado:** `.env` tenía `OPENAI_API_KEY="sk-..."`. `python-dotenv` quita las comillas, pero `docker --env-file` las deja como parte del valor → **401** de OpenAI. Arreglo: `.env` sin comillas (documentado en el Dockerfile).
+
+### Prueba (contenedor en el puerto 8001)
+
+- Imagen: 680 MB; dentro de `/app` no hay `.env` ni variable `OPENAI_API_KEY`.
+- `GET /` y `/static/app.js` → 200; `POST /ask` (aguinaldo) → 200 con LISR 93 y su texto; vacía / espacios / 1001 caracteres / sin campo → 422.
+- Con `--env-file .env` ya sin comillas → 200.
+- La misma pregunta del aguinaldo se respondió en 3 corridas y se abstuvo en 1: el pipeline no es determinista (mismo ruido medido en la Fase 5).
+
+### Limitaciones conocidas
+
+- **680 MB:** incluye dependencias que la API no usa (`pymupdf` para la ingesta, `rank-bm25` del experimento híbrido). Se podrían separar en grupos de dependencias de `uv`.
+- **Corre como root** dentro del contenedor; lo recomendable en producción es un usuario sin privilegios.
+- El índice no está en git: para construir la imagen en otra máquina (o en CI) hay que regenerarlo antes con `build_index.py`, o guardarlo en otro lado.

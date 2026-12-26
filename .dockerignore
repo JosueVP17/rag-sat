@@ -1,0 +1,21 @@
+# .dockerignore — files Docker must NOT send to the build ("build context").
+#
+# The Dockerfile only COPYs what it needs, but this list is a second safety
+# net: whatever is here cannot end up in the image by accident, not even
+# through a future "COPY . .".
+
+# Secrets: the API key enters at run time (docker run --env-file .env), NEVER in the image.
+.env
+.env.*
+
+# Local environment and caches: the image builds its own .venv from uv.lock.
+.venv/
+__pycache__/
+.git/
+
+# Not needed to answer questions: source PDFs, ingestion scripts, eval and docs.
+# Only data/processed/index/ is used at run time.
+data/*.pdf
+ingestion/
+eval/
+*.md
