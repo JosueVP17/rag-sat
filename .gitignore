@@ -7,8 +7,14 @@ __pycache__/
 # Secrets (API keys). NEVER commit this file.
 .env
 
-# Generated outputs (recreated by running the scripts)
-data/processed/
+# Generated outputs (recreated by running the scripts)...
+# "/*" ignores the CONTENTS, not the folder itself: git cannot re-include a
+# file whose parent folder is ignored, and we need the exception below.
+data/processed/*
+
+# ...except the index: the API, the Docker image, the deploy and the CI must
+# use exactly the index the eval measured (~16.5 MB, rebuilt rarely).
+!data/processed/index/
 
 # Temporary review spreadsheet (export -> edit -> import). Its decisions end
 # up in eval/reviewed_questions.jsonl, which IS committed.

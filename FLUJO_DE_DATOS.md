@@ -74,7 +74,7 @@ pyproject.toml + uv.lock + retrieval/ + generation/ + api/ + processed/index/ �
 .env (OPENAI_API_KEY) ──> docker run --env-file .env -p 8000:8000 rag-sat ──> contenedor (uvicorn en 0.0.0.0:8000)
 ```
 
-(`processed/` = `data/processed/`, ignorado por git porque se regenera.)
+(`processed/` = `data/processed/`, ignorado por git porque se regenera, **excepto `processed/index/`** (~16.5 MB: `embeddings.npy` 11.4 MB, `chunks.jsonl` 5.1 MB, `index_info.json`). El índice sí va en git desde la Fase 6 para que la imagen Docker, el deploy y el CI usen **exactamente** el índice que midió el eval. Costo: git guarda cada versión del binario para siempre (+11 MB por reconstrucción), aceptable porque se reconstruye rara vez.)
 
 Orden de ejecución: `extract_laws.py` → `chunk_laws.py` y `extract_rmf.py` → `chunk_rmf.py`. Cada `chunk_*` lee lo que escribe su `extract_*`. `chunk_rmf.py` además **importa** funciones de `chunk_laws.py` (`group_paragraphs_into_parts`, `approx_tokens`, `MAX_TOKENS`, `DEROGATED_BODY`) para que los dos corpus se partan igual.
 
@@ -1019,4 +1019,4 @@ CMD uvicorn api.app:app --host 0.0.0.0 --port 8000
 
 - **680 MB:** incluye dependencias que la API no usa (`pymupdf` para la ingesta, `rank-bm25` del experimento híbrido). Se podrían separar en grupos de dependencias de `uv`.
 - **Corre como root** dentro del contenedor; lo recomendable en producción es un usuario sin privilegios.
-- El índice no está en git: para construir la imagen en otra máquina (o en CI) hay que regenerarlo antes con `build_index.py`, o guardarlo en otro lado.
+- ~~El índice no está en git~~ → resuelto: `data/processed/index/` se versiona en git (ver nota bajo la vista general).
