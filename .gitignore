@@ -19,3 +19,8 @@ data/processed/*
 # Temporary review spreadsheet (export -> edit -> import). Its decisions end
 # up in eval/reviewed_questions.jsonl, which IS committed.
 eval/review/*.csv
+
+# Personal files: kept locally, not published (Claude instructions and the
+# personal learning log). The technical decisions are in FLUJO_DE_DATOS.md.
+CLAUDE.md
+APRENDIZAJES.md
