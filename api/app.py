@@ -15,18 +15,23 @@ How it fits:
       same function the eval measures (73.6% correct with prompt v3 + rerank).
     - The input and output shapes (the "contract") are Pydantic models: FastAPI
       validates them and answers 422 to an invalid request by itself.
+    - A global daily cap (DAILY_QUESTION_LIMIT, default 300) protects the OpenAI
+      budget on a public URL: past it, POST /ask answers 429 until the next day (UTC).
 
 Usage (from the project root, because the index paths are relative to it):
     uv run uvicorn api.app:app --port 8000
     then open http://127.0.0.1:8000/docs
 """
 
+import os
 import sys
+import threading
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
@@ -56,6 +61,20 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 # Things created once at startup and shared by every request. A plain dict
 # filled by lifespan() below; requests only read it.
 resources = {}
+
+# Global cap of paid questions per day (all users together). One question costs
+# ~$0.0018, so 300/day is at most ~$0.54/day. It can be changed without touching
+# the code with an environment variable (e.g. DAILY_QUESTION_LIMIT=0 to test the 429).
+DAILY_QUESTION_LIMIT = int(os.environ.get("DAILY_QUESTION_LIMIT", "300"))
+
+# Today's counter: {"day": "2026-12-26", "count": 41}. In memory, so a server
+# restart resets it; the hard safety net is the budget limit in the OpenAI dashboard.
+question_counter = {"day": None, "count": 0}
+
+# FastAPI runs plain "def" endpoints in several threads AT THE SAME TIME. Without
+# a lock, two requests could both read count=299, both pass, and both write 300
+# (a "race condition"). The lock lets only one thread check-and-add at a time.
+question_counter_lock = threading.Lock()
 
 
 # ---------------------------------------------------------------------------
@@ -150,6 +169,37 @@ def cited_sources(citations, top_chunks):
     return sources
 
 
+def take_daily_slot():
+    """
+    Reserves one of today's paid questions, if any is left.
+
+    The slot is taken BEFORE calling OpenAI: a question that fails halfway
+    already spent money, so it counts too. The day changes at midnight UTC.
+
+    Input:  none (uses question_counter and DAILY_QUESTION_LIMIT).
+    Output: bool: True if the question may run, False if today's cap is used up.
+    Example:
+        >>> DAILY_QUESTION_LIMIT, question_counter
+        (300, {'day': '2026-12-26', 'count': 299})
+        >>> take_daily_slot(), take_daily_slot()
+        (True, False)
+    """
+    today = datetime.now(timezone.utc).date().isoformat()  # e.g. "2026-12-26"
+
+    # "with lock": only one thread at a time runs this block; the others wait.
+    with question_counter_lock:
+        if question_counter["day"] != today:
+            # First question of a new day: start counting from zero.
+            question_counter["day"] = today
+            question_counter["count"] = 0
+
+        if question_counter["count"] >= DAILY_QUESTION_LIMIT:
+            return False
+
+        question_counter["count"] += 1
+        return True
+
+
 @asynccontextmanager
 async def lifespan(app):
     """
@@ -208,10 +258,19 @@ def ask(request: AskRequest):
         request (AskRequest): already validated by FastAPI (else 422 before this runs).
     Output:
         dict with the shape of AskResponse (FastAPI checks it and turns it into JSON).
+        Raises HTTPException 429 if today's question cap is used up.
     Example:
         POST /ask {"question": "¿El aguinaldo paga ISR?"}
         -> {"sentences": [...], "abstained": false, "sources": [...], "latency_seconds": 7.4}
     """
+    # Checked before spending anything: a 429 costs nothing. (Invalid requests
+    # never get here: FastAPI answers 422 first, so they don't use a slot.)
+    if not take_daily_slot():
+        raise HTTPException(
+            status_code=429,
+            detail="Se alcanzó el límite diario de preguntas de esta demo. Intenta mañana.",
+        )
+
     answered = answer_question(
         request.question,
         resources["client"],

@@ -66,6 +66,10 @@ function errorMessage(status, body) {
   if (status === 422) {
     return "La pregunta está vacía o es muy larga (máximo 1000 caracteres).";
   }
+  if (status === 429) {
+    // The API's global daily cap (protects the OpenAI budget of this public demo).
+    return "Se alcanzó el límite diario de preguntas de esta demo. Intenta mañana.";
+  }
   return `Ocurrió un error en el servidor (código ${status}). Intenta de nuevo.`;
 }
 

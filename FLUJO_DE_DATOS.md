@@ -905,7 +905,7 @@ uv run uvicorn api.app:app --port 8000
 
 ### Limitaciones conocidas
 
-- Sin **rate limiting**: el máximo de caracteres no limita el **número** de peticiones (se decide en el deploy).
+- ~~Sin **rate limiting**~~ → resuelto con un tope diario global (ver "Fase 6 — Paso 4").
 - Latencia: 11–15 s en las 2 pruebas, contra 7.8 s de mediana en el eval. Con 2 muestras no es concluyente; el *streaming* se decide con la UI.
 - Si OpenAI falla o el LLM devuelve un JSON con otra forma, la API responde 500 sin mensaje claro.
 - Tras el refactor no se volvió a correr el eval completo (~13 min, ~$0.18); se verificó que los imports funcionan y la API ejercita `answer_question` de punta a punta.
@@ -1020,3 +1020,45 @@ CMD uvicorn api.app:app --host 0.0.0.0 --port 8000
 - **680 MB:** incluye dependencias que la API no usa (`pymupdf` para la ingesta, `rank-bm25` del experimento híbrido). Se podrían separar en grupos de dependencias de `uv`.
 - **Corre como root** dentro del contenedor; lo recomendable en producción es un usuario sin privilegios.
 - ~~El índice no está en git~~ → resuelto: `data/processed/index/` se versiona en git (ver nota bajo la vista general).
+
+---
+
+## Fase 6 — Paso 4: tope diario global (protección del presupuesto)
+
+Con una URL pública, cualquiera puede gastar el presupuesto de OpenAI (~$0.0018 por pregunta). Dos capas:
+
+1. **Límite de gasto en el panel de OpenAI** (fuera del código): la red de seguridad dura; OpenAI rechaza llamadas al llegar al tope.
+2. **Tope diario global en `api/app.py`**: máximo `DAILY_QUESTION_LIMIT` preguntas pagadas al día **entre todos los usuarios** (default 300 ≈ $0.54/día como máximo). Al pasarlo, `POST /ask` responde **429** hasta el día siguiente (medianoche UTC).
+
+### Recorrido
+
+```
+POST /ask
+  1. Pydantic valida → si falla, 422 (no gasta cupo: ask() ni corre). Un body ilegible → 400 (tampoco).
+  2. ask() → take_daily_slot():
+        with question_counter_lock:              (un hilo a la vez)
+            ¿cambió el día (UTC)? → day = hoy, count = 0
+            count >= DAILY_QUESTION_LIMIT? → False → HTTPException 429
+            count += 1 → True
+  3. answer_question(...)  (el cupo se toma ANTES: una pregunta que falla a medias ya gastó)
+```
+
+- `question_counter = {"day": "2026-12-26", "count": 41}` vive en memoria.
+- `DAILY_QUESTION_LIMIT` se lee de una variable de entorno (default 300): se cambia en la plataforma de deploy sin tocar código, y con `0` o `1` se prueba el 429 sin gastar.
+- `app.js`: `errorMessage(429)` muestra "Se alcanzó el límite diario de preguntas de esta demo. Intenta mañana."
+
+### Decisiones y por qué
+
+- **Global y no por IP:** protege el dinero aunque el abuso venga de muchas IPs; por IP, detrás de Render la IP real llega en `X-Forwarded-For`, que se puede falsificar. Costo: un abusador puede agotar el tope y dejar la demo sin servicio ese día (el dinero queda a salvo).
+- **Lock (`threading.Lock`):** FastAPI corre los `def` en varios hilos a la vez; sin el candado, dos peticiones podrían leer `count=299` y pasar las dos (*race condition*).
+- **En memoria, no en una base de datos:** un reinicio pone el contador en cero, pero en Render gratis el reinicio pide 15 min sin tráfico: durante un abuso el servicio sigue despierto y el tope frena. Lo que se escape lo cubre el límite de OpenAI (defensa en capas). Una base de datos o Redis sería otro servicio que desplegar.
+
+### Prueba
+
+- 50 hilos simultáneos con límite 10 → exactamente **10** concedidos, 40 rechazados; al cambiar el día, el contador vuelve a 0.
+- Servidor con `DAILY_QUESTION_LIMIT=1`: pregunta vacía → 422 (sin gastar), primera pregunta → 200, segunda → **429** con el mensaje.
+
+### Limitaciones conocidas
+
+- Se reinicia con cada arranque del servidor (ver arriba) y supone **una sola instancia**: con varias, cada una tendría su propio contador.
+- El día cambia a medianoche **UTC** (18:00 en el centro de México), no a medianoche local.
