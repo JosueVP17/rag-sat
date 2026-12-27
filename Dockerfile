@@ -45,9 +45,14 @@ COPY data/processed/index/ data/processed/index/
 # Put the .venv created by uv first in PATH, so "uvicorn" is its uvicorn.
 ENV PATH="/app/.venv/bin:$PATH"
 
-# Documents the port the app listens on (the real mapping is "docker run -p").
+# Documents the default port (the real mapping is "docker run -p"; Render uses $PORT).
 EXPOSE 8000
 
 # --host 0.0.0.0: listen on every network interface of the container. With the
 # default 127.0.0.1, only programs INSIDE the container could reach it.
-CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+# --port ${PORT:-8000}: deploy platforms (Render) say which port to listen on
+# with the PORT variable; locally it does not exist, so 8000 is used.
+# "sh -c": the JSON form of CMD does not expand variables by itself, a shell does.
+# "exec": the shell is replaced by uvicorn, so uvicorn receives the platform's
+# stop signal (SIGTERM) directly and shuts down cleanly.
+CMD ["sh", "-c", "exec uvicorn api.app:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -995,12 +995,13 @@ RUN uv sync --frozen --no-install-project   ┘ (instalar dependencias: ~19 s)
 COPY retrieval/ generation/ api/            ┐ cambian seguido → solo se rehace esto
 COPY data/processed/index/                  ┘
 ENV PATH=/app/.venv/bin:$PATH               "uvicorn" = el del .venv de uv
-CMD uvicorn api.app:app --host 0.0.0.0 --port 8000
+CMD sh -c "exec uvicorn api.app:app --host 0.0.0.0 --port ${PORT:-8000}"
 ```
 
 - **Caché de capas:** Docker reutiliza cada paso que no cambió; en el primero que cambió, rehace ese y todos los de abajo. Cambiar `app.py` solo rehace los últimos `COPY` (segundos); `uv add` rehace desde `COPY pyproject.toml uv.lock`.
 - **`--frozen`:** instala exactamente lo que dice `uv.lock`; falla si el lock no corresponde a `pyproject.toml`.
 - **`--host 0.0.0.0`:** escucha en todas las interfaces del contenedor. Con el default `127.0.0.1` solo lo alcanzarían programas **dentro** del contenedor, y `-p 8000:8000` no serviría.
+- **`--port ${PORT:-8000}`:** Render indica el puerto con la variable `PORT` (default 10000) y manda ahí el tráfico; en local no existe y se usa 8000. El `CMD` en formato JSON no expande variables, por eso pasa por `sh -c`; el `exec` reemplaza al shell por uvicorn, que queda como proceso 1 y recibe la señal de apagado (SIGTERM). Probado: sin `PORT` → 8000; con `PORT=10000` → 10000; `docker stop` tarda 1 s (cierre limpio).
 
 ### La key: en tiempo de ejecución, nunca en la imagen
 
