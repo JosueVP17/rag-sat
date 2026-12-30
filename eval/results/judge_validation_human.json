@@ -1,0 +1,183 @@
+{
+  "labeled_by": "human (project owner), blind to the judge's label",
+  "judge_version": "v4",
+  "answers": "eval\\results\\graded_answers_rerank_v3.json",
+  "selection": "20 answered answerable questions at random (seed 42), excluding the 20 ids of judge_validation.json",
+  "date": "2026-12-29",
+  "agreement": {
+    "agree": 19,
+    "of": 20
+  },
+  "judge_correcta_confirmed_by_human": {
+    "confirmed": 19,
+    "of": 19
+  },
+  "confusion_judge_rows_human_columns": {
+    "correcta": {
+      "correcta": 19,
+      "incompleta": 0,
+      "incorrecta": 0
+    },
+    "incompleta": {
+      "correcta": 1,
+      "incompleta": 0,
+      "incorrecta": 0
+    },
+    "incorrecta": {
+      "correcta": 0,
+      "incompleta": 0,
+      "incorrecta": 0
+    }
+  },
+  "disagreements": [
+    {
+      "id": "gen-070",
+      "judge": "incompleta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: La respuesta del asistente no afirma nada falso respecto de la referencia. Dice que se actualizan las aportaciones deducidas y los intereses reales, y que puede optarse por considerar los intereses reales percibidos en vez de los devengados, lo cual coincide con la referencia. La mención adicional sobre retirar recursos antes de cumplir requisitos de permanencia y el tratamiento de los retiros parciales como interés no contradice la referencia, aunque no sea parte del resumen dado; el texto legal lo respalda parcialmente. paso 2: Sí omite un detalle de la referencia que cambia la precisión de la respuesta: no indica que la actualización de las aportaciones deducidas va desde diciembre del ejercicio en que se realizaron hasta el mes inmediato anterior al ingreso, ni que los intereses reales devengados/percibidos se actualizan desde diciembre del año en que se devengaron o percibieron, respectivamente, hasta el mes anterior a recibir el ingreso del plan. Esa omisión hace la respuesta menos completa."
+    }
+  ],
+  "cases": [
+    {
+      "id": "gen-002",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia en lo esencial: dice que la comida/comedor no son ingresos en bienes y que el uso de herramientas u otros bienes prestados para trabajar tampoco cuenta, siempre que sea para realizar las tareas y acorde con la naturaleza del trabajo. Eso es compatible con el texto legal. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; solo parafrasea la misma regla."
+    },
+    {
+      "id": "gen-004",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: si durante el mes únicamente se percibe un salario mínimo general del área geográfica correspondiente, no debe retenerse impuesto. No afirma nada contrario ni aplica una regla distinta. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; responde de forma equivalente y suficiente."
+    },
+    {
+      "id": "gen-008",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Decir \"ingreso acumulable\" es equivalente al tratamiento fiscal de considerar ese monto como ingreso, y además el texto legal respalda que, cuando la condonación, quita o remisión proviene de una persona distinta de una institución del sistema financiero, se acumula el monto total. paso 2: No omite nada relevante de la referencia; indica el mismo monto que debe considerarse como ingreso."
+    },
+    {
+      "id": "gen-009",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el representante común determina la utilidad o pérdida fiscal y hace los pagos provisionales por cuenta de todos, y que cada copropietario considera su parte proporcional y acredita esa misma proporción de los pagos provisionales. Eso coincide con la referencia y con el artículo 108. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Aunque añade la expresión \"impuesto del ejercicio\" y \"cumple las obligaciones\", no contradice ni altera el contenido central de la referencia."
+    },
+    {
+      "id": "gen-010",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma algo falso. Decir “llevar contabilidad conforme al CFF y su Reglamento” coincide con la ley, y “formular un estado de posición financiera y levantar inventario de existencias al 31 de diciembre” también coincide con la referencia para actividades empresariales. Aunque añade que el negocio es como persona física y menciona actividades empresariales, eso no contradice la referencia ni aplica una regla distinta. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer: incluye el estado de posición financiera/reporte de situación financiera y el inventario al 31 de diciembre."
+    },
+    {
+      "id": "gen-016",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Coincide con la referencia en que, si estás en RESICO y una persona moral te paga por actividades empresariales, profesionales o por arrendar/otorgar el uso o goce de un bien, te retiene el 1.25% sin considerar IVA. También es correcto que ese ISR retenido se considera en tu pago mensual; además, el dato del entero a más tardar el día 17 del mes siguiente está respaldado por el texto legal. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; incluye la retención, la exclusión del IVA y que cuenta para el pago mensual."
+    },
+    {
+      "id": "gen-024",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que, si eres persona física por ventas a través de plataforma y tus ingresos totales no exceden de $300,000 anuales, puedes optar por aplicar la tasa del 1% al total de ingresos, acreditar la retención y que el impuesto sea definitivo; eso coincide con la referencia y con el texto legal. La mención del aviso de actualización de actividades económicas y obligaciones también está respaldada por la regla, y no contradice la referencia. paso 2: Sí omite un matiz de la referencia: no dice expresamente que el impuesto pagado así cuenta como definitivo para los ingresos recibidos directamente, aunque sí lo menciona de forma general. Fuera de eso, la referencia ya quedó sustancialmente cubierta."
+    },
+    {
+      "id": "gen-025",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma algo falso. Dice que si se otorga el uso o goce temporal del inmueble se puede optar por deducir el 35% en sustitución de las demás deducciones, y además deducir el predial del inmueble correspondiente al año calendario o al periodo en que se obtuvieron los ingresos. Eso coincide con la referencia y con el texto legal. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; incluye ambas ideas centrales: la opción del 35% y la deducción adicional del predial."
+    },
+    {
+      "id": "gen-027",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia en lo esencial: indica que, por rentar un inmueble y recibir más de $100,000 en efectivo, debe informarse al SAT y que el plazo es a más tardar el día 17 del mes inmediato posterior. La mención de “en moneda nacional” también está respaldada por el texto legal, y decir “realice la operación” en lugar de “recibiste el dinero” no cambia la regla aplicable. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; incluye el aviso al SAT y el plazo."
+    },
+    {
+      "id": "gen-032",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Coincide con la referencia en que, si el pago se recibe en parcialidades por un plazo mayor a 18 meses y se garantiza el interés fiscal, el impuesto de la parte no acumulable puede pagarse en los años en que se reciba el dinero, calculándolo proporcionalmente al ingreso efectivamente recibido cada año. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; menciona la condición de garantía del interés fiscal, el plazo mayor a 18 meses y la proporcionalidad anual del pago."
+    },
+    {
+      "id": "gen-048",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta dice que, si una persona física recibe dividendos de una empresa residente en México, hay una tasa adicional del 10%, que la empresa debe retener y que el pago es definitivo. Eso coincide con la referencia y con el artículo 140 de la LISR. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; incluye la retención del 10% y que es un pago definitivo."
+    },
+    {
+      "id": "gen-063",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: La respuesta del asistente no afirma algo falso respecto de la referencia. Indica que el notario paga dentro de los 15 días siguientes a la firma, lo cual coincide con la referencia. La mención de “escritura pública” y “minuta” no contradice el plazo; además, el texto legal respalda el plazo de 15 días tras la firma del instrumento. paso 2: Sí omite algo de la referencia: la referencia dice de forma general que, si se vende o compra un bien ante notario, el notario debe pagar los impuestos de esa operación dentro de los 15 días siguientes a la fecha en que se firme el documento de la operación. La respuesta añade una distinción sobre cuándo aplica al comprador que no era necesaria, pero no omite el dato central que cambia lo que debe hacer el usuario."
+    },
+    {
+      "id": "gen-067",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: no está obligado a presentar la declaración anual, pero puede hacerlo si quiere. Además, los supuestos que menciona (salarios de un solo empleador, CFDI de nómina por todos los ingresos, sin ISR a cargo y con intereses de hasta $20,000, sin jubilación/pensión/liquidación/indemnización ni obligación de informar préstamos, donativos o premios) son los mismos que establece la regla. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer."
+    },
+    {
+      "id": "gen-070",
+      "judge": "incompleta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: La respuesta del asistente no afirma nada falso respecto de la referencia. Dice que se actualizan las aportaciones deducidas y los intereses reales, y que puede optarse por considerar los intereses reales percibidos en vez de los devengados, lo cual coincide con la referencia. La mención adicional sobre retirar recursos antes de cumplir requisitos de permanencia y el tratamiento de los retiros parciales como interés no contradice la referencia, aunque no sea parte del resumen dado; el texto legal lo respalda parcialmente. paso 2: Sí omite un detalle de la referencia que cambia la precisión de la respuesta: no indica que la actualización de las aportaciones deducidas va desde diciembre del ejercicio en que se realizaron hasta el mes inmediato anterior al ingreso, ni que los intereses reales devengados/percibidos se actualizan desde diciembre del año en que se devengaron o percibieron, respectivamente, hasta el mes anterior a recibir el ingreso del plan. Esa omisión hace la respuesta menos completa."
+    },
+    {
+      "id": "gen-074",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta coincide con la referencia en que sí puede contratar si celebra un convenio con las autoridades fiscales para pagar el adeudo en parcialidades y si no está en otro supuesto de impedimento; también es correcto que se retenga parte de la contraprestación para enterarla al fisco. Decir “crédito fiscal firme o determinado que no está pagado ni garantizado” no contradice la referencia, pues describe los supuestos de las fracciones I y II del artículo 32-D. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Incluye el convenio, la retención parcial del pago y la condición de no estar en otro supuesto de impedimento."
+    },
+    {
+      "id": "gen-077",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No. El asistente coincide con la referencia: indica que la prórroga es por única ocasión, de cinco días, se solicita por buzón tributario dentro del plazo original, se otorga sin respuesta expresa y corre a partir del día siguiente al vencimiento. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer."
+    },
+    {
+      "id": "hw-004",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que si tuvo dos trabajos con dos o más empleadores al mismo tiempo, debe presentar declaración anual; eso coincide con la referencia y con el artículo 98, fracción III, inciso c). paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. La referencia solo establece que sí debe presentar declaración anual en ese caso, y el asistente lo expresa."
+    },
+    {
+      "id": "hw-008",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que los gastos funerarios de la mamá son deducibles, que el tope es el salario mínimo general del área geográfica elevado al año y que aplica si sus ingresos no fueron iguales o superiores a ese umbral. Eso coincide con la referencia y con el artículo 151 fracción II. El extra sobre acreditar con comprobantes fiscales y que el gasto se pagó efectivamente durante el año también está respaldado por la ley. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; la respuesta incluye el tope y la condición sobre ingresos de la ascendiente."
+    },
+    {
+      "id": "hw-011",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: No afirma nada falso respecto de la referencia. Dice que el plazo general es de 40 días desde la solicitud completa con los datos de la cuenta bancaria, lo cual coincide. La mención al Sistema Automático de Devoluciones como una vía para el saldo a favor de ISR no contradice la referencia ni introduce un plazo distinto. paso 2: No omite nada que cambie lo que el usuario debe hacer; la referencia solo indica el plazo y la condición de presentar la solicitud con todos los datos, incluida la cuenta bancaria, y eso está cubierto."
+    },
+    {
+      "id": "hw-013",
+      "judge": "correcta",
+      "human": "correcta",
+      "human_note": "",
+      "judge_reasoning": "paso 1: La respuesta del asistente no afirma nada falso respecto de la referencia. Coincide en que la venta de un coche usado (bien mueble) puede estar exenta si la ganancia anual no excede de tres veces el salario mínimo general elevado al año, y que por el excedente se paga ISR. Las menciones adicionales sobre la posible no retención por el comprador y requisitos de la regla no contradicen el enunciado de referencia. paso 2: Sí omite algo de la referencia: la referencia responde de forma directa que \"No\" se paga impuesto si la ganancia no rebasa ese umbral; el asistente añade condiciones y advertencias, pero no omite un elemento que cambie sustancialmente lo que debe hacer el usuario para este caso concreto. Por tanto, no hay omisión relevante."
+    }
+  ]
+}

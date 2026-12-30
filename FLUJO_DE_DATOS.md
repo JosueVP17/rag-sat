@@ -54,6 +54,7 @@ CITAS POR ORACIÓN (Fase 5, prompt v2)
 generate_answers.py --method rerank ──> eval/results/answers_rerank_v2.jsonl  (cada oración con sus citas)
 generate_answers.py --method rerank ──> eval/results/answers_rerank_v3.jsonl  (v2 + regla de pertinencia, ADOPTADO)
         ├──> eval/judge_answers.py --answers <archivo>       ──> graded_answers_rerank_v2.json       (corrección, juez v4)
+        │        └──> eval/validate_judge_human.py export|compare ──> judge_validation_human.json (juez v4 vs humano)
         └──> eval/judge_faithfulness.py --answers <archivo>  ──> faithfulness_answers_rerank_v2.json (fidelidad por oración)
                     (lee también processed/index/chunks.jsonl y, si existe, graded_*.json para el diagnóstico)
 
@@ -633,6 +634,7 @@ Por qué falla v1: el LLM escribe token por token y la etiqueta salía **antes**
 ### Limitaciones conocidas
 
 - La validación del juez usa etiquetas de **Claude**, no humanas, y v2–v4 se diseñaron mirando esos mismos 20 casos: el 80% de coincidencia es **optimista**.
+  → **Resuelto en la Fase 6**: validación humana a ciegas sobre 20 casos nuevos, 19/20 (ver "Validación humana del juez v4" al final).
 - El juez tiene ruido (~1 de 5 en desacuerdo). Las mejoras de la Fase 4 se comparan con el **mismo** juez v4, así que el ruido afecta a ambos lados.
 - El juez de v4 es el más caro (~$0.11 por corrida) porque escribe su razonamiento.
 
@@ -1063,3 +1065,45 @@ POST /ask
 
 - Se reinicia con cada arranque del servidor (ver arriba) y supone **una sola instancia**: con varias, cada una tendría su propio contador.
 - El día cambia a medianoche **UTC** (18:00 en el centro de México), no a medianoche local.
+
+---
+
+## Validación humana del juez v4 (`eval/validate_judge_human.py`)
+
+**Problema:** todas las cifras de "respuesta correcta" (73.6% del sistema actual) vienen del juez LLM v4. La primera validación (`judge_validation.json`) usó etiquetas de **Claude** sobre los **mismos 20 casos** con los que se diseñó v4: su 16/20 era optimista.
+
+**Método** (para que la prueba valga):
+- **Casos nuevos:** se excluyen los 20 ids de `judge_validation.json`.
+- **Al azar con semilla** (`SEED = 42`): 20 de las 76 respuestas que el juez calificó en `graded_answers_rerank_v3.json` (las abstenciones se deciden en código, no necesitan validación).
+- **A ciegas:** el CSV no trae la etiqueta del juez (evita el sesgo de anclaje).
+- **Humano:** etiquetadas por el dueño del proyecto con las mismas definiciones que usa el juez.
+
+### Recorrido
+
+```
+export:  graded_answers_rerank_v3.json ─┐
+         judge_validation.json (excluir)┴─> pick_sample() ─> eval/review/human_labels.csv
+                                             (20 casos, human_label vacío; ignorado por git)
+             ↓ etiquetado a mano
+compare: human_labels.csv ─> read_human_labels() (falla si falta o sobra una etiqueta)
+         + veredictos del juez ─> confusion_table() ─> eval/results/judge_validation_human.json
+```
+
+`judge_validation_human.json` guarda las 20 etiquetas humanas, los veredictos y razonamientos del juez, la tabla de confusión y los desacuerdos: la validación se puede auditar sin el CSV.
+
+### Resultado
+
+| | |
+|---|---|
+| Coincidencia | **19/20** |
+| "correcta" del juez confirmada por el humano | **19/19** |
+| Desacuerdos | 1: gen-070, juez `incompleta`, humano `correcta` |
+
+- **gen-070** (plan personal de retiro): la respuesta dice que las aportaciones y los intereses se "actualizan", pero omite **el periodo** (desde diciembre del año en que se hicieron hasta el mes anterior a recibir el dinero), que es justo el "cómo" de la pregunta. El juez fue **más estricto** que el humano; la etiqueta humana no se cambió después de ver al juez (rompería la validación a ciegas).
+- **Conclusión:** en esta muestra el 73.6% **no está inflado** por "correctas" falsas.
+
+### Limitaciones conocidas
+
+- **19/19 no es 100%:** con 0 errores en 19 casos, la "regla del 3" da una precisión real de "correcta" probablemente ≥ ~84%.
+- La muestra al azar no trajo ninguna `incorrecta` (refleja 64 correctas de 76): valida la etiqueta "correcta", no la **detección de errores**.
+- Un solo etiquetador, no experto en impuestos; compara contra la referencia, que la escribió/revisó el mismo proyecto.
