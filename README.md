@@ -70,9 +70,11 @@ Every change was measured against the baseline on the same eval set.
 - **Chunk by legal unit:** one chunk per article or rule, labeled (`LISR 93`), so citations are exact.
 - **Hybrid search (BM25 + RRF): not adopted.** +2.3 points is within noise, and it only helped generated questions.
 - **LLM reranker: adopted.** It reached the Recall@20 ceiling (63% → 80.5%) for about 5 s of extra latency.
-- **Relevance rule:** all 7 remaining wrong answers cited real rules that didn't apply to the case. The prompt now abstains instead; the adoption criterion was fixed before running.
+- **Relevance rule:** 6 of 10 wrong answers cited real rules that didn't apply to the case. The prompt now checks relevance or abstains (10 → 7 wrong); the adoption criterion was fixed before running.
 - **Judge reasons before labeling:** labeling first produced verdicts without reasoning.
 - **One pipeline for eval and API:** the metrics measure the deployed code.
+
+Every experiment, with hypothesis, numbers and decision, plus the full current prompts: [`EXPERIMENTS.md`](EXPERIMENTS.md).
 
 ---
 
