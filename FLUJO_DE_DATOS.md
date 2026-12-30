@@ -73,6 +73,10 @@ navegador ── GET / ──> api/app.py ──> api/static/index.html ── c
 DOCKER (Fase 6): una imagen con API + UI + índice; la key entra al correr
 pyproject.toml + uv.lock + retrieval/ + generation/ + api/ + processed/index/ ──> docker build ──> imagen rag-sat
 .env (OPENAI_API_KEY) ──> docker run --env-file .env -p 8000:8000 rag-sat ──> contenedor (uvicorn en 0.0.0.0:8000)
+
+DEPLOY (Fase 6): Render construye la misma imagen desde GitHub
+git push (main) ──> GitHub JosueVP17/rag-sat ──> Render (Dockerfile) ──> https://rag-sat.onrender.com
+                     secrets de Render: OPENAI_API_KEY (+ DAILY_QUESTION_LIMIT opcional) ──┘   (uvicorn en $PORT = 10000)
 ```
 
 (`processed/` = `data/processed/`, ignorado por git porque se regenera, **excepto `processed/index/`** (~16.5 MB: `embeddings.npy` 11.4 MB, `chunks.jsonl` 5.1 MB, `index_info.json`). El índice sí va en git desde la Fase 6 para que la imagen Docker, el deploy y el CI usen **exactamente** el índice que midió el eval. Costo: git guarda cada versión del binario para siempre (+11 MB por reconstrucción), aceptable porque se reconstruye rara vez.)
@@ -1107,3 +1111,45 @@ compare: human_labels.csv ─> read_human_labels() (falla si falta o sobra una e
 - **19/19 no es 100%:** con 0 errores en 19 casos, la "regla del 3" da una precisión real de "correcta" probablemente ≥ ~84%.
 - La muestra al azar no trajo ninguna `incorrecta` (refleja 64 correctas de 76): valida la etiqueta "correcta", no la **detección de errores**.
 - Un solo etiquetador, no experto en impuestos; compara contra la referencia, que la escribió/revisó el mismo proyecto.
+
+---
+
+## Fase 6 — Paso 5: deploy en Render
+
+Demo pública: **https://rag-sat.onrender.com** (UI en `/`, documentación de la API en `/docs`).
+
+### Cómo está configurado
+
+| Qué | Valor | Por qué |
+|---|---|---|
+| Código | repo público `JosueVP17/rag-sat`, rama `main` | Render lee el repo; cada `git push` a `main` vuelve a construir y desplegar solo |
+| Runtime | Docker (el mismo `Dockerfile` probado en local) | la caja que corre en Render es la misma que se probó |
+| Plan | Free: 512 MB RAM, 0.1 CPU, 750 h/mes | gratis; la app usa poca CPU (el tiempo se va en las llamadas a OpenAI) |
+| Puerto | Render define `PORT` (10000); el `CMD` usa `${PORT:-8000}` | ver Paso 3 |
+| Secrets | `OPENAI_API_KEY` (sin comillas) como variable de entorno de Render | la key nunca está en git ni en la imagen |
+| Tope diario | `DAILY_QUESTION_LIMIT` (default 300 si no se define) | primera capa de protección del presupuesto (Paso 4) |
+| Límite de gasto | en el panel de OpenAI | red de seguridad dura |
+
+### Antes del deploy (pasos que lo hicieron posible)
+
+1. **Índice en git** (`data/processed/index/`, ~16.5 MB): Render construye desde el repo, así que el índice tenía que estar ahí (y es el mismo que midió el eval).
+2. **Repo en GitHub**: historial reescrito con `git filter-repo` antes del primer push, para (a) cambiar el email personal por el `noreply` de GitHub en todos los commits y (b) sacar `CLAUDE.md` y `APRENDIZAJES.md` (archivos personales, ahora en `.gitignore`). Los hashes de commit cambiaron; 4 commits que solo tocaban `APRENDIZAJES.md` quedaron vacíos y se eliminaron.
+3. **`PORT`** en el `CMD` y **tope diario** en la API.
+
+### Prueba del servicio desplegado
+
+| Petición | Resultado |
+|---|---|
+| `GET /` | 200, 0.3 s |
+| `GET /static/app.js`, `GET /docs` | 200 |
+| `POST /ask` vacía | 422 |
+| `POST /ask` (aguinaldo) | 200 en 14.7 s (14.5 s en el servidor), cita LISR 93 con su texto |
+
+La latencia es parecida a la local (11–15 s en pruebas sueltas; mediana del eval 7.8 s): la CPU chica del plan gratis no la empeora, porque casi todo el tiempo son las 3 llamadas a OpenAI.
+
+### Limitaciones conocidas
+
+- **Arranque en frío:** el plan gratis duerme el servicio tras 15 min sin tráfico; la primera visita después tarda ~1 min (según Render; no se midió, el servicio estaba despierto en la prueba).
+- **Una sola instancia y contador en memoria:** el tope diario se reinicia cuando el servicio se duerme (cubierto por el límite de gasto de OpenAI).
+- **Sin monitoreo:** los errores solo se ven en los logs de Render; no hay alertas ni métricas de uso.
+- Imagen de 680 MB con dependencias que la API no usa (`pymupdf`, `rank-bm25`): builds más lentos.
