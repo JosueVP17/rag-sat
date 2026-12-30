@@ -1,0 +1,4661 @@
+{
+  "config": {
+    "method": "rerank",
+    "k": 5,
+    "embedding_model": "text-embedding-3-large",
+    "embedding_model_used": "text-embedding-3-large",
+    "embedded_text": "chunk text only (no headings)",
+    "search": "embeddings top-20, reordered listwise by gpt-6-luna",
+    "eval_set": "eval\\questions\\eval_set.jsonl",
+    "date": "2026-12-30"
+  },
+  "metrics": {
+    "overall": {
+      "questions": 87,
+      "recall_any": 0.954,
+      "recall_all": 0.908
+    },
+    "generated": {
+      "questions": 67,
+      "recall_any": 0.97,
+      "recall_all": 0.94
+    },
+    "handwritten": {
+      "questions": 20,
+      "recall_any": 0.9,
+      "recall_all": 0.8
+    },
+    "rerank": {
+      "cost_usd_total": 0.1206,
+      "seconds_median": 5.159,
+      "seconds_max": 11.608,
+      "questions_with_filled_places": 0,
+      "model_used": "gpt-6-luna"
+    }
+  },
+  "questions": [
+    {
+      "id": "gen-001",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Trabajo como empleado y recibí más de $400,000 en sueldos durante el año. ¿Tengo que presentar declaración anual?",
+      "expected_sources": [
+        "LISR 98"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-98-0",
+          "source": "LISR 98",
+          "score": 0.4911
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.5405
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5635
+        },
+        {
+          "chunk_id": "LISR-97-0",
+          "source": "LISR 97",
+          "score": 0.488
+        },
+        {
+          "chunk_id": "RMF-3.17.2-0",
+          "source": "RMF 3.17.2",
+          "score": 0.5178
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          7,
+          4,
+          1,
+          8,
+          5
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 6830,
+        "output_tokens": 542,
+        "cost_usd": 0.000954,
+        "seconds": 3.766
+      }
+    },
+    {
+      "id": "gen-002",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Si mi patrón me da comida en el trabajo o me presta herramientas para hacer mis tareas, ¿eso cuenta como parte de mis ingresos?",
+      "expected_sources": [
+        "LISR 94"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-94-0",
+          "source": "LISR 94",
+          "score": 0.4437
+        },
+        {
+          "chunk_id": "CFF-17-0",
+          "source": "CFF 17",
+          "score": 0.411
+        },
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.4558
+        },
+        {
+          "chunk_id": "LISR-93-2",
+          "source": "LISR 93",
+          "score": 0.416
+        },
+        {
+          "chunk_id": "LISR-175-0",
+          "source": "LISR 175",
+          "score": 0.4029
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          3,
+          7,
+          2,
+          5,
+          9
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12656,
+        "output_tokens": 782,
+        "cost_usd": 0.0016566,
+        "seconds": 7.705
+      }
+    },
+    {
+      "id": "gen-003",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Mi patrón me pagó viáticos el año pasado que quedaron exentos de impuestos. ¿Cuándo debe darme el comprobante del total que me pagó?",
+      "expected_sources": [
+        "LISR 99"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-99-0",
+          "source": "LISR 99",
+          "score": 0.5085
+        },
+        {
+          "chunk_id": "RMF-2.7.5.3-0",
+          "source": "RMF 2.7.5.3",
+          "score": 0.5648
+        },
+        {
+          "chunk_id": "RMF-2.7.5.1-0",
+          "source": "RMF 2.7.5.1",
+          "score": 0.461
+        },
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.4703
+        },
+        {
+          "chunk_id": "RMF-3.17.7-0",
+          "source": "RMF 3.17.7",
+          "score": 0.4692
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          13,
+          7,
+          10
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10268,
+        "output_tokens": 564,
+        "cost_usd": 0.0013088,
+        "seconds": 5.673
+      }
+    },
+    {
+      "id": "gen-004",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Si durante todo el mes solo recibo un salario mínimo general de mi zona, ¿me deben descontar impuesto de mi sueldo?",
+      "expected_sources": [
+        "LISR 96"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.512
+        },
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.5012
+        },
+        {
+          "chunk_id": "LISR-97-0",
+          "source": "LISR 97",
+          "score": 0.4486
+        },
+        {
+          "chunk_id": "LISR-98-0",
+          "source": "LISR 98",
+          "score": 0.4194
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.4278
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          9,
+          18,
+          14
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12066,
+        "output_tokens": 537,
+        "cost_usd": 0.0014751000000000002,
+        "seconds": 4.976
+      }
+    },
+    {
+      "id": "gen-005",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Durante el año gané más de $400,000 por mi trabajo como empleado. ¿Mi patrón debe calcular mi impuesto anual?",
+      "expected_sources": [
+        "LISR 97"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-97-0",
+          "source": "LISR 97",
+          "score": 0.5049
+        },
+        {
+          "chunk_id": "LISR-99-0",
+          "source": "LISR 99",
+          "score": 0.4195
+        },
+        {
+          "chunk_id": "LISR-98-0",
+          "source": "LISR 98",
+          "score": 0.4603
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5027
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.4257
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          12,
+          5,
+          2,
+          11
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10488,
+        "output_tokens": 449,
+        "cost_usd": 0.0012733,
+        "seconds": 3.638
+      }
+    },
+    {
+      "id": "gen-006",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Si este año recibo en un solo pago dinero de mi cuenta de retiro y no tengo otros ingresos, ¿el impuesto que me descuentan puede ser el pago definitivo?",
+      "expected_sources": [
+        "LISR 96-Bis"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-96-Bis-0",
+          "source": "LISR 96-Bis",
+          "score": 0.5225
+        },
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.4821
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5082
+        },
+        {
+          "chunk_id": "RMF-3.11.2-0",
+          "source": "RMF 3.11.2",
+          "score": 0.5102
+        },
+        {
+          "chunk_id": "RMF-3.11.5-0",
+          "source": "RMF 3.11.5",
+          "score": 0.4958
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          3,
+          15,
+          7,
+          6,
+          11
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 13644,
+        "output_tokens": 470,
+        "cost_usd": 0.0015994000000000002,
+        "seconds": 4.911
+      }
+    },
+    {
+      "id": "gen-007",
+      "origin": "generated",
+      "topic": "salarios",
+      "question": "Si al terminar mi trabajo recibo una indemnización mayor que mi último sueldo mensual, ¿cómo se calcula el impuesto?",
+      "expected_sources": [
+        "LISR 95",
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-95-0",
+          "source": "LISR 95",
+          "score": 0.6241
+        },
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.4806
+        },
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.4777
+        },
+        {
+          "chunk_id": "LISR-152-0",
+          "source": "LISR 152",
+          "score": 0.4678
+        },
+        {
+          "chunk_id": "LISR-97-0",
+          "source": "LISR 97",
+          "score": 0.4723
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          3,
+          5,
+          4
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10992,
+        "output_tokens": 487,
+        "cost_usd": 0.0013427,
+        "seconds": 4.281
+      }
+    },
+    {
+      "id": "gen-008",
+      "origin": "generated",
+      "topic": "actividades empresariales y profesionales",
+      "question": "Si alguien que no es una institución financiera me perdona una deuda relacionada con mi negocio, ¿qué monto debo considerar como ingreso?",
+      "expected_sources": [
+        "LISR 101"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-101-0",
+          "source": "LISR 101",
+          "score": 0.4949
+        },
+        {
+          "chunk_id": "LISR-15-0",
+          "source": "LISR 15",
+          "score": 0.5648
+        },
+        {
+          "chunk_id": "RMF-9.1.18-0",
+          "source": "RMF 9.1.18",
+          "score": 0.4857
+        },
+        {
+          "chunk_id": "RMF-11.2.6-0",
+          "source": "RMF 11.2.6",
+          "score": 0.5246
+        },
+        {
+          "chunk_id": "LISR-90-0",
+          "source": "LISR 90",
+          "score": 0.4505
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          4,
+          1,
+          8,
+          2,
+          20
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10432,
+        "output_tokens": 677,
+        "cost_usd": 0.0013817,
+        "seconds": 6.39
+      }
+    },
+    {
+      "id": "gen-009",
+      "origin": "generated",
+      "topic": "actividades empresariales y profesionales",
+      "question": "Si tengo un negocio junto con otras personas y nombramos a alguien para representarnos, ¿cómo se toma en cuenta mi parte de la ganancia y los pagos provisionales que haga esa persona?",
+      "expected_sources": [
+        "LISR 108"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-108-0",
+          "source": "LISR 108",
+          "score": 0.6162
+        },
+        {
+          "chunk_id": "LISR-92-0",
+          "source": "LISR 92",
+          "score": 0.616
+        },
+        {
+          "chunk_id": "RMF-3.13.21-0",
+          "source": "RMF 3.13.21",
+          "score": 0.5534
+        },
+        {
+          "chunk_id": "RMF-3.13.20-0",
+          "source": "RMF 3.13.20",
+          "score": 0.4882
+        },
+        {
+          "chunk_id": "LISR-106-0",
+          "source": "LISR 106",
+          "score": 0.5116
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          3,
+          17,
+          6
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10337,
+        "output_tokens": 618,
+        "cost_usd": 0.0013427,
+        "seconds": 5.594
+      }
+    },
+    {
+      "id": "gen-010",
+      "origin": "generated",
+      "topic": "actividades empresariales y profesionales",
+      "question": "Si tengo un negocio como persona física, ¿qué debo hacer con mis cuentas y mis existencias al terminar el año?",
+      "expected_sources": [
+        "LISR 110"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-110-0",
+          "source": "LISR 110",
+          "score": 0.5417
+        },
+        {
+          "chunk_id": "CFF-28-0",
+          "source": "CFF 28",
+          "score": 0.4796
+        },
+        {
+          "chunk_id": "CFF-11-0",
+          "source": "CFF 11",
+          "score": 0.5004
+        },
+        {
+          "chunk_id": "RMF-2.8.1.17-0",
+          "source": "RMF 2.8.1.17",
+          "score": 0.5258
+        },
+        {
+          "chunk_id": "RMF-2.8.1.4-0",
+          "source": "RMF 2.8.1.4",
+          "score": 0.5156
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          17,
+          5,
+          2,
+          4
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10059,
+        "output_tokens": 534,
+        "cost_usd": 0.0012729,
+        "seconds": 5.122
+      }
+    },
+    {
+      "id": "gen-011",
+      "origin": "generated",
+      "topic": "actividades empresariales y profesionales",
+      "question": "Si doy servicios profesionales a una empresa, ¿me retiene una parte de lo que me paga y puedo tomarla en cuenta después al pagar mis impuestos provisionales?",
+      "expected_sources": [
+        "LISR 106"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-106-0",
+          "source": "LISR 106",
+          "score": 0.6071
+        },
+        {
+          "chunk_id": "LISR-113-J-0",
+          "source": "LISR 113-J",
+          "score": 0.5795
+        },
+        {
+          "chunk_id": "LISR-107-0",
+          "source": "LISR 107",
+          "score": 0.6077
+        },
+        {
+          "chunk_id": "LISR-100-0",
+          "source": "LISR 100",
+          "score": 0.5508
+        },
+        {
+          "chunk_id": "LISR-94-0",
+          "source": "LISR 94",
+          "score": 0.5766
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          4,
+          1,
+          17,
+          5
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 11030,
+        "output_tokens": 684,
+        "cost_usd": 0.001445,
+        "seconds": 6.002
+      }
+    },
+    {
+      "id": "gen-013",
+      "origin": "generated",
+      "topic": "actividades empresariales y profesionales",
+      "question": "Si doy un servicio profesional solo de vez en cuando y no tengo otros ingresos de ese tipo, ¿cuánto debo pagar de anticipo y en qué plazo?",
+      "expected_sources": [
+        "LISR 107"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-107-0",
+          "source": "LISR 107",
+          "score": 0.5981
+        },
+        {
+          "chunk_id": "LISR-106-0",
+          "source": "LISR 106",
+          "score": 0.4999
+        },
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.4964
+        },
+        {
+          "chunk_id": "LISR-94-0",
+          "source": "LISR 94",
+          "score": 0.4624
+        },
+        {
+          "chunk_id": "LISR-100-0",
+          "source": "LISR 100",
+          "score": 0.4715
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          5,
+          19,
+          14
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12285,
+        "output_tokens": 619,
+        "cost_usd": 0.001538,
+        "seconds": 4.4
+      }
+    },
+    {
+      "id": "gen-014",
+      "origin": "generated",
+      "topic": "actividades empresariales y profesionales",
+      "question": "Tengo un negocio y pagué con cheque un gasto necesario para trabajar. Si el banco lo cobra hasta el año siguiente, ¿en qué año puedo descontarlo de mis impuestos?",
+      "expected_sources": [
+        "LISR 105"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-105-0",
+          "source": "LISR 105",
+          "score": 0.4498
+        },
+        {
+          "chunk_id": "LISR-210-0",
+          "source": "LISR 210",
+          "score": 0.4561
+        },
+        {
+          "chunk_id": "LISR-27-1",
+          "source": "LISR 27",
+          "score": 0.4544
+        },
+        {
+          "chunk_id": "LISR-147-0",
+          "source": "LISR 147",
+          "score": 0.4324
+        },
+        {
+          "chunk_id": "LISR-103-0",
+          "source": "LISR 103",
+          "score": 0.4492
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          9,
+          6,
+          8,
+          16,
+          11
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 13942,
+        "output_tokens": 976,
+        "cost_usd": 0.0018822,
+        "seconds": 9.123
+      }
+    },
+    {
+      "id": "gen-015",
+      "origin": "generated",
+      "topic": "RESICO",
+      "question": "Si estoy en RESICO como persona física, ¿en qué mes debo presentar mi declaración anual y puedo restar lo que ya pagué cada mes?",
+      "expected_sources": [
+        "LISR 113-F",
+        "RMF 3.13.7",
+        "LISR 113-G"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-F-0",
+          "source": "LISR 113-F",
+          "score": 0.559
+        },
+        {
+          "chunk_id": "RMF-3.13.7-0",
+          "source": "RMF 3.13.7",
+          "score": 0.5895
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.6242
+        },
+        {
+          "chunk_id": "RMF-3.13.34-0",
+          "source": "RMF 3.13.34",
+          "score": 0.5605
+        },
+        {
+          "chunk_id": "RMF-3.17.3-0",
+          "source": "RMF 3.17.3",
+          "score": 0.5631
+        }
+      ],
+      "hit_any": true,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          11,
+          2,
+          1,
+          9,
+          7
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8581,
+        "output_tokens": 514,
+        "cost_usd": 0.0011151,
+        "seconds": 5.597
+      }
+    },
+    {
+      "id": "gen-016",
+      "origin": "generated",
+      "topic": "RESICO",
+      "question": "Estoy en RESICO y trabajo por mi cuenta o rento un bien a una empresa, ¿qué parte de mi pago me retiene y cómo cuenta para mis impuestos mensuales?",
+      "expected_sources": [
+        "LISR 113-J"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-J-0",
+          "source": "LISR 113-J",
+          "score": 0.5529
+        },
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.562
+        },
+        {
+          "chunk_id": "LISR-113-F-0",
+          "source": "LISR 113-F",
+          "score": 0.527
+        },
+        {
+          "chunk_id": "RMF-3.13.14-0",
+          "source": "RMF 3.13.14",
+          "score": 0.535
+        },
+        {
+          "chunk_id": "LISR-116-0",
+          "source": "LISR 116",
+          "score": 0.5543
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          4,
+          2,
+          18,
+          11,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10100,
+        "output_tokens": 964,
+        "cost_usd": 0.001492,
+        "seconds": 6.613
+      }
+    },
+    {
+      "id": "gen-017",
+      "origin": "generated",
+      "topic": "RESICO",
+      "question": "Soy persona física y trabajo por mi cuenta dando servicios. El año pasado mis ingresos por esa actividad fueron de $3 millones. ¿Puedo optar por RESICO?",
+      "expected_sources": [
+        "LISR 113-E"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.6156
+        },
+        {
+          "chunk_id": "LISR-100-0",
+          "source": "LISR 100",
+          "score": 0.5425
+        },
+        {
+          "chunk_id": "LISR-113-H-0",
+          "source": "LISR 113-H",
+          "score": 0.587
+        },
+        {
+          "chunk_id": "RMF-3.13.4-0",
+          "source": "RMF 3.13.4",
+          "score": 0.5536
+        },
+        {
+          "chunk_id": "RMF-3.13.9-0",
+          "source": "RMF 3.13.9",
+          "score": 0.536
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          12,
+          2,
+          7,
+          16
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7321,
+        "output_tokens": 549,
+        "cost_usd": 0.0010066,
+        "seconds": 5.215
+      }
+    },
+    {
+      "id": "gen-019",
+      "origin": "generated",
+      "topic": "RESICO",
+      "question": "Si reanudo actividades y quiero pagar ISR en RESICO, ¿cuánto pude haber facturado como máximo el año anterior?",
+      "expected_sources": [
+        "LISR 113-H"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-H-0",
+          "source": "LISR 113-H",
+          "score": 0.5949
+        },
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.5628
+        },
+        {
+          "chunk_id": "RMF-3.13.4-0",
+          "source": "RMF 3.13.4",
+          "score": 0.5714
+        },
+        {
+          "chunk_id": "RMF-3.13.2-0",
+          "source": "RMF 3.13.2",
+          "score": 0.5866
+        },
+        {
+          "chunk_id": "RMF-3.13.30-0",
+          "source": "RMF 3.13.30",
+          "score": 0.6168
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          3,
+          9,
+          7,
+          4,
+          1
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 6733,
+        "output_tokens": 460,
+        "cost_usd": 0.0009033000000000001,
+        "seconds": 4.58
+      }
+    },
+    {
+      "id": "gen-020",
+      "origin": "generated",
+      "topic": "RESICO",
+      "question": "Si estoy en RESICO y dejo de pagar tres mensualidades en el mismo año, aunque no sean seguidas, ¿puedo seguir tributando ahí?",
+      "expected_sources": [
+        "LISR 113-I"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-I-0",
+          "source": "LISR 113-I",
+          "score": 0.5836
+        },
+        {
+          "chunk_id": "RMF-3.13.5-0",
+          "source": "RMF 3.13.5",
+          "score": 0.4799
+        },
+        {
+          "chunk_id": "RMF-3.13.2-0",
+          "source": "RMF 3.13.2",
+          "score": 0.4799
+        },
+        {
+          "chunk_id": "LISR-113-H-0",
+          "source": "LISR 113-H",
+          "score": 0.4593
+        },
+        {
+          "chunk_id": "RMF-3.13.30-0",
+          "source": "RMF 3.13.30",
+          "score": 0.492
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          7,
+          6,
+          13,
+          4
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8801,
+        "output_tokens": 537,
+        "cost_usd": 0.0011485999999999998,
+        "seconds": 5.232
+      }
+    },
+    {
+      "id": "gen-021",
+      "origin": "generated",
+      "topic": "plataformas digitales",
+      "question": "Si el año pasado solo gané dinero por vender productos o prestar servicios mediante plataformas y no llegué a $300,000, ¿puedo hacer que lo que me retengan esas plataformas cuente como mi pago final de impuestos?",
+      "expected_sources": [
+        "LISR 113-B"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-B-0",
+          "source": "LISR 113-B",
+          "score": 0.598
+        },
+        {
+          "chunk_id": "LISR-113-A-0",
+          "source": "LISR 113-A",
+          "score": 0.5598
+        },
+        {
+          "chunk_id": "RMF-12.3.3-0",
+          "source": "RMF 12.3.3",
+          "score": 0.5417
+        },
+        {
+          "chunk_id": "RMF-12.3.13-0",
+          "source": "RMF 12.3.13",
+          "score": 0.5853
+        },
+        {
+          "chunk_id": "RMF-12.3.9-0",
+          "source": "RMF 12.3.9",
+          "score": 0.5435
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          6,
+          12,
+          2,
+          9
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7535,
+        "output_tokens": 373,
+        "cost_usd": 0.00094,
+        "seconds": 3.369
+      }
+    },
+    {
+      "id": "gen-023",
+      "origin": "generated",
+      "topic": "plataformas digitales",
+      "question": "Si vendo o doy servicios a través de una plataforma digital y no le doy mi RFC, ¿cuánto me va a retener?",
+      "expected_sources": [
+        "LISR 113-C"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-12.2.5-0",
+          "source": "RMF 12.2.5",
+          "score": 0.6497
+        },
+        {
+          "chunk_id": "LISR-113-A-0",
+          "source": "LISR 113-A",
+          "score": 0.629
+        },
+        {
+          "chunk_id": "RMF-12.2.7-0",
+          "source": "RMF 12.2.7",
+          "score": 0.5985
+        },
+        {
+          "chunk_id": "RMF-12.3.1-0",
+          "source": "RMF 12.3.1",
+          "score": 0.6112
+        },
+        {
+          "chunk_id": "RMF-12.3.2-0",
+          "source": "RMF 12.3.2",
+          "score": 0.5767
+        }
+      ],
+      "hit_any": false,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          8,
+          5,
+          12
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 6562,
+        "output_tokens": 760,
+        "cost_usd": 0.0010362000000000001,
+        "seconds": 6.242
+      }
+    },
+    {
+      "id": "gen-024",
+      "origin": "generated",
+      "topic": "plataformas digitales",
+      "question": "Vendo productos por una plataforma de internet y a veces me pagan directamente los compradores. Si entre todos esos pagos recibo menos de 300 mil pesos al año, ¿puedo elegir pagar el impuesto sobre el total con la tasa del 1%?",
+      "expected_sources": [
+        "LISR 113-A"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-A-0",
+          "source": "LISR 113-A",
+          "score": 0.5433
+        },
+        {
+          "chunk_id": "RMF-12.3.15-0",
+          "source": "RMF 12.3.15",
+          "score": 0.5463
+        },
+        {
+          "chunk_id": "RMF-12.3.7-0",
+          "source": "RMF 12.3.7",
+          "score": 0.4956
+        },
+        {
+          "chunk_id": "RMF-12.3.6-0",
+          "source": "RMF 12.3.6",
+          "score": 0.4875
+        },
+        {
+          "chunk_id": "LISR-113-B-0",
+          "source": "LISR 113-B",
+          "score": 0.5282
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          11,
+          15,
+          4
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7460,
+        "output_tokens": 467,
+        "cost_usd": 0.0009795,
+        "seconds": 4.296
+      }
+    },
+    {
+      "id": "gen-025",
+      "origin": "generated",
+      "topic": "arrendamiento",
+      "question": "Si rento un departamento, ¿puedo deducir el 35% de lo que cobro y también el predial?",
+      "expected_sources": [
+        "LISR 115"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-115-0",
+          "source": "LISR 115",
+          "score": 0.6398
+        },
+        {
+          "chunk_id": "LISR-116-0",
+          "source": "LISR 116",
+          "score": 0.4905
+        },
+        {
+          "chunk_id": "LISR-148-0",
+          "source": "LISR 148",
+          "score": 0.4915
+        },
+        {
+          "chunk_id": "RMF-3.14.2-0",
+          "source": "RMF 3.14.2",
+          "score": 0.5132
+        },
+        {
+          "chunk_id": "RMF-3.3.1.33-0",
+          "source": "RMF 3.3.1.33",
+          "score": 0.5099
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          16,
+          15,
+          9,
+          10
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 16262,
+        "output_tokens": 522,
+        "cost_usd": 0.0018872000000000001,
+        "seconds": 5.031
+      }
+    },
+    {
+      "id": "gen-026",
+      "origin": "generated",
+      "topic": "arrendamiento",
+      "question": "Entregué un inmueble a un fideicomiso irrevocable y ya no tengo derecho a recuperarlo. Aunque otra persona recibe las rentas, ¿a quién se le cuentan esos ingresos?",
+      "expected_sources": [
+        "LISR 117"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-117-0",
+          "source": "LISR 117",
+          "score": 0.6533
+        },
+        {
+          "chunk_id": "LISR-118-0",
+          "source": "LISR 118",
+          "score": 0.5052
+        },
+        {
+          "chunk_id": "LISR-114-0",
+          "source": "LISR 114",
+          "score": 0.5071
+        },
+        {
+          "chunk_id": "RMF-3.14.1-0",
+          "source": "RMF 3.14.1",
+          "score": 0.5452
+        },
+        {
+          "chunk_id": "RMF-3.14.3-0",
+          "source": "RMF 3.14.3",
+          "score": 0.5998
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          13,
+          12,
+          3,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12727,
+        "output_tokens": 406,
+        "cost_usd": 0.0014757000000000001,
+        "seconds": 4.157
+      }
+    },
+    {
+      "id": "gen-027",
+      "origin": "generated",
+      "topic": "arrendamiento",
+      "question": "Si rento un inmueble y recibo más de $100,000 en efectivo, ¿tengo que avisarle al SAT y para cuándo?",
+      "expected_sources": [
+        "LISR 118"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-118-0",
+          "source": "LISR 118",
+          "score": 0.5539
+        },
+        {
+          "chunk_id": "LISR-128-0",
+          "source": "LISR 128",
+          "score": 0.6425
+        },
+        {
+          "chunk_id": "LISR-76-1",
+          "source": "LISR 76",
+          "score": 0.4925
+        },
+        {
+          "chunk_id": "RMF-3.5.21-0",
+          "source": "RMF 3.5.21",
+          "score": 0.5571
+        },
+        {
+          "chunk_id": "RMF-3.5.19-0",
+          "source": "RMF 3.5.19",
+          "score": 0.5027
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          7,
+          2,
+          19,
+          6,
+          13
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7334,
+        "output_tokens": 683,
+        "cost_usd": 0.0010749000000000002,
+        "seconds": 5.569
+      }
+    },
+    {
+      "id": "gen-028",
+      "origin": "generated",
+      "topic": "arrendamiento",
+      "question": "Mis únicos ingresos vienen de rentar un departamento y recibo al mes menos de diez salarios mínimos mensuales vigentes en la Ciudad de México. ¿Puedo hacer mis pagos provisionales cada tres meses?",
+      "expected_sources": [
+        "LISR 116",
+        "RMF 3.14.2"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-116-0",
+          "source": "LISR 116",
+          "score": 0.599
+        },
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.5579
+        },
+        {
+          "chunk_id": "RMF-3.13.7-0",
+          "source": "RMF 3.13.7",
+          "score": 0.5089
+        },
+        {
+          "chunk_id": "RMF-3.14.2-0",
+          "source": "RMF 3.14.2",
+          "score": 0.6246
+        },
+        {
+          "chunk_id": "RMF-4.1.4-0",
+          "source": "RMF 4.1.4",
+          "score": 0.5158
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          3,
+          14,
+          1,
+          9
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9675,
+        "output_tokens": 803,
+        "cost_usd": 0.001369,
+        "seconds": 6.564
+      }
+    },
+    {
+      "id": "gen-029",
+      "origin": "generated",
+      "topic": "arrendamiento",
+      "question": "Rento un departamento y mi inquilino todavía no me paga algunas mensualidades. ¿Cuándo debo declarar esos ingresos y calcular el impuesto: cuando se generan o cuando me los paguen?",
+      "expected_sources": [
+        "LISR 114"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-114-0",
+          "source": "LISR 114",
+          "score": 0.551
+        },
+        {
+          "chunk_id": "LISR-116-0",
+          "source": "LISR 116",
+          "score": 0.5718
+        },
+        {
+          "chunk_id": "LISR-118-0",
+          "source": "LISR 118",
+          "score": 0.5191
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.4897
+        },
+        {
+          "chunk_id": "LISR-90-0",
+          "source": "LISR 90",
+          "score": 0.4757
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          6,
+          14,
+          19
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12200,
+        "output_tokens": 749,
+        "cost_usd": 0.0015945,
+        "seconds": 7.097
+      }
+    },
+    {
+      "id": "gen-030",
+      "origin": "generated",
+      "topic": "venta de bienes",
+      "question": "Vendí una casa por menos de lo que me costó. ¿Cómo puedo aprovechar esa pérdida en mis impuestos?",
+      "expected_sources": [
+        "LISR 122"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-122-0",
+          "source": "LISR 122",
+          "score": 0.5896
+        },
+        {
+          "chunk_id": "LISR-121-0",
+          "source": "LISR 121",
+          "score": 0.5325
+        },
+        {
+          "chunk_id": "LISR-124-0",
+          "source": "LISR 124",
+          "score": 0.4303
+        },
+        {
+          "chunk_id": "RMF-3.15.1-0",
+          "source": "RMF 3.15.1",
+          "score": 0.4444
+        },
+        {
+          "chunk_id": "LISR-120-0",
+          "source": "LISR 120",
+          "score": 0.4529
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          20,
+          10,
+          6
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 11575,
+        "output_tokens": 694,
+        "cost_usd": 0.0015045,
+        "seconds": 7.049
+      }
+    },
+    {
+      "id": "gen-031",
+      "origin": "generated",
+      "topic": "venta de bienes",
+      "question": "Heredé una casa y ahora quiero venderla. ¿Qué costo y qué fecha se toman en cuenta para calcularlo?",
+      "expected_sources": [
+        "LISR 124"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-124-0",
+          "source": "LISR 124",
+          "score": 0.4783
+        },
+        {
+          "chunk_id": "LISR-123-0",
+          "source": "LISR 123",
+          "score": 0.4489
+        },
+        {
+          "chunk_id": "LISR-121-0",
+          "source": "LISR 121",
+          "score": 0.4543
+        },
+        {
+          "chunk_id": "LISR-120-0",
+          "source": "LISR 120",
+          "score": 0.452
+        },
+        {
+          "chunk_id": "RMF-3.15.1-0",
+          "source": "RMF 3.15.1",
+          "score": 0.4069
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          5,
+          2,
+          4,
+          13
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9523,
+        "output_tokens": 697,
+        "cost_usd": 0.0013008000000000002,
+        "seconds": 5.191
+      }
+    },
+    {
+      "id": "gen-032",
+      "origin": "generated",
+      "topic": "venta de bienes",
+      "question": "Si vendo un bien con ganancia y me pagan en parcialidades durante más de 18 meses, ¿puedo pagar el impuesto conforme vaya recibiendo el dinero?",
+      "expected_sources": [
+        "LISR 120"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-120-0",
+          "source": "LISR 120",
+          "score": 0.6145
+        },
+        {
+          "chunk_id": "LISR-160-0",
+          "source": "LISR 160",
+          "score": 0.5757
+        },
+        {
+          "chunk_id": "LISR-127-0",
+          "source": "LISR 127",
+          "score": 0.5379
+        },
+        {
+          "chunk_id": "LISR-126-0",
+          "source": "LISR 126",
+          "score": 0.576
+        },
+        {
+          "chunk_id": "LISR-17-0",
+          "source": "LISR 17",
+          "score": 0.513
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          9,
+          3,
+          15
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 11425,
+        "output_tokens": 685,
+        "cost_usd": 0.001485,
+        "seconds": 5.896
+      }
+    },
+    {
+      "id": "gen-033",
+      "origin": "generated",
+      "topic": "venta de bienes",
+      "question": "Si vendo con ganancia acciones de una empresa mexicana en la bolsa, ¿cuánto ISR debo pagar?",
+      "expected_sources": [
+        "LISR 129"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-129-0",
+          "source": "LISR 129",
+          "score": 0.6199
+        },
+        {
+          "chunk_id": "LISR-129-1",
+          "source": "LISR 129",
+          "score": 0.5854
+        },
+        {
+          "chunk_id": "LISR-161-0",
+          "source": "LISR 161",
+          "score": 0.6252
+        },
+        {
+          "chunk_id": "RMF-3.11.9-0",
+          "source": "RMF 3.11.9",
+          "score": 0.5737
+        },
+        {
+          "chunk_id": "RMF-3.15.9-0",
+          "source": "RMF 3.15.9",
+          "score": 0.6025
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          5,
+          1,
+          6,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12890,
+        "output_tokens": 460,
+        "cost_usd": 0.001519,
+        "seconds": 4.665
+      }
+    },
+    {
+      "id": "gen-034",
+      "origin": "generated",
+      "topic": "venta de bienes",
+      "question": "Si compro un bien y Hacienda toma en cuenta un avalúo que supera en más de 10% lo que pagué, ¿qué pasa con la diferencia?",
+      "expected_sources": [
+        "LISR 125"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-125-0",
+          "source": "LISR 125",
+          "score": 0.5662
+        },
+        {
+          "chunk_id": "LISR-130-0",
+          "source": "LISR 130",
+          "score": 0.494
+        },
+        {
+          "chunk_id": "LISR-160-0",
+          "source": "LISR 160",
+          "score": 0.502
+        },
+        {
+          "chunk_id": "LISR-161-1",
+          "source": "LISR 161",
+          "score": 0.4707
+        },
+        {
+          "chunk_id": "LISR-131-0",
+          "source": "LISR 131",
+          "score": 0.5156
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          6,
+          4,
+          20,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9180,
+        "output_tokens": 522,
+        "cost_usd": 0.001179,
+        "seconds": 4.998
+      }
+    },
+    {
+      "id": "gen-035",
+      "origin": "generated",
+      "topic": "venta de bienes",
+      "question": "Si vendo un bien y recibo más de 100 mil pesos en efectivo, ¿cuándo tengo que avisar al SAT?",
+      "expected_sources": [
+        "LISR 128"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-128-0",
+          "source": "LISR 128",
+          "score": 0.6666
+        },
+        {
+          "chunk_id": "LISR-118-0",
+          "source": "LISR 118",
+          "score": 0.4718
+        },
+        {
+          "chunk_id": "RMF-3.11.4-0",
+          "source": "RMF 3.11.4",
+          "score": 0.484
+        },
+        {
+          "chunk_id": "RMF-3.5.21-0",
+          "source": "RMF 3.5.21",
+          "score": 0.5199
+        },
+        {
+          "chunk_id": "RMF-3.11.1-0",
+          "source": "RMF 3.11.1",
+          "score": 0.5422
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          20,
+          15,
+          7,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7164,
+        "output_tokens": 416,
+        "cost_usd": 0.0009244000000000001,
+        "seconds": 4.721
+      }
+    },
+    {
+      "id": "gen-036",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Recibo pensión alimenticia de mi expareja y legalmente tengo derecho a ella, ¿debo pagar ISR por ese dinero?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.4852
+        },
+        {
+          "chunk_id": "LISR-93-1",
+          "source": "LISR 93",
+          "score": 0.4876
+        },
+        {
+          "chunk_id": "RMF-3.13.25-0",
+          "source": "RMF 3.13.25",
+          "score": 0.4847
+        },
+        {
+          "chunk_id": "LISR-155-0",
+          "source": "LISR 155",
+          "score": 0.5069
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.4675
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          6,
+          4,
+          7,
+          1,
+          11
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9380,
+        "output_tokens": 961,
+        "cost_usd": 0.0014185,
+        "seconds": 6.58
+      }
+    },
+    {
+      "id": "gen-037",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "¿Debo incluir en el cálculo anual de mi ISR ingresos por los que no tengo que pagar impuesto o que ya pagaron un impuesto definitivo?",
+      "expected_sources": [
+        "LISR 152"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-152-0",
+          "source": "LISR 152",
+          "score": 0.5619
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5941
+        },
+        {
+          "chunk_id": "LISR-93-2",
+          "source": "LISR 93",
+          "score": 0.5504
+        },
+        {
+          "chunk_id": "LISR-93-1",
+          "source": "LISR 93",
+          "score": 0.5501
+        },
+        {
+          "chunk_id": "RMF-12.3.7-0",
+          "source": "RMF 12.3.7",
+          "score": 0.5472
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          3,
+          1,
+          14,
+          15,
+          19
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9968,
+        "output_tokens": 805,
+        "cost_usd": 0.0013993000000000002,
+        "seconds": 6.872
+      }
+    },
+    {
+      "id": "gen-038",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Si compré una computadora para obtener ingresos y puedo deducirla, ¿qué porcentaje de su costo puedo descontar cada año?",
+      "expected_sources": [
+        "LISR 149"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-34-0",
+          "source": "LISR 34",
+          "score": 0.5646
+        },
+        {
+          "chunk_id": "LISR-104-0",
+          "source": "LISR 104",
+          "score": 0.5496
+        },
+        {
+          "chunk_id": "LISR-31-0",
+          "source": "LISR 31",
+          "score": 0.5356
+        },
+        {
+          "chunk_id": "LISR-103-0",
+          "source": "LISR 103",
+          "score": 0.5262
+        },
+        {
+          "chunk_id": "LISR-149-0",
+          "source": "LISR 149",
+          "score": 0.615
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          3,
+          4,
+          7,
+          11,
+          1
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12167,
+        "output_tokens": 769,
+        "cost_usd": 0.0016012,
+        "seconds": 6.28
+      }
+    },
+    {
+      "id": "gen-039",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "¿Tengo que pagar impuesto sobre la renta por los bienes que recibo como herencia?",
+      "expected_sources": [
+        "LISR 93",
+        "LISR 150"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-1",
+          "source": "LISR 93",
+          "score": 0.5421
+        },
+        {
+          "chunk_id": "LISR-160-0",
+          "source": "LISR 160",
+          "score": 0.4926
+        },
+        {
+          "chunk_id": "LISR-119-0",
+          "source": "LISR 119",
+          "score": 0.464
+        },
+        {
+          "chunk_id": "LISR-92-0",
+          "source": "LISR 92",
+          "score": 0.4617
+        },
+        {
+          "chunk_id": "LISR-130-0",
+          "source": "LISR 130",
+          "score": 0.4988
+        }
+      ],
+      "hit_any": true,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          1,
+          3,
+          11,
+          13,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10036,
+        "output_tokens": 620,
+        "cost_usd": 0.0013135999999999998,
+        "seconds": 5.547
+      }
+    },
+    {
+      "id": "gen-040",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Vivo en México y este año recibí un préstamo y un premio que, juntos, superan los $600,000. ¿Tengo que informar esos ingresos en mi declaración anual?",
+      "expected_sources": [
+        "LISR 90",
+        "RMF 3.11.1"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-90-0",
+          "source": "LISR 90",
+          "score": 0.5312
+        },
+        {
+          "chunk_id": "RMF-3.11.1-0",
+          "source": "RMF 3.11.1",
+          "score": 0.6809
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.5029
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5303
+        },
+        {
+          "chunk_id": "LISR-93-1",
+          "source": "LISR 93",
+          "score": 0.4963
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          9,
+          3,
+          12
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9354,
+        "output_tokens": 506,
+        "cost_usd": 0.0011884,
+        "seconds": 4.6
+      }
+    },
+    {
+      "id": "gen-041",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Si compro bienes en el extranjero para mi actividad y quiero descontar ese gasto de mis impuestos, ¿qué debo demostrar y qué cantidad puedo tomar?",
+      "expected_sources": [
+        "LISR 147"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-147-1",
+          "source": "LISR 147",
+          "score": 0.5482
+        },
+        {
+          "chunk_id": "LISR-103-0",
+          "source": "LISR 103",
+          "score": 0.5553
+        },
+        {
+          "chunk_id": "LISR-27-2",
+          "source": "LISR 27",
+          "score": 0.5294
+        },
+        {
+          "chunk_id": "RMF-2.7.1.14-0",
+          "source": "RMF 2.7.1.14",
+          "score": 0.5258
+        },
+        {
+          "chunk_id": "LISR-28-1",
+          "source": "LISR 28",
+          "score": 0.5356
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          9,
+          8,
+          15,
+          17,
+          13
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 15266,
+        "output_tokens": 1418,
+        "cost_usd": 0.0022356000000000003,
+        "seconds": 11.608
+      }
+    },
+    {
+      "id": "gen-042",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Si en un año mis gastos, compras y depósitos en cuentas o tarjetas superan los ingresos que declaré, ¿qué puede hacer el SAT y cuánto tiempo tengo para explicar de dónde salió el dinero?",
+      "expected_sources": [
+        "LISR 91"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-91-0",
+          "source": "LISR 91",
+          "score": 0.5916
+        },
+        {
+          "chunk_id": "CFF-109-0",
+          "source": "CFF 109",
+          "score": 0.52
+        },
+        {
+          "chunk_id": "CFF-108-0",
+          "source": "CFF 108",
+          "score": 0.5035
+        },
+        {
+          "chunk_id": "RMF-3.11.1-0",
+          "source": "RMF 3.11.1",
+          "score": 0.5192
+        },
+        {
+          "chunk_id": "CFF-115 Ter-0",
+          "source": "CFF 115 Ter",
+          "score": 0.4964
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          7,
+          17,
+          8,
+          19
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9426,
+        "output_tokens": 728,
+        "cost_usd": 0.0013066,
+        "seconds": 6.363
+      }
+    },
+    {
+      "id": "gen-043",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Mi trabajo me reembolsa gastos médicos conforme a las mismas reglas para todo el personal. ¿Tengo que pagar impuesto por ese dinero?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.5053
+        },
+        {
+          "chunk_id": "RMF-3.3.1.29-0",
+          "source": "RMF 3.3.1.29",
+          "score": 0.4703
+        },
+        {
+          "chunk_id": "LISR-27-1",
+          "source": "LISR 27",
+          "score": 0.4558
+        },
+        {
+          "chunk_id": "LISR-94-0",
+          "source": "LISR 94",
+          "score": 0.4537
+        },
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.4619
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          3,
+          8,
+          9,
+          7
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 18139,
+        "output_tokens": 443,
+        "cost_usd": 0.0020354,
+        "seconds": 3.675
+      }
+    },
+    {
+      "id": "gen-044",
+      "origin": "generated",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Durante el año pagué con tarjeta consultas de psicología para mi esposa, quien no tuvo ingresos iguales o superiores al equivalente anual del salario mínimo de mi zona. ¿Puedo incluir ese gasto al calcular mi impuesto anual?",
+      "expected_sources": [
+        "LISR 151"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-151-0",
+          "source": "LISR 151",
+          "score": 0.5393
+        },
+        {
+          "chunk_id": "LISR-151-1",
+          "source": "LISR 151",
+          "score": 0.5051
+        },
+        {
+          "chunk_id": "RMF-2.3.2-0",
+          "source": "RMF 2.3.2",
+          "score": 0.4495
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.4685
+        },
+        {
+          "chunk_id": "RMF-3.17.10-0",
+          "source": "RMF 3.17.10",
+          "score": 0.5084
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          3,
+          16,
+          7,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 13574,
+        "output_tokens": 678,
+        "cost_usd": 0.0016964,
+        "seconds": 6.244
+      }
+    },
+    {
+      "id": "gen-045",
+      "origin": "generated",
+      "topic": "intereses, premios y dividendos",
+      "question": "Si en una lotería me devuelven el dinero que pagué por el boleto, ¿eso cuenta como premio?",
+      "expected_sources": [
+        "LISR 137"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-137-0",
+          "source": "LISR 137",
+          "score": 0.5695
+        },
+        {
+          "chunk_id": "LISR-169-0",
+          "source": "LISR 169",
+          "score": 0.5126
+        },
+        {
+          "chunk_id": "LISR-138-0",
+          "source": "LISR 138",
+          "score": 0.4709
+        },
+        {
+          "chunk_id": "RMF-3.11.1-0",
+          "source": "RMF 3.11.1",
+          "score": 0.3651
+        },
+        {
+          "chunk_id": "LISR-139-0",
+          "source": "LISR 139",
+          "score": 0.3971
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          4,
+          18,
+          8
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8650,
+        "output_tokens": 344,
+        "cost_usd": 0.001037,
+        "seconds": 3.118
+      }
+    },
+    {
+      "id": "gen-046",
+      "origin": "generated",
+      "topic": "intereses, premios y dividendos",
+      "question": "Si gano un premio y me descuentan impuestos, ¿qué comprobante me deben entregar?",
+      "expected_sources": [
+        "LISR 139"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-139-0",
+          "source": "LISR 139",
+          "score": 0.6312
+        },
+        {
+          "chunk_id": "LISR-138-0",
+          "source": "LISR 138",
+          "score": 0.5201
+        },
+        {
+          "chunk_id": "LISR-137-0",
+          "source": "LISR 137",
+          "score": 0.5423
+        },
+        {
+          "chunk_id": "LISR-169-0",
+          "source": "LISR 169",
+          "score": 0.5507
+        },
+        {
+          "chunk_id": "RMF-3.11.1-0",
+          "source": "RMF 3.11.1",
+          "score": 0.4833
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          3,
+          2,
+          10
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7882,
+        "output_tokens": 435,
+        "cost_usd": 0.0010057,
+        "seconds": 4.619
+      }
+    },
+    {
+      "id": "gen-047",
+      "origin": "generated",
+      "topic": "intereses, premios y dividendos",
+      "question": "Si gano un premio de una lotería organizada en México, ¿qué porcentaje me descuentan del premio?",
+      "expected_sources": [
+        "LISR 138"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-138-0",
+          "source": "LISR 138",
+          "score": 0.6622
+        },
+        {
+          "chunk_id": "LISR-169-0",
+          "source": "LISR 169",
+          "score": 0.6575
+        },
+        {
+          "chunk_id": "CFF-33-B-0",
+          "source": "CFF 33-B",
+          "score": 0.5588
+        },
+        {
+          "chunk_id": "LISR-137-0",
+          "source": "LISR 137",
+          "score": 0.5192
+        },
+        {
+          "chunk_id": "LISR-139-0",
+          "source": "LISR 139",
+          "score": 0.5087
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 11301,
+        "output_tokens": 461,
+        "cost_usd": 0.0013606000000000002,
+        "seconds": 4.262
+      }
+    },
+    {
+      "id": "gen-048",
+      "origin": "generated",
+      "topic": "intereses, premios y dividendos",
+      "question": "Si una empresa mexicana me reparte dividendos, ¿me retiene algún impuesto adicional?",
+      "expected_sources": [
+        "LISR 140"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-140-0",
+          "source": "LISR 140",
+          "score": 0.5703
+        },
+        {
+          "chunk_id": "LISR-164-0",
+          "source": "LISR 164",
+          "score": 0.6341
+        },
+        {
+          "chunk_id": "RMF-3.10.2.6-0",
+          "source": "RMF 3.10.2.6",
+          "score": 0.584
+        },
+        {
+          "chunk_id": "RMF-3.9.6-0",
+          "source": "RMF 3.9.6",
+          "score": 0.5498
+        },
+        {
+          "chunk_id": "RMF-3.9.1-0",
+          "source": "RMF 3.9.1",
+          "score": 0.6039
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          6,
+          1,
+          4,
+          13,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12842,
+        "output_tokens": 641,
+        "cost_usd": 0.0016047000000000001,
+        "seconds": 6.079
+      }
+    },
+    {
+      "id": "gen-049",
+      "origin": "generated",
+      "topic": "demás ingresos",
+      "question": "Le presté dinero a alguien que vive en México y me paga intereses, ¿cuándo debo incluir esos intereses en mis ingresos para calcular mis impuestos?",
+      "expected_sources": [
+        "LISR 143"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-134-0",
+          "source": "LISR 134",
+          "score": 0.5647
+        },
+        {
+          "chunk_id": "LISR-135-0",
+          "source": "LISR 135",
+          "score": 0.5525
+        },
+        {
+          "chunk_id": "LISR-90-0",
+          "source": "LISR 90",
+          "score": 0.5514
+        },
+        {
+          "chunk_id": "LISR-54-0",
+          "source": "LISR 54",
+          "score": 0.5712
+        },
+        {
+          "chunk_id": "LISR-166-0",
+          "source": "LISR 166",
+          "score": 0.621
+        }
+      ],
+      "hit_any": false,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          5,
+          9,
+          10,
+          3,
+          1
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 14850,
+        "output_tokens": 1486,
+        "cost_usd": 0.002228,
+        "seconds": 8.903
+      }
+    },
+    {
+      "id": "gen-050",
+      "origin": "generated",
+      "topic": "demás ingresos",
+      "question": "Si una empresa me paga regalías, ¿debe retenerme impuestos y darme un comprobante?",
+      "expected_sources": [
+        "LISR 145"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-145-0",
+          "source": "LISR 145",
+          "score": 0.4918
+        },
+        {
+          "chunk_id": "RMF-2.7.5.4-0",
+          "source": "RMF 2.7.5.4",
+          "score": 0.4828
+        },
+        {
+          "chunk_id": "LISR-167-0",
+          "source": "LISR 167",
+          "score": 0.5142
+        },
+        {
+          "chunk_id": "RMF-2.7.6.3-0",
+          "source": "RMF 2.7.6.3",
+          "score": 0.5035
+        },
+        {
+          "chunk_id": "RMF-2.7.6.4-0",
+          "source": "RMF 2.7.6.4",
+          "score": 0.5195
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          16,
+          20,
+          8,
+          10,
+          5
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10805,
+        "output_tokens": 747,
+        "cost_usd": 0.001454,
+        "seconds": 6.545
+      }
+    },
+    {
+      "id": "gen-051",
+      "origin": "generated",
+      "topic": "RMF disposiciones generales personas físicas",
+      "question": "Si voy a vender mi casa, ¿el notario debe revisar si vendí otra casa en los últimos tres años y avisarme que informará al SAT sobre la venta?",
+      "expected_sources": [
+        "RMF 3.11.4"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.11.4-0",
+          "source": "RMF 3.11.4",
+          "score": 0.6489
+        },
+        {
+          "chunk_id": "RMF-3.15.6-0",
+          "source": "RMF 3.15.6",
+          "score": 0.46
+        },
+        {
+          "chunk_id": "RMF-2.7.1.43-0",
+          "source": "RMF 2.7.1.43",
+          "score": 0.4716
+        },
+        {
+          "chunk_id": "RMF-3.15.5-0",
+          "source": "RMF 3.15.5",
+          "score": 0.4706
+        },
+        {
+          "chunk_id": "RMF-3.11.3-0",
+          "source": "RMF 3.11.3",
+          "score": 0.498
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          10,
+          5,
+          7,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7912,
+        "output_tokens": 440,
+        "cost_usd": 0.0010112,
+        "seconds": 2.896
+      }
+    },
+    {
+      "id": "gen-052",
+      "origin": "generated",
+      "topic": "RMF disposiciones generales personas físicas",
+      "question": "Si retiro de una sola vez mi ahorro SAR92 y tengo 300 semanas cotizadas, ¿cuántos años tomarán en cuenta?",
+      "expected_sources": [
+        "RMF 3.11.2"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.11.2-0",
+          "source": "RMF 3.11.2",
+          "score": 0.5914
+        },
+        {
+          "chunk_id": "LISR-96-Bis-0",
+          "source": "LISR 96-Bis",
+          "score": 0.4025
+        },
+        {
+          "chunk_id": "RMF-3.11.5-0",
+          "source": "RMF 3.11.5",
+          "score": 0.6092
+        },
+        {
+          "chunk_id": "LISR-155-0",
+          "source": "LISR 155",
+          "score": 0.3699
+        },
+        {
+          "chunk_id": "RMF-3.17.6-0",
+          "source": "RMF 3.17.6",
+          "score": 0.379
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          5,
+          1,
+          11,
+          9
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 13452,
+        "output_tokens": 848,
+        "cost_usd": 0.0017692,
+        "seconds": 6.824
+      }
+    },
+    {
+      "id": "gen-056",
+      "origin": "generated",
+      "topic": "RMF RESICO",
+      "question": "Si mi domicilio fiscal está en una zona rural sin internet que aparece en el portal del SAT, ¿cómo puedo presentar mis declaraciones?",
+      "expected_sources": [
+        "RMF 3.13.6"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.13.6-0",
+          "source": "RMF 3.13.6",
+          "score": 0.7922
+        },
+        {
+          "chunk_id": "CFF-31-0",
+          "source": "CFF 31",
+          "score": 0.544
+        },
+        {
+          "chunk_id": "RMF-2.8.2.1-0",
+          "source": "RMF 2.8.2.1",
+          "score": 0.5602
+        },
+        {
+          "chunk_id": "RMF-1.1-0",
+          "source": "RMF 1.1",
+          "score": 0.5539
+        },
+        {
+          "chunk_id": "RMF-2.8.3.1-0",
+          "source": "RMF 2.8.3.1",
+          "score": 0.5951
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          14,
+          10,
+          11,
+          5
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8861,
+        "output_tokens": 714,
+        "cost_usd": 0.0012430999999999998,
+        "seconds": 7.09
+      }
+    },
+    {
+      "id": "gen-058",
+      "origin": "generated",
+      "topic": "RMF RESICO",
+      "question": "Si estoy en RESICO como persona física, ¿cuándo debo presentar mi pago mensual y tengo que hacer declaración anual por esos ingresos?",
+      "expected_sources": [
+        "RMF 3.13.7",
+        "LISR 113-F"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.13.7-0",
+          "source": "RMF 3.13.7",
+          "score": 0.6327
+        },
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.5643
+        },
+        {
+          "chunk_id": "LISR-113-F-0",
+          "source": "LISR 113-F",
+          "score": 0.5615
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.6081
+        },
+        {
+          "chunk_id": "RMF-3.13.10-0",
+          "source": "RMF 3.13.10",
+          "score": 0.564
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          15,
+          17,
+          2,
+          16
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8286,
+        "output_tokens": 395,
+        "cost_usd": 0.0010260999999999998,
+        "seconds": 2.202
+      }
+    },
+    {
+      "id": "gen-060",
+      "origin": "generated",
+      "topic": "RMF RESICO",
+      "question": "Si estoy en RESICO como persona física y pago IVA en un gasto de mi negocio que sí es deducible para el ISR, ¿puedo usar ese IVA para reducir el IVA que debo, aunque no reste ese gasto en mis pagos mensuales o en mi declaración anual de ISR?",
+      "expected_sources": [
+        "RMF 3.13.18"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.13.18-0",
+          "source": "RMF 3.13.18",
+          "score": 0.6839
+        },
+        {
+          "chunk_id": "RMF-3.3.1.24-0",
+          "source": "RMF 3.3.1.24",
+          "score": 0.533
+        },
+        {
+          "chunk_id": "RMF-3.13.19-0",
+          "source": "RMF 3.13.19",
+          "score": 0.5337
+        },
+        {
+          "chunk_id": "RMF-4.1.4-0",
+          "source": "RMF 4.1.4",
+          "score": 0.5326
+        },
+        {
+          "chunk_id": "RMF-9.4.6-0",
+          "source": "RMF 9.4.6",
+          "score": 0.5592
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          8,
+          7,
+          9,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7303,
+        "output_tokens": 712,
+        "cost_usd": 0.0010863000000000001,
+        "seconds": 6.675
+      }
+    },
+    {
+      "id": "gen-061",
+      "origin": "generated",
+      "topic": "RMF arrendamiento",
+      "question": "Rento una casa para vivienda y además recibo sueldo e intereses. ¿Puedo pagar cada tres meses el ISR por la renta?",
+      "expected_sources": [
+        "RMF 3.14.2",
+        "LISR 116"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.14.2-0",
+          "source": "RMF 3.14.2",
+          "score": 0.7026
+        },
+        {
+          "chunk_id": "LISR-116-0",
+          "source": "LISR 116",
+          "score": 0.5588
+        },
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.5218
+        },
+        {
+          "chunk_id": "LISR-118-0",
+          "source": "LISR 118",
+          "score": 0.5005
+        },
+        {
+          "chunk_id": "LISR-115-0",
+          "source": "LISR 115",
+          "score": 0.5058
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          3,
+          8,
+          16,
+          13
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8841,
+        "output_tokens": 794,
+        "cost_usd": 0.0012810999999999999,
+        "seconds": 6.765
+      }
+    },
+    {
+      "id": "gen-063",
+      "origin": "generated",
+      "topic": "RMF venta de bienes",
+      "question": "Si vendo o compro un bien ante notario, ¿en cuánto tiempo debe el notario pagar los impuestos de esa operación?",
+      "expected_sources": [
+        "RMF 3.15.6"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.15.6-0",
+          "source": "RMF 3.15.6",
+          "score": 0.521
+        },
+        {
+          "chunk_id": "LISR-126-0",
+          "source": "LISR 126",
+          "score": 0.514
+        },
+        {
+          "chunk_id": "LISR-132-0",
+          "source": "LISR 132",
+          "score": 0.5494
+        },
+        {
+          "chunk_id": "LISR-160-0",
+          "source": "LISR 160",
+          "score": 0.5579
+        },
+        {
+          "chunk_id": "LISR-127-0",
+          "source": "LISR 127",
+          "score": 0.5301
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          7,
+          10,
+          3,
+          2,
+          5
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8301,
+        "output_tokens": 516,
+        "cost_usd": 0.0010880999999999998,
+        "seconds": 4.323
+      }
+    },
+    {
+      "id": "gen-064",
+      "origin": "generated",
+      "topic": "RMF venta de bienes",
+      "question": "Si compro varias veces acciones de la misma empresa y después vendo algunas en bolsa, ¿cómo calculo el costo promedio de compra para la venta?",
+      "expected_sources": [
+        "RMF 3.15.12"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.15.12-0",
+          "source": "RMF 3.15.12",
+          "score": 0.6573
+        },
+        {
+          "chunk_id": "RMF-3.15.9-0",
+          "source": "RMF 3.15.9",
+          "score": 0.5168
+        },
+        {
+          "chunk_id": "LISR-22-0",
+          "source": "LISR 22",
+          "score": 0.565
+        },
+        {
+          "chunk_id": "LISR-129-1",
+          "source": "LISR 129",
+          "score": 0.4403
+        },
+        {
+          "chunk_id": "RMF-3.15.10-0",
+          "source": "RMF 3.15.10",
+          "score": 0.5377
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          8,
+          4,
+          18,
+          7
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 14373,
+        "output_tokens": 589,
+        "cost_usd": 0.0017318000000000001,
+        "seconds": 4.407
+      }
+    },
+    {
+      "id": "gen-066",
+      "origin": "generated",
+      "topic": "RMF declaración anual",
+      "question": "Tengo un crédito hipotecario en pesos con una institución financiera. ¿Puedo usar el valor de la UDI en vez del INPC para calcular los intereses reales que puedo deducir?",
+      "expected_sources": [
+        "RMF 3.17.4"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.17.4-0",
+          "source": "RMF 3.17.4",
+          "score": 0.735
+        },
+        {
+          "chunk_id": "LISR-151-0",
+          "source": "LISR 151",
+          "score": 0.5053
+        },
+        {
+          "chunk_id": "CFF-20-Ter-0",
+          "source": "CFF 20-Ter",
+          "score": 0.5067
+        },
+        {
+          "chunk_id": "CFF-16-B-0",
+          "source": "CFF 16-B",
+          "score": 0.5308
+        },
+        {
+          "chunk_id": "LISR-115-0",
+          "source": "LISR 115",
+          "score": 0.4792
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          7,
+          6,
+          2,
+          17
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12344,
+        "output_tokens": 788,
+        "cost_usd": 0.0016284000000000001,
+        "seconds": 6.239
+      }
+    },
+    {
+      "id": "gen-067",
+      "origin": "generated",
+      "topic": "RMF declaración anual",
+      "question": "En 2025 solo recibí sueldo de un empleador, que emitió mis recibos de nómina por todos mis ingresos; no me sale impuesto a pagar y tuve hasta $20,000 de intereses de instituciones financieras. No recibí jubilación, pensión, liquidación ni indemnización, ni tengo que informar préstamos, donativos o premios. ¿Debo presentar mi declaración anual?",
+      "expected_sources": [
+        "RMF 3.17.11"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.7044
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5963
+        },
+        {
+          "chunk_id": "RMF-3.11.1-0",
+          "source": "RMF 3.11.1",
+          "score": 0.6208
+        },
+        {
+          "chunk_id": "LISR-136-0",
+          "source": "LISR 136",
+          "score": 0.5714
+        },
+        {
+          "chunk_id": "RMF-3.17.2-0",
+          "source": "RMF 3.17.2",
+          "score": 0.6217
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          3,
+          6,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10601,
+        "output_tokens": 684,
+        "cost_usd": 0.0014021,
+        "seconds": 5.786
+      }
+    },
+    {
+      "id": "gen-068",
+      "origin": "generated",
+      "topic": "RMF declaración anual",
+      "question": "Si contrato un plan personal de retiro con una aseguradora, ¿cómo puedo saber si está autorizada para administrarlo?",
+      "expected_sources": [
+        "RMF 3.17.5"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.17.5-0",
+          "source": "RMF 3.17.5",
+          "score": 0.6299
+        },
+        {
+          "chunk_id": "RMF-3.22.1-0",
+          "source": "RMF 3.22.1",
+          "score": 0.5029
+        },
+        {
+          "chunk_id": "RMF-3.17.6-0",
+          "source": "RMF 3.17.6",
+          "score": 0.5712
+        },
+        {
+          "chunk_id": "RMF-3.17.7-0",
+          "source": "RMF 3.17.7",
+          "score": 0.5858
+        },
+        {
+          "chunk_id": "LISR-185-0",
+          "source": "LISR 185",
+          "score": 0.455
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          3,
+          2,
+          11
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9849,
+        "output_tokens": 506,
+        "cost_usd": 0.0012379000000000001,
+        "seconds": 4.211
+      }
+    },
+    {
+      "id": "gen-069",
+      "origin": "generated",
+      "topic": "RMF declaración anual",
+      "question": "Durante el año solo recibí ingresos por intereses y mis intereses reales superaron los $100,000. ¿Tengo que presentar declaración anual?",
+      "expected_sources": [
+        "RMF 3.17.2",
+        "LISR 135",
+        "LISR 136"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.17.2-0",
+          "source": "RMF 3.17.2",
+          "score": 0.6579
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5503
+        },
+        {
+          "chunk_id": "LISR-135-0",
+          "source": "LISR 135",
+          "score": 0.4772
+        },
+        {
+          "chunk_id": "LISR-136-0",
+          "source": "LISR 136",
+          "score": 0.5625
+        },
+        {
+          "chunk_id": "LISR-134-0",
+          "source": "LISR 134",
+          "score": 0.5396
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          18,
+          3,
+          6
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8955,
+        "output_tokens": 530,
+        "cost_usd": 0.0011605,
+        "seconds": 3.814
+      }
+    },
+    {
+      "id": "gen-070",
+      "origin": "generated",
+      "topic": "RMF demás ingresos",
+      "question": "Si recibo dinero de mi plan personal de retiro, ¿cómo se toman en cuenta las aportaciones que deduje y los intereses que generó?",
+      "expected_sources": [
+        "RMF 3.22.3"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.22.3-0",
+          "source": "RMF 3.22.3",
+          "score": 0.5905
+        },
+        {
+          "chunk_id": "RMF-3.17.6-0",
+          "source": "RMF 3.17.6",
+          "score": 0.5982
+        },
+        {
+          "chunk_id": "LISR-151-1",
+          "source": "LISR 151",
+          "score": 0.4696
+        },
+        {
+          "chunk_id": "RMF-3.22.1-0",
+          "source": "RMF 3.22.1",
+          "score": 0.5344
+        },
+        {
+          "chunk_id": "RMF-3.17.7-0",
+          "source": "RMF 3.17.7",
+          "score": 0.5485
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          17,
+          5,
+          4
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 13432,
+        "output_tokens": 743,
+        "cost_usd": 0.0017147,
+        "seconds": 6.891
+      }
+    },
+    {
+      "id": "gen-071",
+      "origin": "generated",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Si uso mi cuenta bancaria para mi negocio, ¿el banco debe anotar mi nombre y RFC en los formatos para hacer cheques?",
+      "expected_sources": [
+        "CFF 32-B"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-32-B-0",
+          "source": "CFF 32-B",
+          "score": 0.5305
+        },
+        {
+          "chunk_id": "CFF-84-C-0",
+          "source": "CFF 84-C",
+          "score": 0.4693
+        },
+        {
+          "chunk_id": "RMF-2.1.17-0",
+          "source": "RMF 2.1.17",
+          "score": 0.5372
+        },
+        {
+          "chunk_id": "RMF-2.4.1-0",
+          "source": "RMF 2.4.1",
+          "score": 0.4812
+        },
+        {
+          "chunk_id": "RMF-2.9.5-0",
+          "source": "RMF 2.9.5",
+          "score": 0.484
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          19,
+          1,
+          10,
+          8
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10039,
+        "output_tokens": 529,
+        "cost_usd": 0.0012684,
+        "seconds": 5.61
+      }
+    },
+    {
+      "id": "gen-072",
+      "origin": "generated",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Si ya me autorizaron una devolución de impuestos y el dinero queda disponible dentro de un mes, pero en ese tiempo se publica un nuevo índice de precios, ¿puedo pedir que me paguen un ajuste por el aumento de precios?",
+      "expected_sources": [
+        "CFF 22"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-22-1",
+          "source": "CFF 22",
+          "score": 0.546
+        },
+        {
+          "chunk_id": "CFF-17-A-0",
+          "source": "CFF 17-A",
+          "score": 0.5402
+        },
+        {
+          "chunk_id": "CFF-22-0",
+          "source": "CFF 22",
+          "score": 0.4575
+        },
+        {
+          "chunk_id": "CFF-22-A-0",
+          "source": "CFF 22-A",
+          "score": 0.4604
+        },
+        {
+          "chunk_id": "LISR-6-0",
+          "source": "LISR 6",
+          "score": 0.5361
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          14,
+          12,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10965,
+        "output_tokens": 482,
+        "cost_usd": 0.0013375,
+        "seconds": 4.659
+      }
+    },
+    {
+      "id": "gen-073",
+      "origin": "generated",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Tengo un negocio, llevo mis cuentas en la computadora y solo vendo al público en general. Si las autoridades fiscales me piden información, ¿qué debo entregar?",
+      "expected_sources": [
+        "CFF 30-A"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-30-A-0",
+          "source": "CFF 30-A",
+          "score": 0.5997
+        },
+        {
+          "chunk_id": "CFF-45-0",
+          "source": "CFF 45",
+          "score": 0.4992
+        },
+        {
+          "chunk_id": "CFF-48-1",
+          "source": "CFF 48",
+          "score": 0.5261
+        },
+        {
+          "chunk_id": "RMF-2.8.1.8-0",
+          "source": "RMF 2.8.1.8",
+          "score": 0.5315
+        },
+        {
+          "chunk_id": "CFF-53-0",
+          "source": "CFF 53",
+          "score": 0.4895
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          9,
+          4,
+          3,
+          15
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 14496,
+        "output_tokens": 485,
+        "cost_usd": 0.0016921000000000002,
+        "seconds": 4.407
+      }
+    },
+    {
+      "id": "gen-074",
+      "origin": "generated",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Tengo un adeudo de impuestos sin pagar y quiero ofrecer servicios a una entidad pública. ¿Puedo hacerlo si acuerdo con el SAT pagarlo en parcialidades?",
+      "expected_sources": [
+        "CFF 32-D"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-32-D-0",
+          "source": "CFF 32-D",
+          "score": 0.533
+        },
+        {
+          "chunk_id": "RMF-2.1.28-0",
+          "source": "RMF 2.1.28",
+          "score": 0.4893
+        },
+        {
+          "chunk_id": "RMF-2.1.38-0",
+          "source": "RMF 2.1.38",
+          "score": 0.5205
+        },
+        {
+          "chunk_id": "RMF-2.1.36-0",
+          "source": "RMF 2.1.36",
+          "score": 0.4922
+        },
+        {
+          "chunk_id": "CFF-66-0",
+          "source": "CFF 66",
+          "score": 0.5669
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          5,
+          20,
+          8,
+          17,
+          2
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 14106,
+        "output_tokens": 410,
+        "cost_usd": 0.0016156000000000002,
+        "seconds": 4.038
+      }
+    },
+    {
+      "id": "gen-075",
+      "origin": "generated",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Si tengo dinero a favor en mi declaración de ISR y debo pagar ISR por mi cuenta, ¿puedo usarlo para cubrir esa deuda?",
+      "expected_sources": [
+        "CFF 23"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-23-0",
+          "source": "CFF 23",
+          "score": 0.5175
+        },
+        {
+          "chunk_id": "RMF-2.3.2-0",
+          "source": "RMF 2.3.2",
+          "score": 0.5477
+        },
+        {
+          "chunk_id": "RMF-11.4.4-0",
+          "source": "RMF 11.4.4",
+          "score": 0.5151
+        },
+        {
+          "chunk_id": "CFF-25-0",
+          "source": "CFF 25",
+          "score": 0.5053
+        },
+        {
+          "chunk_id": "RMF-3.21.2.11-0",
+          "source": "RMF 3.21.2.11",
+          "score": 0.5188
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          8,
+          1,
+          9,
+          14,
+          7
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 11627,
+        "output_tokens": 740,
+        "cost_usd": 0.0015327000000000001,
+        "seconds": 7.317
+      }
+    },
+    {
+      "id": "gen-077",
+      "origin": "generated",
+      "topic": "CFF medios electrónicos",
+      "question": "Si el SAT me pidió documentos para aclarar por qué limitó temporalmente mi certificado para facturar, ¿puedo pedir más tiempo para entregarlos?",
+      "expected_sources": [
+        "CFF 17-H Bis"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-17-H Bis-1",
+          "source": "CFF 17-H Bis",
+          "score": 0.6409
+        },
+        {
+          "chunk_id": "CFF-17-H Bis-0",
+          "source": "CFF 17-H Bis",
+          "score": 0.5077
+        },
+        {
+          "chunk_id": "RMF-11.9.16-0",
+          "source": "RMF 11.9.16",
+          "score": 0.4978
+        },
+        {
+          "chunk_id": "RMF-2.9.18-0",
+          "source": "RMF 2.9.18",
+          "score": 0.5439
+        },
+        {
+          "chunk_id": "CFF-53-0",
+          "source": "CFF 53",
+          "score": 0.5237
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          12,
+          19,
+          4,
+          7
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 10726,
+        "output_tokens": 653,
+        "cost_usd": 0.0013991000000000001,
+        "seconds": 5.33
+      }
+    },
+    {
+      "id": "gen-078",
+      "origin": "generated",
+      "topic": "CFF medios electrónicos",
+      "question": "Si estaba obligado a presentar mi declaración anual y ya pasó más de un mes desde la fecha límite sin que la presente, ¿el SAT puede impedirme temporalmente emitir facturas?",
+      "expected_sources": [
+        "CFF 17-H Bis"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-17-H Bis-0",
+          "source": "CFF 17-H Bis",
+          "score": 0.4812
+        },
+        {
+          "chunk_id": "CFF-17-H Bis-1",
+          "source": "CFF 17-H Bis",
+          "score": 0.4798
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.4978
+        },
+        {
+          "chunk_id": "LISR-113-G-0",
+          "source": "LISR 113-G",
+          "score": 0.4775
+        },
+        {
+          "chunk_id": "LISR-113-I-0",
+          "source": "LISR 113-I",
+          "score": 0.5541
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          13,
+          15,
+          3,
+          18,
+          1
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9098,
+        "output_tokens": 492,
+        "cost_usd": 0.0011558000000000002,
+        "seconds": 4.533
+      }
+    },
+    {
+      "id": "hw-001",
+      "origin": "handwritten",
+      "topic": "salarios",
+      "question": "Me dieron 15 días de aguinaldo, ¿cuánto de eso está libre de impuestos?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.4745
+        },
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.4592
+        },
+        {
+          "chunk_id": "RMF-3.3.1.29-0",
+          "source": "RMF 3.3.1.29",
+          "score": 0.4518
+        },
+        {
+          "chunk_id": "LISR-93-2",
+          "source": "LISR 93",
+          "score": 0.4257
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.4322
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          5,
+          6,
+          15,
+          13
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 12237,
+        "output_tokens": 535,
+        "cost_usd": 0.0014912,
+        "seconds": 4.777
+      }
+    },
+    {
+      "id": "hw-002",
+      "origin": "handwritten",
+      "topic": "salarios",
+      "question": "¿Pago ISR por las horas extra que me pagan?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.5075
+        },
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.5023
+        },
+        {
+          "chunk_id": "RMF-3.12.2-0",
+          "source": "RMF 3.12.2",
+          "score": 0.5465
+        },
+        {
+          "chunk_id": "RMF-3.12.3-0",
+          "source": "RMF 3.12.3",
+          "score": 0.5335
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.5203
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          13,
+          20,
+          1,
+          4,
+          6
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9012,
+        "output_tokens": 537,
+        "cost_usd": 0.0011697,
+        "seconds": 5.159
+      }
+    },
+    {
+      "id": "hw-003",
+      "origin": "handwritten",
+      "topic": "salarios",
+      "question": "¿La prima vacacional paga impuestos?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.5019
+        },
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.4872
+        },
+        {
+          "chunk_id": "RMF-3.3.1.29-0",
+          "source": "RMF 3.3.1.29",
+          "score": 0.4357
+        },
+        {
+          "chunk_id": "LISR-93-2",
+          "source": "LISR 93",
+          "score": 0.422
+        },
+        {
+          "chunk_id": "LISR-93-1",
+          "source": "LISR 93",
+          "score": 0.4657
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          4,
+          11,
+          18,
+          5
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 13622,
+        "output_tokens": 442,
+        "cost_usd": 0.0015832,
+        "seconds": 4.348
+      }
+    },
+    {
+      "id": "hw-004",
+      "origin": "handwritten",
+      "topic": "salarios",
+      "question": "Este año tuve dos trabajos al mismo tiempo, ¿tengo que presentar declaración anual?",
+      "expected_sources": [
+        "LISR 98"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-98-0",
+          "source": "LISR 98",
+          "score": 0.4834
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.4971
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5208
+        },
+        {
+          "chunk_id": "LISR-97-0",
+          "source": "LISR 97",
+          "score": 0.4686
+        },
+        {
+          "chunk_id": "LISR-96-0",
+          "source": "LISR 96",
+          "score": 0.4267
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          4,
+          3,
+          1,
+          6,
+          19
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 7232,
+        "output_tokens": 293,
+        "cost_usd": 0.0008697,
+        "seconds": 2.72
+      }
+    },
+    {
+      "id": "hw-005",
+      "origin": "handwritten",
+      "topic": "salarios",
+      "question": "Me jubilé y recibo pensión del IMSS, ¿tengo que pagar ISR por ella?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-0",
+          "source": "LISR 93",
+          "score": 0.5122
+        },
+        {
+          "chunk_id": "LISR-93-2",
+          "source": "LISR 93",
+          "score": 0.4794
+        },
+        {
+          "chunk_id": "LISR-155-0",
+          "source": "LISR 155",
+          "score": 0.5947
+        },
+        {
+          "chunk_id": "RMF-3.17.6-0",
+          "source": "RMF 3.17.6",
+          "score": 0.4691
+        },
+        {
+          "chunk_id": "RMF-3.11.2-0",
+          "source": "RMF 3.11.2",
+          "score": 0.5495
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          7,
+          13,
+          1,
+          18,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 11712,
+        "output_tokens": 796,
+        "cost_usd": 0.0015692,
+        "seconds": 7.828
+      }
+    },
+    {
+      "id": "hw-006",
+      "origin": "handwritten",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "¿Hasta cuándo tengo para presentar mi declaración anual?",
+      "expected_sources": [
+        "LISR 150",
+        "RMF 3.13.7"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.6591
+        },
+        {
+          "chunk_id": "LISR-113-F-0",
+          "source": "LISR 113-F",
+          "score": 0.5394
+        },
+        {
+          "chunk_id": "RMF-3.17.11-0",
+          "source": "RMF 3.17.11",
+          "score": 0.5373
+        },
+        {
+          "chunk_id": "RMF-3.17.2-0",
+          "source": "RMF 3.17.2",
+          "score": 0.5229
+        },
+        {
+          "chunk_id": "LISR-97-0",
+          "source": "LISR 97",
+          "score": 0.507
+        }
+      ],
+      "hit_any": true,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          1,
+          6,
+          7,
+          10,
+          18
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8290,
+        "output_tokens": 404,
+        "cost_usd": 0.001031,
+        "seconds": 3.622
+      }
+    },
+    {
+      "id": "hw-007",
+      "origin": "handwritten",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "¿Puedo deducir los intereses de mi crédito hipotecario?",
+      "expected_sources": [
+        "LISR 151"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-151-0",
+          "source": "LISR 151",
+          "score": 0.5752
+        },
+        {
+          "chunk_id": "RMF-3.17.4-0",
+          "source": "RMF 3.17.4",
+          "score": 0.6237
+        },
+        {
+          "chunk_id": "LISR-151-1",
+          "source": "LISR 151",
+          "score": 0.4865
+        },
+        {
+          "chunk_id": "LISR-115-0",
+          "source": "LISR 115",
+          "score": 0.537
+        },
+        {
+          "chunk_id": "LISR-148-0",
+          "source": "LISR 148",
+          "score": 0.466
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          8,
+          4,
+          16
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 18737,
+        "output_tokens": 824,
+        "cost_usd": 0.0022857,
+        "seconds": 7.894
+      }
+    },
+    {
+      "id": "hw-008",
+      "origin": "handwritten",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "¿Puedo deducir lo que pagué por el funeral de mi mamá?",
+      "expected_sources": [
+        "LISR 151"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-151-0",
+          "source": "LISR 151",
+          "score": 0.5087
+        },
+        {
+          "chunk_id": "LISR-151-1",
+          "source": "LISR 151",
+          "score": 0.4663
+        },
+        {
+          "chunk_id": "LISR-27-3",
+          "source": "LISR 27",
+          "score": 0.4496
+        },
+        {
+          "chunk_id": "LISR-27-0",
+          "source": "LISR 27",
+          "score": 0.4196
+        },
+        {
+          "chunk_id": "LISR-28-0",
+          "source": "LISR 28",
+          "score": 0.432
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          4,
+          7,
+          16,
+          13
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 17868,
+        "output_tokens": 554,
+        "cost_usd": 0.0020638,
+        "seconds": 5.108
+      }
+    },
+    {
+      "id": "hw-009",
+      "origin": "handwritten",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "¿Hay un límite de cuánto puedo deducir en total en mi declaración anual?",
+      "expected_sources": [
+        "LISR 151"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-151-1",
+          "source": "LISR 151",
+          "score": 0.5749
+        },
+        {
+          "chunk_id": "LISR-151-0",
+          "source": "LISR 151",
+          "score": 0.5762
+        },
+        {
+          "chunk_id": "LISR-152-0",
+          "source": "LISR 152",
+          "score": 0.4923
+        },
+        {
+          "chunk_id": "LISR-185-0",
+          "source": "LISR 185",
+          "score": 0.4939
+        },
+        {
+          "chunk_id": "LISR-115-0",
+          "source": "LISR 115",
+          "score": 0.4849
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          18,
+          17,
+          20
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 17102,
+        "output_tokens": 1043,
+        "cost_usd": 0.0022316999999999997,
+        "seconds": 8.555
+      }
+    },
+    {
+      "id": "hw-010",
+      "origin": "handwritten",
+      "topic": "disposiciones generales, deducciones y declaración anual",
+      "question": "Si pago una consulta médica en efectivo, ¿la puedo deducir?",
+      "expected_sources": [
+        "LISR 151"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-151-0",
+          "source": "LISR 151",
+          "score": 0.5322
+        },
+        {
+          "chunk_id": "LISR-151-1",
+          "source": "LISR 151",
+          "score": 0.4946
+        },
+        {
+          "chunk_id": "LISR-147-0",
+          "source": "LISR 147",
+          "score": 0.4456
+        },
+        {
+          "chunk_id": "LISR-105-0",
+          "source": "LISR 105",
+          "score": 0.4432
+        },
+        {
+          "chunk_id": "LISR-103-0",
+          "source": "LISR 103",
+          "score": 0.4578
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          3,
+          16,
+          20,
+          12
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 16530,
+        "output_tokens": 537,
+        "cost_usd": 0.0019215,
+        "seconds": 4.652
+      }
+    },
+    {
+      "id": "hw-011",
+      "origin": "handwritten",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Mi declaración salió con saldo a favor, ¿en cuánto tiempo me lo deben devolver?",
+      "expected_sources": [
+        "CFF 22"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-22-0",
+          "source": "CFF 22",
+          "score": 0.5336
+        },
+        {
+          "chunk_id": "RMF-2.3.2-0",
+          "source": "RMF 2.3.2",
+          "score": 0.5381
+        },
+        {
+          "chunk_id": "CFF-22-B-0",
+          "source": "CFF 22-B",
+          "score": 0.5315
+        },
+        {
+          "chunk_id": "CFF-22-D-0",
+          "source": "CFF 22-D",
+          "score": 0.4788
+        },
+        {
+          "chunk_id": "CFF-22-A-0",
+          "source": "CFF 22-A",
+          "score": 0.4771
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          4,
+          16,
+          18
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 15952,
+        "output_tokens": 419,
+        "cost_usd": 0.0018047,
+        "seconds": 3.771
+      }
+    },
+    {
+      "id": "hw-012",
+      "origin": "handwritten",
+      "topic": "venta de bienes",
+      "question": "Voy a vender la casa donde vivo, ¿tengo que pagar ISR?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "RMF-3.11.3-0",
+          "source": "RMF 3.11.3",
+          "score": 0.5409
+        },
+        {
+          "chunk_id": "RMF-3.11.4-0",
+          "source": "RMF 3.11.4",
+          "score": 0.5162
+        },
+        {
+          "chunk_id": "LISR-126-0",
+          "source": "LISR 126",
+          "score": 0.4694
+        },
+        {
+          "chunk_id": "LISR-120-0",
+          "source": "LISR 120",
+          "score": 0.465
+        },
+        {
+          "chunk_id": "LISR-127-0",
+          "source": "LISR 127",
+          "score": 0.5062
+        }
+      ],
+      "hit_any": false,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          3,
+          5,
+          11,
+          13,
+          7
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8619,
+        "output_tokens": 364,
+        "cost_usd": 0.0010439000000000002,
+        "seconds": 3.695
+      }
+    },
+    {
+      "id": "hw-013",
+      "origin": "handwritten",
+      "topic": "venta de bienes",
+      "question": "Vendí mi coche usado, ¿pago impuestos por eso?",
+      "expected_sources": [
+        "LISR 93"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-93-1",
+          "source": "LISR 93",
+          "score": 0.4014
+        },
+        {
+          "chunk_id": "LISR-120-0",
+          "source": "LISR 120",
+          "score": 0.4038
+        },
+        {
+          "chunk_id": "RMF-3.15.7-0",
+          "source": "RMF 3.15.7",
+          "score": 0.4608
+        },
+        {
+          "chunk_id": "RMF-3.15.2-0",
+          "source": "RMF 3.15.2",
+          "score": 0.4954
+        },
+        {
+          "chunk_id": "LISR-119-0",
+          "source": "LISR 119",
+          "score": 0.4487
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          13,
+          12,
+          4,
+          1,
+          6
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 9543,
+        "output_tokens": 361,
+        "cost_usd": 0.0011348000000000003,
+        "seconds": 3.355
+      }
+    },
+    {
+      "id": "hw-014",
+      "origin": "handwritten",
+      "topic": "RESICO",
+      "question": "Estoy en RESICO y este mes facturé 40 mil pesos, ¿qué tasa de ISR me toca?",
+      "expected_sources": [
+        "LISR 113-E"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.53
+        },
+        {
+          "chunk_id": "LISR-113-J-0",
+          "source": "LISR 113-J",
+          "score": 0.4967
+        },
+        {
+          "chunk_id": "RMF-3.13.11-0",
+          "source": "RMF 3.13.11",
+          "score": 0.5709
+        },
+        {
+          "chunk_id": "RMF-3.13.10-0",
+          "source": "RMF 3.13.10",
+          "score": 0.5047
+        },
+        {
+          "chunk_id": "LISR-113-F-0",
+          "source": "LISR 113-F",
+          "score": 0.5716
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          3,
+          15,
+          2,
+          7,
+          1
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 6888,
+        "output_tokens": 800,
+        "cost_usd": 0.0010888000000000002,
+        "seconds": 5.703
+      }
+    },
+    {
+      "id": "hw-015",
+      "origin": "handwritten",
+      "topic": "RESICO",
+      "question": "¿Puedo estar en RESICO si también tengo un trabajo con sueldo?",
+      "expected_sources": [
+        "LISR 113-E"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-E-0",
+          "source": "LISR 113-E",
+          "score": 0.3855
+        },
+        {
+          "chunk_id": "RMF-3.13.2-0",
+          "source": "RMF 3.13.2",
+          "score": 0.4437
+        },
+        {
+          "chunk_id": "LISR-113-H-0",
+          "source": "LISR 113-H",
+          "score": 0.385
+        },
+        {
+          "chunk_id": "RMF-3.13.22-0",
+          "source": "RMF 3.13.22",
+          "score": 0.3905
+        },
+        {
+          "chunk_id": "RMF-3.13.4-0",
+          "source": "RMF 3.13.4",
+          "score": 0.3771
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          15,
+          1,
+          16,
+          13,
+          19
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8140,
+        "output_tokens": 537,
+        "cost_usd": 0.0010825,
+        "seconds": 3.198
+      }
+    },
+    {
+      "id": "hw-016",
+      "origin": "handwritten",
+      "topic": "plataformas digitales",
+      "question": "Soy chofer de Uber, ¿cuánto ISR me retiene la app?",
+      "expected_sources": [
+        "LISR 113-A"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-113-A-0",
+          "source": "LISR 113-A",
+          "score": 0.4743
+        },
+        {
+          "chunk_id": "RMF-12.2.5-0",
+          "source": "RMF 12.2.5",
+          "score": 0.4718
+        },
+        {
+          "chunk_id": "RMF-12.3.3-0",
+          "source": "RMF 12.3.3",
+          "score": 0.456
+        },
+        {
+          "chunk_id": "RMF-12.3.15-0",
+          "source": "RMF 12.3.15",
+          "score": 0.455
+        },
+        {
+          "chunk_id": "RMF-12.3.7-0",
+          "source": "RMF 12.3.7",
+          "score": 0.4664
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          6,
+          8,
+          12,
+          13,
+          10
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 6734,
+        "output_tokens": 576,
+        "cost_usd": 0.0009614000000000001,
+        "seconds": 4.878
+      }
+    },
+    {
+      "id": "hw-017",
+      "origin": "handwritten",
+      "topic": "CFF infracciones (multas)",
+      "question": "¿Qué multa me ponen si no presento mi declaración anual a tiempo?",
+      "expected_sources": [
+        "CFF 81",
+        "CFF 82"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-82-0",
+          "source": "CFF 82",
+          "score": 0.5777
+        },
+        {
+          "chunk_id": "CFF-73-0",
+          "source": "CFF 73",
+          "score": 0.5124
+        },
+        {
+          "chunk_id": "LISR-150-0",
+          "source": "LISR 150",
+          "score": 0.5791
+        },
+        {
+          "chunk_id": "CFF-41-0",
+          "source": "CFF 41",
+          "score": 0.5778
+        },
+        {
+          "chunk_id": "RMF-3.17.2-0",
+          "source": "RMF 3.17.2",
+          "score": 0.5279
+        }
+      ],
+      "hit_any": true,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          4,
+          20,
+          2,
+          3,
+          15
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 6727,
+        "output_tokens": 588,
+        "cost_usd": 0.0009667,
+        "seconds": 5.064
+      }
+    },
+    {
+      "id": "hw-018",
+      "origin": "handwritten",
+      "topic": "CFF infracciones (multas)",
+      "question": "Si presento mi declaración tarde, pero antes de que el SAT me lo pida, ¿me multan?",
+      "expected_sources": [
+        "CFF 73"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-73-0",
+          "source": "CFF 73",
+          "score": 0.5214
+        },
+        {
+          "chunk_id": "CFF-41-0",
+          "source": "CFF 41",
+          "score": 0.5309
+        },
+        {
+          "chunk_id": "CFF-82-0",
+          "source": "CFF 82",
+          "score": 0.4734
+        },
+        {
+          "chunk_id": "CFF-109-0",
+          "source": "CFF 109",
+          "score": 0.4822
+        },
+        {
+          "chunk_id": "RMF-3.19.5-0",
+          "source": "RMF 3.19.5",
+          "score": 0.5171
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          2,
+          1,
+          7,
+          5,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8701,
+        "output_tokens": 803,
+        "cost_usd": 0.0012716,
+        "seconds": 5.946
+      }
+    },
+    {
+      "id": "hw-019",
+      "origin": "handwritten",
+      "topic": "CFF derechos y obligaciones",
+      "question": "Voy a empezar a dar clases particulares, ¿tengo que inscribirme en el RFC?",
+      "expected_sources": [
+        "CFF 27"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "LISR-100-0",
+          "source": "LISR 100",
+          "score": 0.4686
+        },
+        {
+          "chunk_id": "RMF-2.4.10-0",
+          "source": "RMF 2.4.10",
+          "score": 0.5182
+        },
+        {
+          "chunk_id": "RMF-12.3.1-0",
+          "source": "RMF 12.3.1",
+          "score": 0.5731
+        },
+        {
+          "chunk_id": "RMF-3.13.1-0",
+          "source": "RMF 3.13.1",
+          "score": 0.478
+        },
+        {
+          "chunk_id": "RMF-2.4.6-0",
+          "source": "RMF 2.4.6",
+          "score": 0.4854
+        }
+      ],
+      "hit_any": false,
+      "hit_all": false,
+      "rerank": {
+        "ranking": [
+          18,
+          7,
+          1,
+          14,
+          10
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8576,
+        "output_tokens": 771,
+        "cost_usd": 0.0012430999999999998,
+        "seconds": 8.726
+      }
+    },
+    {
+      "id": "hw-020",
+      "origin": "handwritten",
+      "topic": "CFF derechos y obligaciones",
+      "question": "¿Cuántos años debo guardar mis facturas?",
+      "expected_sources": [
+        "CFF 30"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "CFF-30-0",
+          "source": "CFF 30",
+          "score": 0.5091
+        },
+        {
+          "chunk_id": "CFF-67-0",
+          "source": "CFF 67",
+          "score": 0.4691
+        },
+        {
+          "chunk_id": "RMF-2.7.1.1-0",
+          "source": "RMF 2.7.1.1",
+          "score": 0.434
+        },
+        {
+          "chunk_id": "RMF-11.14.4-0",
+          "source": "RMF 11.14.4",
+          "score": 0.4649
+        },
+        {
+          "chunk_id": "RMF-11.13.8-0",
+          "source": "RMF 11.13.8",
+          "score": 0.465
+        }
+      ],
+      "hit_any": true,
+      "hit_all": true,
+      "rerank": {
+        "ranking": [
+          1,
+          2,
+          13,
+          4,
+          3
+        ],
+        "filled": 0,
+        "model_used": "gpt-6-luna",
+        "input_tokens": 8993,
+        "output_tokens": 485,
+        "cost_usd": 0.0011418,
+        "seconds": 4.757
+      }
+    }
+  ]
+}

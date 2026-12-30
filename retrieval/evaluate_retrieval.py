@@ -32,6 +32,10 @@ Usage (from the project root, after build_index.py):
     uv run python retrieval/evaluate_retrieval.py
     uv run python retrieval/evaluate_retrieval.py --method hybrid
     uv run python retrieval/evaluate_retrieval.py --method rerank
+    uv run python retrieval/evaluate_retrieval.py --method rerank --embedding large
+
+Index (--embedding small|large, default small): small writes the file in
+OUTPUT_PATHS (the Phase 3-4 results); large adds "_large" (e.g. rerank_large.json).
 """
 
 import argparse
@@ -45,7 +49,7 @@ from openai import OpenAI
 from hybrid import CANDIDATES, RRF_K, build_bm25, hybrid_search
 from rerank import CANDIDATES as RERANK_CANDIDATES
 from rerank import RERANK_MODEL, rerank_search
-from search import embed_questions, load_index, search, source_label
+from search import INDEX_DIRS, embed_questions, load_index, search, source_label
 
 
 # ---------------------------------------------------------------------------
@@ -171,10 +175,20 @@ def main():
     # argparse reads options from the command line: --method hybrid.
     parser = argparse.ArgumentParser(description="Measure retrieval Recall@k.")
     parser.add_argument("--method", choices=["embeddings", "hybrid", "rerank"], default="embeddings")
-    method = parser.parse_args().method
-    output_path = OUTPUT_PATHS[method]
+    parser.add_argument("--embedding", choices=list(INDEX_DIRS), default="small")
+    arguments = parser.parse_args()
+    method = arguments.method
+    embedding = arguments.embedding
+    # "small" keeps the original file names, so earlier results stay valid.
+    if embedding == "small":
+        output_path = OUTPUT_PATHS[method]
+    else:
+        output_path = RETRIEVAL_RESULTS_DIR / f"{method}_{embedding}.json"
+    # Same rule as the other eval scripts: never overwrite results by accident.
+    if output_path.exists():
+        raise FileExistsError(f"{output_path} already exists. Delete it on purpose to measure again.")
 
-    matrix, chunks, index_info = load_index()
+    matrix, chunks, index_info = load_index(INDEX_DIRS[embedding])
     questions = load_answerable_questions(EVAL_SET_PATH)
     print(f"{len(questions)} answerable questions, index with {len(chunks)} chunks ({index_info['model_requested']})")
 

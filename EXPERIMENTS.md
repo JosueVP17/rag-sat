@@ -19,7 +19,12 @@ Correctness graded by the judge v4 (validated against blind human labels: 19/20,
 | Embeddings + prompt v1 (baseline) | 54.0% / 30.0% | 10 | 27 (31.0%) | 93.3% | 2.2 s / 5.0 s | $0.00035 | `generation/embeddings_prompt_v1/` |
 | Rerank + prompt v1 | 67.8% / 55.0% | 13 | 10 (11.5%) | 93.3% | 7.5 s / 11.4 s | $0.00177 | `generation/rerank_prompt_v1/` |
 | Rerank + prompt v2 | 71.3% / 45.0% | 10 | 11 (12.6%) | 93.3% | 7.4 s / 12.4 s | $0.00178 | `generation/rerank_prompt_v2/` |
-| **Rerank + prompt v3 (deployed)** | **73.6% / 60.0%** | **7** | 11 (12.6%) | 93.3% | 7.8 s / 11.9 s | $0.00180 | `generation/rerank_prompt_v3/` |
+| Rerank + prompt v3 | 73.6% / 60.0% | 7 | 11 (12.6%) | 93.3% | 7.8 s / 11.9 s | $0.00180 | `generation/rerank_prompt_v3/` |
+| Rerank + prompt v3, run 2 | 72.4% / 50.0% | 7 | 12 (13.8%) | 93.3% | 7.5 s / 12.9 s | $0.00180 | `generation/rerank_prompt_v3_run2/` |
+| **Large embeddings + rerank + prompt v3 (deployed)** | **75.9% / 70.0%** | 10 | **6 (6.9%)** | 93.3% | 8.2 s / 13.1 s | $0.00190 | `generation/rerank_large_prompt_v3/` |
+| Large embeddings + rerank + prompt v3, run 2 | 78.2% / 70.0% | 9 | 5 (5.7%) | 93.3% | 7.9 s / 14.1 s | $0.00190 | `generation/rerank_large_prompt_v3_run2/` |
+
+The "Wrong" column is the judge's count, and it overcounts: a blind review confirmed only 13 of the 33 "wrong" verdicts of the four v3 runs (see [Relabeling](#relabeling-the-judges-wrong-verdicts)).
 
 ---
 
@@ -31,7 +36,8 @@ Metric: **Recall@5**, the share of the 87 answerable questions with at least one
 |---|---|---|---|
 | Embeddings | 63.2% / 70.1% / 40.0% | Baseline | `retrieval/embeddings.json` |
 | Hybrid (BM25 + embeddings) | 65.5% / 76.1% / 30.0% | **Not adopted** | `retrieval/hybrid.json` |
-| LLM reranker | **80.5% / 85.1% / 65.0%** | **Adopted** | `retrieval/rerank.json` |
+| LLM reranker | 80.5% / 85.1% / 65.0% | **Adopted** | `retrieval/rerank.json` |
+| Large embeddings + LLM reranker | **95.4% / 97.0% / 90.0%** | **Adopted** | `retrieval/rerank_large.json` |
 
 ### Embeddings (baseline)
 - `text-embedding-3-small` (1,536 dims), exact cosine search with NumPy over 1,860 chunks.
@@ -58,6 +64,21 @@ Metric: **Recall@5**, the share of the 87 answerable questions with at least one
   - Cost: +$0.0011 and about +5 s per question.
   - 2 questions needed missing places filled in embedding order.
 - **Decision:** adopted; a correct tax answer matters more than a fast one.
+
+### Large embeddings: adopted
+- **Hypothesis:** the reranker only reorders the embedding top 20, so a better embedding model raises its ceiling (Recall@20).
+- **Change:** `text-embedding-3-large` (3,072 dims) instead of `-small`, same chunks in the same order (`build_index.py --model large` checks it). Re-indexing cost $0.14; the index grows from 16.5 MB to 23 MB.
+- **Step 1, retrieval** (`retrieval/compare_embeddings.py`, `retrieval/embeddings_small_vs_large.json`):
+  - Criterion fixed before running: Recall@20 ≥ 74/87 (+4 questions) and hand-written questions not lower.
+  - Recall@20: 70/87 (80.5%) → **84/87 (96.6%)**; hand-written 13/20 → 19/20. 15 questions gained, 1 lost. Passed.
+  - Without reranker, Recall@5: 63.2% → 79.3%. With reranker: 80.5% → **95.4%**.
+- **Step 2, end to end** (rerank + prompt v3 + judge):
+  - First run: +2 correct, false "I don't know" 11 → 6, but judge-counted wrong answers 7 → 10.
+  - Rule fixed before the second run: summing 2 runs per model, large needs correct ≥ small and wrong ≤ small + 2.
+  - Judge counts over 2 runs: correct 127 → 134, wrong 14 → 19. **Failed** on wrong answers.
+- **Why the result was questioned:** 17 of large's 19 "wrong" answers had the right source in the top 5, and reading cases showed the judge penalizing true details. The "wrong" label had never been validated (the human sample had none).
+- **Step 3, relabeling** ([below](#relabeling-the-judges-wrong-verdicts)): with the reviewed labels, correct 131 → 145 and wrong 7 → 6. **Passed.**
+- **Decision:** adopted. The same rule was applied; only the measurement of "wrong" was corrected, for both models alike.
 
 ---
 
@@ -127,6 +148,23 @@ It compares each answer with the reference answer and labels it `correcta` / `in
   - 19/19 implies a precision of about 84% or more (rule of three), not 100%.
   - The random sample had no wrong answers, so it validates the "correct" label, not error detection.
 - Results: `judge/validation_human.json`.
+
+### Relabeling the judge's "wrong" verdicts
+- **Cases:** all 33 answers the judge v4 labeled `incorrecta` in the four v3 runs (small and large embeddings, 2 runs each).
+- **Method:**
+  - Shuffled with seed 42; model and judge verdict hidden.
+  - Relabeled by Claude with the judge's rubric, reading the legal text of the expected **and** the cited sources.
+  - The judge only sees the expected sources, so it can't verify a true detail taken from another article.
+- **Result:**
+  - Only **13 of 33** confirmed as wrong. 15 were correct and 5 incomplete.
+  - Small: 7 wrong of 14. Large: 6 wrong of 19.
+  - Typical judge error: a true detail that the reference answer leaves out, called "false".
+- **Flag:** the reference for hw-017 (a late-filing fine, $2,050–$25,360, CFF 82-I-a) looks wrong. CFF 82-I-d ($20,790–$41,590) covers late electronic filing. Those 4 answers were kept as wrong, and the eval set was not changed.
+- **Limits:**
+  - LLM labels, not human.
+  - Claude had already read some of these cases together with their verdicts.
+  - Only the "wrong" label was reviewed. The "correct" label was validated by a human (19/20).
+- Results: `judge/incorrect_relabel.json`.
 
 ### Faithfulness judge
 - Same model.

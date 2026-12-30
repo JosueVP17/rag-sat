@@ -1,0 +1,147 @@
+{
+  "config": {
+    "eval_set": "eval/questions/eval_set.jsonl",
+    "models": {
+      "small": "text-embedding-3-small",
+      "large": "text-embedding-3-large"
+    },
+    "dimensions": {
+      "small": 1536,
+      "large": 3072
+    },
+    "index_cost_usd": {
+      "small": 0.0211,
+      "large": 0.1372
+    },
+    "metric": "Recall@k any: at least one expected source in the top-k",
+    "date": "2026-12-29"
+  },
+  "criterion": {
+    "rule": "large Recall@20 >= 74/87 AND hand-written Recall@20 does not go down (fixed before running)",
+    "passes_total": true,
+    "passes_handwritten": true,
+    "passes": true
+  },
+  "recall": {
+    "small": {
+      "at_5": {
+        "all": {
+          "hits": 55,
+          "of": 87,
+          "recall": 0.632
+        },
+        "generated": {
+          "hits": 47,
+          "of": 67,
+          "recall": 0.701
+        },
+        "handwritten": {
+          "hits": 8,
+          "of": 20,
+          "recall": 0.4
+        }
+      },
+      "at_20": {
+        "all": {
+          "hits": 70,
+          "of": 87,
+          "recall": 0.805
+        },
+        "generated": {
+          "hits": 57,
+          "of": 67,
+          "recall": 0.851
+        },
+        "handwritten": {
+          "hits": 13,
+          "of": 20,
+          "recall": 0.65
+        }
+      }
+    },
+    "large": {
+      "at_5": {
+        "all": {
+          "hits": 69,
+          "of": 87,
+          "recall": 0.793
+        },
+        "generated": {
+          "hits": 56,
+          "of": 67,
+          "recall": 0.836
+        },
+        "handwritten": {
+          "hits": 13,
+          "of": 20,
+          "recall": 0.65
+        }
+      },
+      "at_20": {
+        "all": {
+          "hits": 84,
+          "of": 87,
+          "recall": 0.966
+        },
+        "generated": {
+          "hits": 65,
+          "of": 67,
+          "recall": 0.97
+        },
+        "handwritten": {
+          "hits": 19,
+          "of": 20,
+          "recall": 0.95
+        }
+      }
+    }
+  },
+  "per_question_wins": {
+    "at_5": {
+      "large_wins": [
+        "gen-002",
+        "gen-010",
+        "gen-016",
+        "gen-017",
+        "gen-019",
+        "gen-033",
+        "gen-036",
+        "gen-037",
+        "gen-044",
+        "gen-071",
+        "gen-074",
+        "hw-004",
+        "hw-010",
+        "hw-014",
+        "hw-017",
+        "hw-018"
+      ],
+      "small_wins": [
+        "gen-001",
+        "gen-048"
+      ]
+    },
+    "at_20": {
+      "large_wins": [
+        "gen-014",
+        "gen-019",
+        "gen-033",
+        "gen-036",
+        "gen-037",
+        "gen-041",
+        "gen-063",
+        "gen-071",
+        "gen-075",
+        "hw-002",
+        "hw-005",
+        "hw-014",
+        "hw-015",
+        "hw-016",
+        "hw-019"
+      ],
+      "small_wins": [
+        "gen-049"
+      ]
+    }
+  }
+}

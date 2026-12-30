@@ -17,6 +17,16 @@ Retrieval method (--method), the same options as evaluate_retrieval.py:
     rerank:               Phase 4 (adopted), embedding top-20 reordered by an LLM.
 The reranker's time and cost are counted as part of retrieval.
 
+Embedding model (--embedding), the indexes built by build_index.py:
+    small: text-embedding-3-small, data/processed/index/ (the baseline).
+    large: text-embedding-3-large, data/processed/index_large/. Adds "_large"
+           to the folder name.
+Default: search.ADOPTED_EMBEDDING, the index the API uses (large since Phase 4).
+
+Repeated run (--run N, default 1): the LLM calls are not deterministic, so the
+same configuration can give different verdicts. A second run measures that
+noise. Run 1 adds nothing to the folder name; run 2 adds "_run2", and so on.
+
 Output: eval/results/generation/<method>_prompt_<PROMPT_VERSION>/answers.jsonl,
 one line per question; e.g. generation/rerank_prompt_v3/answers.jsonl. One
 folder per configuration: the judges later write graded.json and
@@ -24,6 +34,8 @@ faithfulness.json next to it. The script refuses to overwrite it.
 
 Usage (from the project root, after build_index.py and build_eval_set.py):
     uv run python generation/generate_answers.py --method rerank
+    uv run python generation/generate_answers.py --method rerank --embedding large
+    uv run python generation/generate_answers.py --method rerank --embedding large --run 2
 """
 
 import argparse
@@ -36,7 +48,7 @@ from openai import OpenAI
 # pipeline.py is in this same folder (generation/), so Python finds it directly.
 # Importing it also adds retrieval/ to the import folders (see pipeline.py).
 from pipeline import MODEL, PROMPT_VERSION, answer_question
-from search import load_index, source_label
+from search import ADOPTED_EMBEDDING, INDEX_DIRS, load_index, source_label
 
 
 # ---------------------------------------------------------------------------
@@ -80,19 +92,35 @@ def main():
     # argparse reads options from the command line: --method rerank.
     parser = argparse.ArgumentParser(description="Answer every eval question.")
     parser.add_argument("--method", choices=["embeddings", "rerank"], default="embeddings")
-    method = parser.parse_args().method
+    parser.add_argument("--embedding", choices=list(INDEX_DIRS), default=ADOPTED_EMBEDDING)
+    parser.add_argument("--run", type=int, default=1)
+    arguments = parser.parse_args()
+    method = arguments.method
+    embedding = arguments.embedding
+    run = arguments.run
+
     # One folder per configuration, e.g. eval/results/generation/rerank_prompt_v3/
-    output_path = GENERATION_RESULTS_DIR / f"{method}_prompt_{PROMPT_VERSION}" / "answers.jsonl"
+    # or rerank_large_prompt_v3/. "small" adds nothing, so older folders keep their names.
+    if embedding == "small":
+        configuration = f"{method}_prompt_{PROMPT_VERSION}"
+    else:
+        configuration = f"{method}_{embedding}_prompt_{PROMPT_VERSION}"
+    # Run 1 keeps the plain name, so the folders of earlier runs stay valid.
+    if run > 1:
+        configuration = f"{configuration}_run{run}"
+    output_path = GENERATION_RESULTS_DIR / configuration / "answers.jsonl"
 
     # Same rule as generate_questions.py: never overwrite results by accident.
     if output_path.exists():
         raise FileExistsError(f"{output_path} already exists. Delete it on purpose to regenerate.")
 
     # Created ONCE and reused for every question (same as the API does at startup).
-    matrix, chunks, index_info = load_index()
+    # answer_question() embeds each question with index_info["model_requested"],
+    # so loading the large index is all it takes to switch embedding model.
+    matrix, chunks, index_info = load_index(INDEX_DIRS[embedding])
     questions = load_eval_set(EVAL_SET_PATH)
     print(f"{len(questions)} questions, index with {len(chunks)} chunks, model {MODEL}, "
-          f"method {method}, prompt {PROMPT_VERSION}")
+          f"method {method}, embedding {index_info['model_requested']}, prompt {PROMPT_VERSION}")
 
     load_dotenv()
     client = OpenAI()
@@ -105,6 +133,7 @@ def main():
             "id": question["id"],
             "method": method,
             "prompt_version": PROMPT_VERSION,
+            "embedding_model": index_info["model_requested"],
             "origin": question["origin"],
             "topic": question["topic"],
             "answerable": question["answerable"],

@@ -19,14 +19,14 @@ All numbers come from the same frozen eval set of **102 questions**:
 
 | | Baseline | Current system |
 |---|---|---|
-| **Correct answers** (of 87 answerable) | 54.0% | **73.6%** |
-| Correct answers, hand-written questions only | 30.0% | **60.0%** |
-| Wrong answers | 10 | **7** |
+| **Correct answers** (of 87 answerable) | 54.0% | **75.9%** |
+| Correct answers, hand-written questions only | 30.0% | **70.0%** |
+| Wrong answers (judge count, see note) | 10 | 10 |
 | Correct "I don't know" on unanswerable questions | 93.3% | 93.3% |
-| False "I don't know" on answerable questions | 31.0% | **12.6%** |
-| Retrieval Recall@5 (expected source in the top 5) | 63.2% | **80.5%** |
-| Median / p95 latency | 2.2 s / 5.0 s | 7.8 s / 11.9 s |
-| Cost per question | $0.0004 | $0.0018 |
+| False "I don't know" on answerable questions | 31.0% | **6.9%** |
+| Retrieval Recall@5 (expected source in the top 5) | 63.2% | **95.4%** |
+| Median / p95 latency | 2.2 s / 5.0 s | 8.2 s / 13.1 s |
+| Cost per question | $0.0004 | $0.0019 |
 
 **How correctness is measured.** An LLM judge (`gpt-5.4-mini`, a different model from the generator) compares each answer with a reference answer.
 
@@ -37,9 +37,12 @@ All numbers come from the same frozen eval set of **102 questions**:
 
 The human agreed with the judge on **19 of 20**, including all 19 answers the judge called correct. The one disagreement was the judge being *stricter* than the human.
 
+**The "wrong" label overcounts.** Every answer the judge called wrong in two runs of two configurations (33 answers) was relabeled blind, with the legal text at hand. Only **13 of 33** were really wrong; the rest were correct or incomplete, usually penalized for a true detail missing from the reference answer. In the run above, 4 of the 10 are really wrong. So the "correct" and "wrong" rows are conservative. These relabels were made by Claude, not by a human (see [Limitations](#limitations)).
+
 **Faithfulness** (is each sentence backed by the chunk it cites?):
-- 88.3% of sentences are supported.
-- 83.1% of answers are fully supported.
+- 88.9% of sentences are supported.
+- 85.4% of answers are fully supported.
+- A second run of the same configuration gave 83.1% and 74.7%: this metric varies too.
 
 ---
 
@@ -49,7 +52,7 @@ The human agreed with the judge on **19 of 20**, including all 19 answers the ju
 Ingestion (offline)
   PDFs ──> text extraction (PyMuPDF, header/footer cleanup)
        ──> chunks per article / RMF rule, with metadata (law, article, title, reform notes)
-       ──> embeddings (text-embedding-3-small) ──> index (NumPy matrix, versioned in git)
+       ──> embeddings (text-embedding-3-large) ──> index (NumPy matrix, versioned in git)
 
 Answering a question (online, one function shared by the API and the eval)
   question ──> embedding ──> cosine search, top 20
@@ -70,6 +73,7 @@ Every change was measured against the baseline on the same eval set.
 - **Chunk by legal unit:** one chunk per article or rule, labeled (`LISR 93`), so citations are exact.
 - **Hybrid search (BM25 + RRF): not adopted.** +2.3 points is within noise, and it only helped generated questions.
 - **LLM reranker: adopted.** It reached the Recall@20 ceiling (63% → 80.5%) for about 5 s of extra latency.
+- **Large embeddings: adopted.** `text-embedding-3-large` raised that ceiling (Recall@20 80.5% → 96.6%). The judge first said it added wrong answers; reviewing those verdicts showed the opposite (7 → 6 wrong, +14 correct over two runs).
 - **Relevance rule:** 6 of 10 wrong answers cited real rules that didn't apply to the case. The prompt now checks relevance or abstains (10 → 7 wrong); the adoption criterion was fixed before running.
 - **Judge reasons before labeling:** labeling first produced verdicts without reasoning.
 - **One pipeline for eval and API:** the metrics measure the deployed code.
@@ -80,13 +84,13 @@ Every experiment, with hypothesis, numbers and decision, plus the full current p
 
 ## Limitations
 
-- **About 8% of answers are wrong** (7 of 87). For tax questions that is not production-ready: always check the cited text.
-- **Small eval.** 102 questions, one run per configuration.
+- **Between 5% and 11% of answers are wrong** (4 to 10 of 87, after and before reviewing the judge). For tax questions that is not production-ready: always check the cited text.
+- **Small eval.** 102 questions, one or two runs per configuration.
   - Each question is worth about 1.15 points.
   - Generation, reranking and judging are not deterministic: between two prompt versions that differ in one rule, 15 verdicts changed in *both* directions.
   - Differences of 2–3 points are likely noise.
-- **The judge was validated on 20 cases.** 19/19 correct verdicts means a precision of about 84% or more (rule of three), not 100%. The random sample contained no wrong answers, so it validates the "correct" label more than the detection of errors.
-- **Retrieval ceiling.** In about 20% of questions, the right chunk doesn't reach the top 20, and no reranker can fix that.
+- **The judge was validated on 20 cases.** 19/19 correct verdicts means a precision of about 84% or more (rule of three), not 100%. Its "wrong" label is much weaker: only 13 of 33 confirmed, and that review was done by an LLM (Claude), not by a human.
+- **Retrieval ceiling.** In 3 of 87 questions, the right chunk doesn't reach the top 20, and no reranker can fix that.
 - **Latency of 8–15 s, without streaming.** The answer is structured JSON (sentences, citations and an abstention flag), which can't be shown half-written.
 - **Corpus.** Only LISR, CFF and RMF 2026: no SAT guides and no other years.
 
@@ -111,10 +115,10 @@ docker run --rm --env-file .env -p 8000:8000 rag-sat
 Reproduce the evaluation. The index is already in the repo. Output files are never overwritten, so delete them on purpose before re-running.
 
 ```bash
-uv run python retrieval/evaluate_retrieval.py --method rerank                       # Recall@5
+uv run python retrieval/evaluate_retrieval.py --method rerank --embedding large     # Recall@5
 uv run python generation/generate_answers.py --method rerank                        # answers to the 102 questions
-uv run python eval/judge_answers.py --answers eval/results/generation/rerank_prompt_v3/answers.jsonl  # correctness
-uv run python eval/judge_faithfulness.py --answers eval/results/generation/rerank_prompt_v3/answers.jsonl
+uv run python eval/judge_answers.py --answers eval/results/generation/rerank_large_prompt_v3/answers.jsonl  # correctness
+uv run python eval/judge_faithfulness.py --answers eval/results/generation/rerank_large_prompt_v3/answers.jsonl
 ```
 
 Rebuild the index from the PDFs:
@@ -122,7 +126,7 @@ Rebuild the index from the PDFs:
 ```bash
 uv run python ingestion/extract_laws.py && uv run python ingestion/chunk_laws.py
 uv run python ingestion/extract_rmf.py && uv run python ingestion/chunk_rmf.py
-uv run python retrieval/build_index.py
+uv run python retrieval/build_index.py --model large
 ```
 
 ---
@@ -140,4 +144,4 @@ api/          FastAPI app + static UI (index.html, app.js)
 data/         source PDFs and the embeddings index
 ```
 
-**Stack:** Python 3.12 · uv · PyMuPDF · NumPy · OpenAI API (`text-embedding-3-small`, `gpt-6-luna`, `gpt-5.4-mini` as judge) · FastAPI · Docker · Render
+**Stack:** Python 3.12 · uv · PyMuPDF · NumPy · OpenAI API (`text-embedding-3-large`, `gpt-6-luna`, `gpt-5.4-mini` as judge) · FastAPI · Docker · Render

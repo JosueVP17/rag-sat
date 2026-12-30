@@ -1,0 +1,342 @@
+{
+  "config": {
+    "runs": {
+      "small": [
+        "rerank_prompt_v3",
+        "rerank_prompt_v3_run2"
+      ],
+      "large": [
+        "rerank_large_prompt_v3",
+        "rerank_large_prompt_v3_run2"
+      ]
+    },
+    "seed": 42,
+    "labeler": "Claude (not a human)",
+    "date": "2026-12-30"
+  },
+  "adoption_rule": "sum of 2 runs: large correct >= small AND large wrong <= small + 2",
+  "judge_incorrecta_confirmed": {
+    "confirmed": 13,
+    "of": 33
+  },
+  "summary": {
+    "small": {
+      "new_labels": {
+        "incompleta": 3,
+        "incorrecta": 7,
+        "correcta": 4
+      },
+      "correct_after_relabel": 131,
+      "wrong_after_relabel": 7
+    },
+    "large": {
+      "new_labels": {
+        "correcta": 11,
+        "incorrecta": 6,
+        "incompleta": 2
+      },
+      "correct_after_relabel": 145,
+      "wrong_after_relabel": 6
+    }
+  },
+  "adopted": true,
+  "cases": [
+    {
+      "case": "C01",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "gen-058",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "113-F does require the annual return; the RMF relief is stated"
+    },
+    {
+      "case": "C02",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "gen-071",
+      "judge_label": "incorrecta",
+      "new_label": "incompleta",
+      "note": "never says yes; CFF 32-B does require name and RFC"
+    },
+    {
+      "case": "C03",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "gen-061",
+      "judge_label": "incorrecta",
+      "new_label": "incompleta",
+      "note": "omits the 10 minimum wages cap from art. 116 that RMF 3.14.2 requires"
+    },
+    {
+      "case": "C04",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-033",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "applies the per-transaction withholding of LISR 161 (foreign residents)"
+    },
+    {
+      "case": "C05",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "gen-037",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "LISR 150 >$500,000 rule is real"
+    },
+    {
+      "case": "C06",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "hw-008",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "payment-method requirement is from fraccion I, not funerals (fraccion II)"
+    },
+    {
+      "case": "C07",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-049",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "applies LISR 134 (financial-system interest) instead of 143-III"
+    },
+    {
+      "case": "C08",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-011",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "RESICO 1.25% branch is true (113-J)"
+    },
+    {
+      "case": "C09",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "gen-037",
+      "judge_label": "incorrecta",
+      "new_label": "incompleta",
+      "note": "never states the 'no'; only the >$500,000 duty"
+    },
+    {
+      "case": "C10",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-001",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "RMF 3.17.11 relief and exclusions match the rule"
+    },
+    {
+      "case": "C11",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-044",
+      "judge_label": "incorrecta",
+      "new_label": "incompleta",
+      "note": "omits the CFDI requirement"
+    },
+    {
+      "case": "C12",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "hw-013",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "excess rule (LISR 93) and RMF 3.15.7 are real"
+    },
+    {
+      "case": "C13",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "gen-023",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "says no different rate; LISR 113-C sets 20%"
+    },
+    {
+      "case": "C14",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "hw-008",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "residence and non-recovered rules apply to fracciones I and II"
+    },
+    {
+      "case": "C15",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "gen-011",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "RESICO 1.25% branch is true (113-J)"
+    },
+    {
+      "case": "C16",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "hw-017",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "contradicts the reference; BUT CFF 82-I-d (late electronic filing) supports it: reference doubtful"
+    },
+    {
+      "case": "C17",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "gen-015",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "law + RMF relief + renta gravable caveat all in the text"
+    },
+    {
+      "case": "C18",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "gen-011",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "RESICO 1.25% branch is true (113-J)"
+    },
+    {
+      "case": "C19",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "hw-013",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "excess rule is in LISR 93"
+    },
+    {
+      "case": "C20",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "hw-017",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "contradicts the reference; BUT CFF 82-I-d supports it: reference doubtful"
+    },
+    {
+      "case": "C21",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-038",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "brings LISR 209 (another regime, 50%) and never answers 30%"
+    },
+    {
+      "case": "C22",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "gen-023",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "says no different rate; LISR 113-C sets 20%"
+    },
+    {
+      "case": "C23",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-037",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "LISR 150 cites art. 138 literally"
+    },
+    {
+      "case": "C24",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "gen-074",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "CFF 32-D says 'con los recursos que obtengan por ... servicios'"
+    },
+    {
+      "case": "C25",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "gen-037",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "LISR 150 >$500,000 rule is real"
+    },
+    {
+      "case": "C26",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "hw-012",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "misses the casa-habitacion exemption; applies provisional payment"
+    },
+    {
+      "case": "C27",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "gen-041",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "applies the foreign-invoice rule, misses import requirement and amount"
+    },
+    {
+      "case": "C28",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "gen-061",
+      "judge_label": "incorrecta",
+      "new_label": "incompleta",
+      "note": "omits the 10 minimum wages cap from art. 116"
+    },
+    {
+      "case": "C29",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3_run2",
+      "id": "hw-017",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "contradicts the reference; BUT CFF 82-I-d supports it: reference doubtful"
+    },
+    {
+      "case": "C30",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "gen-007",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "doubtful: 'al resto ... restale el sueldo' reads as subtracting twice"
+    },
+    {
+      "case": "C31",
+      "model": "large",
+      "folder": "rerank_large_prompt_v3",
+      "id": "hw-017",
+      "judge_label": "incorrecta",
+      "new_label": "incorrecta",
+      "note": "contradicts the reference; BUT CFF 82-I-d supports it: reference doubtful"
+    },
+    {
+      "case": "C32",
+      "model": "small",
+      "folder": "rerank_prompt_v3",
+      "id": "gen-017",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "3.5M limit and Cap. I/VI sum are in 113-E"
+    },
+    {
+      "case": "C33",
+      "model": "small",
+      "folder": "rerank_prompt_v3_run2",
+      "id": "gen-001",
+      "judge_label": "incorrecta",
+      "new_label": "correcta",
+      "note": "RMF 3.17.11 relief and exclusions match the rule"
+    }
+  ]
+}

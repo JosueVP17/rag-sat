@@ -13,14 +13,19 @@ __pycache__/
 data/processed/*
 
 # ...except the index: the API, the Docker image, the deploy and the CI must
-# use exactly the index the eval measured (~16.5 MB, rebuilt rarely).
+# use exactly the index the eval measured (rebuilt rarely). Both are kept:
+# index/ (small, ~16.5 MB) reproduces the baseline; index_large/ (~23 MB) is
+# the adopted one the API serves.
 !data/processed/index/
+!data/processed/index_large/
 
 # Temporary spreadsheets filled by hand. Their content ends up in committed
 # files: the eval-set review in eval/questions/sources/reviewed.jsonl, the
 # human labels of the judge in eval/results/judge/validation_human.json.
 eval/questions/review/*.csv
 eval/results/judge/*.csv
+# Temporary files of eval/relabel_incorrect.py (labels end up in incorrect_relabel.json).
+eval/results/judge/relabel_*
 
 # Personal files: kept locally, not published (Claude instructions and the
 # personal learning log, experiments log, detailed data flow in Spanish).

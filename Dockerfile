@@ -40,7 +40,9 @@ COPY generation/ generation/
 COPY api/ api/
 
 # 3) The prebuilt index: the SAME one the eval measured (no OpenAI call at build).
-COPY data/processed/index/ data/processed/index/
+#    Only the adopted one (search.ADOPTED_EMBEDDING = "large"); the small
+#    baseline index stays in git for the eval, not in the image.
+COPY data/processed/index_large/ data/processed/index_large/
 
 # Put the .venv created by uv first in PATH, so "uvicorn" is its uvicorn.
 ENV PATH="/app/.venv/bin:$PATH"

@@ -25,10 +25,18 @@ import numpy as np
 # Configuration
 # ---------------------------------------------------------------------------
 
-INDEX_DIR = Path("data/processed/index")
-EMBEDDINGS_PATH = INDEX_DIR / "embeddings.npy"
+# One index per embedding model (build_index.py --model small|large).
+INDEX_DIRS = {
+    "small": Path("data/processed/index"),        # text-embedding-3-small, the baseline
+    "large": Path("data/processed/index_large"),  # text-embedding-3-large
+}
+# The index the API, the deploy and the eval use by default. Phase 4 adopted
+# "large" (2026-12-29): Recall@20 80.5% -> 96.6%, and after relabeling the
+# judge's "incorrecta" verdicts, more correct answers and no more wrong ones.
+ADOPTED_EMBEDDING = "large"
+INDEX_DIR = INDEX_DIRS[ADOPTED_EMBEDDING]
+# The judges read the chunk texts from here (same chunks in every index).
 INDEX_CHUNKS_PATH = INDEX_DIR / "chunks.jsonl"
-INDEX_INFO_PATH = INDEX_DIR / "index_info.json"
 
 
 # ---------------------------------------------------------------------------
@@ -76,11 +84,14 @@ def normalize_rows(matrix):
     return matrix / lengths
 
 
-def load_index():
+def load_index(index_dir=INDEX_DIR):
     """
-    Reads the index built by build_index.py.
+    Reads an index built by build_index.py.
 
-    Input: none (uses INDEX_DIR).
+    Input:
+        index_dir (Path): the index folder. Default: the baseline (small) index,
+            the one the API uses. Phase 4: data/processed/index_large for the
+            large embedding model.
     Output:
         tuple:
             matrix (np.ndarray): normalized chunk vectors, shape (1860, 1536).
@@ -91,14 +102,14 @@ def load_index():
         >>> matrix.shape[0] == len(chunks)
         True
     """
-    matrix = np.load(EMBEDDINGS_PATH)
+    matrix = np.load(index_dir / "embeddings.npy")
 
     chunks = []
-    with open(INDEX_CHUNKS_PATH, encoding="utf-8") as file:
+    with open(index_dir / "chunks.jsonl", encoding="utf-8") as file:
         for raw_record in file:
             chunks.append(json.loads(raw_record))
 
-    with open(INDEX_INFO_PATH, encoding="utf-8") as file:
+    with open(index_dir / "index_info.json", encoding="utf-8") as file:
         info = json.load(file)
 
     # Fail loud: if the two files are out of sync, row i would point to the

@@ -14,7 +14,7 @@ __pycache__/
 .git/
 
 # Not needed to answer questions: source PDFs, ingestion scripts, eval and docs.
-# Only data/processed/index/ is used at run time.
+# Only data/processed/index_large/ (the adopted index) is used at run time.
 data/*.pdf
 ingestion/
 eval/

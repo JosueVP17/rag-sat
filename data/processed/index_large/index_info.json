@@ -1,0 +1,10 @@
+{
+  "model_requested": "text-embedding-3-large",
+  "model_used": "text-embedding-3-large",
+  "number_of_chunks": 1860,
+  "dimensions": 3072,
+  "total_tokens": 1055321,
+  "cost_usd": 0.1372,
+  "embedded_text": "chunk text only (no headings)",
+  "created": "2026-12-29"
+}
