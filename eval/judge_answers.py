@@ -23,15 +23,15 @@ Metrics (the Phase 3 list):
     Latencia:             median and p95 of retrieval + generation, in seconds.
     Costo:                generation + judge, total and per question.
 
-Input (--answers): the answers file to grade, e.g. eval/results/answers_rerank_v2.jsonl.
-Output: eval/results/graded_<answers file name>.json (config + metrics + every
-verdict), e.g. graded_answers_rerank_v2.json. The script refuses to overwrite
-it: delete it on purpose to grade again.
-(The first gradings kept their first names: generation_baseline.json for
-generated_answers.jsonl and generation_rerank.json for generated_answers_rerank.jsonl.)
+Input (--answers): the answers file to grade,
+    e.g. eval/results/generation/rerank_prompt_v3/answers.jsonl.
+Output: graded.json in the SAME folder as the answers file (config + metrics +
+every verdict), e.g. eval/results/generation/rerank_prompt_v3/graded.json.
+One folder per configuration keeps its answers and their grades together.
+The script refuses to overwrite it: delete it on purpose to grade again.
 
 Usage (from the project root, after generation/generate_answers.py):
-    uv run python eval/judge_answers.py --answers eval/results/answers_rerank_v2.jsonl
+    uv run python eval/judge_answers.py --answers eval/results/generation/rerank_prompt_v3/answers.jsonl
 """
 
 import argparse
@@ -56,16 +56,14 @@ from search import INDEX_CHUNKS_PATH, source_label  # noqa: E402
 # Configuration
 # ---------------------------------------------------------------------------
 
-RESULTS_DIR = Path("eval/results")
-
 # v1: the judge only saw the reference answer and returned a label. Agreed
 #     with 14 of 20 hand checks: it called omissions "incorrecta" and punished
-#     true details the reference (a summary) left out. -> generation_judge_v1.json
+#     true details the reference (a summary) left out. -> judge/v1.json
 # v2: + the legal text of the expected sources. 13/20: its reason said one
-#     thing and its label another. -> generation_judge_v2.json
+#     thing and its label another. -> judge/v2.json
 # v3: the judge only lists false claims and omissions; a fixed rule in code
 #     gives the label. 14/20: consistent labels, but it took "omissions" from
-#     the legal text and wrote ["Ninguna"] instead of []. -> generation_judge_v3.json
+#     the legal text and wrote ["Ninguna"] instead of []. -> judge/v3.json
 # v4: the judge REASONS FIRST (answers two questions in order) and only then
 #     writes the label, so the label is conditioned on the reasoning.
 JUDGE_VERSION = "v4"
@@ -126,11 +124,11 @@ def load_answers(path):
     Reads the generated answers.
 
     Input:
-        path (Path): e.g. Path("eval/results/generated_answers.jsonl").
+        path (Path): e.g. Path("eval/results/generation/rerank_prompt_v3/answers.jsonl").
     Output:
         list[dict]: one record per question, as generate_answers.py saved it.
     Example:
-        >>> len(load_answers(Path("eval/results/generated_answers.jsonl")))
+        >>> len(load_answers(Path("eval/results/generation/rerank_prompt_v3/answers.jsonl")))
         102
     """
     records = []
@@ -382,14 +380,15 @@ def main():
     Grades every answer, prints the metrics and saves everything.
 
     Input: none (uses the configuration above).
-    Output: none (writes graded_<answers file name>.json).
+    Output: none (writes graded.json next to the answers file).
     """
     # argparse reads options from the command line: --answers <file>.
     parser = argparse.ArgumentParser(description="Grade the generated answers.")
-    parser.add_argument("--answers", required=True, help="e.g. eval/results/answers_rerank_v2.jsonl")
+    parser.add_argument("--answers", required=True, help="e.g. eval/results/generation/rerank_prompt_v3/answers.jsonl")
     answers_path = Path(parser.parse_args().answers)
-    # .stem = the file name without its extension ("answers_rerank_v2").
-    output_path = RESULTS_DIR / f"graded_{answers_path.stem}.json"
+    # .parent = the folder of the answers file: answers and grades of one
+    # configuration live together (e.g. generation/rerank_prompt_v3/).
+    output_path = answers_path.parent / "graded.json"
 
     if output_path.exists():
         raise FileExistsError(f"{output_path} already exists. Delete it on purpose to grade again.")

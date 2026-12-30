@@ -2,19 +2,19 @@
 validate_judge_human.py — checks the correctness judge (v4) against HUMAN labels.
 
 Why: every "respuesta correcta" number (73.6% with rerank + prompt v3) comes
-from an LLM judge. The first validation (judge_validation.json) used labels
+from an LLM judge. The first validation (judge/validation_claude.json) used labels
 made by Claude, on the same 20 cases the judge v4 was designed with, so its
 16/20 agreement is optimistic. This script repeats it properly:
-    - NEW cases: the 20 question ids of judge_validation.json are excluded.
+    - NEW cases: the 20 question ids of judge/validation_claude.json are excluded.
     - RANDOM with a fixed seed: representative and reproducible.
     - BLIND: the CSV does not show the judge's label (no anchoring).
     - HUMAN: the project owner labels them.
 
 Two steps:
-    export:  graded_answers_rerank_v3.json -> eval/review/human_labels.csv
+    export:  generation/rerank_prompt_v3/graded.json -> eval/results/judge/human_labels.csv
              (20 answered questions, with an empty "human_label" column).
     compare: the filled CSV + the judge's verdicts -> agreement, confusion
-             table, disagreements -> eval/results/judge_validation_human.json
+             table, disagreements -> eval/results/judge/validation_human.json
 
 Labels (the same definitions the judge v4 uses):
     incorrecta: the answer STATES something false (contradicts the reference,
@@ -42,10 +42,10 @@ from pathlib import Path
 # Configuration
 # ---------------------------------------------------------------------------
 
-GRADED_PATH = Path("eval/results/graded_answers_rerank_v3.json")  # the adopted system
-PREVIOUS_VALIDATION_PATH = Path("eval/results/judge_validation.json")
-CSV_PATH = Path("eval/review/human_labels.csv")  # temporary (ignored by git)
-OUTPUT_PATH = Path("eval/results/judge_validation_human.json")
+GRADED_PATH = Path("eval/results/generation/rerank_prompt_v3/graded.json")  # the adopted system
+PREVIOUS_VALIDATION_PATH = Path("eval/results/judge/validation_claude.json")
+CSV_PATH = Path("eval/results/judge/human_labels.csv")  # temporary (ignored by git)
+OUTPUT_PATH = Path("eval/results/judge/validation_human.json")
 
 SAMPLE_SIZE = 20
 SEED = 42
@@ -87,7 +87,7 @@ def previous_validation_ids(path):
     The question ids already used to design and validate the judge.
 
     Input:
-        path (Path): judge_validation.json.
+        path (Path): judge/validation_claude.json.
     Output:
         set[str]: e.g. {"gen-003", "hw-005", ...} (20 ids).
     Example:

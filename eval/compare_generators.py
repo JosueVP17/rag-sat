@@ -25,7 +25,7 @@ from question_generator import generate_question, source_label, word_overlap
 # ---------------------------------------------------------------------------
 
 CHUNKS_PATH = Path("data/processed/chunks_laws.jsonl")
-OUTPUT_PATH = Path("eval/results/generator_comparison.json")
+OUTPUT_PATH = Path("eval/results/question_generator.json")
 
 MODELS = ["gpt-5.4-mini-2026-03-17", "gpt-6-luna"]
 

@@ -2,7 +2,7 @@
   "config": {
     "method": "rerank",
     "prompt_version": "v3",
-    "answers_file": "eval\\results\\answers_rerank_v3.jsonl",
+    "answers_file": "eval/results/generation/rerank_prompt_v3/answers.jsonl",
     "generator_model": "gpt-6-luna",
     "judge_model": "gpt-5.4-mini-2026-03-17",
     "judge_version": "v4",

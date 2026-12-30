@@ -16,9 +16,11 @@ data/processed/*
 # use exactly the index the eval measured (~16.5 MB, rebuilt rarely).
 !data/processed/index/
 
-# Temporary review spreadsheet (export -> edit -> import). Its decisions end
-# up in eval/reviewed_questions.jsonl, which IS committed.
-eval/review/*.csv
+# Temporary spreadsheets filled by hand. Their content ends up in committed
+# files: the eval-set review in eval/questions/sources/reviewed.jsonl, the
+# human labels of the judge in eval/results/judge/validation_human.json.
+eval/questions/review/*.csv
+eval/results/judge/*.csv
 
 # Personal files: kept locally, not published (Claude instructions and the
 # personal learning log, experiments log, detailed data flow in Spanish).

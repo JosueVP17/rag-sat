@@ -18,15 +18,16 @@ cited chunks, and returns per sentence (reasoning first, then the verdict):
 Metrics:
     Oraciones respaldadas: "respaldada" / ("respaldada" + "no_respaldada").
     Respuestas 100% fieles: answered questions with no "no_respaldada" sentence.
-    Diagnostic: if graded_<answers>.json (correctness judge) exists, the answers
+    Diagnostic: if graded.json (correctness judge) exists next to the answers, the answers
     graded "incorrecta" that are 100% faithful. Those are likely errors of the
     correctness judge (it punishes true details the reference leaves out).
 
 Input (--answers): an answers file with "sentences" (prompt v2 or later).
-Output: eval/results/faithfulness_<answers file name>.json. Refuses to overwrite.
+Output: faithfulness.json in the SAME folder as the answers file,
+    e.g. eval/results/generation/rerank_prompt_v3/faithfulness.json. Refuses to overwrite.
 
 Usage (from the project root, after generation/generate_answers.py):
-    uv run python eval/judge_faithfulness.py --answers eval/results/answers_rerank_v2.jsonl
+    uv run python eval/judge_faithfulness.py --answers eval/results/generation/rerank_prompt_v3/answers.jsonl
 """
 
 import argparse
@@ -49,8 +50,6 @@ from search import INDEX_CHUNKS_PATH  # noqa: E402
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-
-RESULTS_DIR = Path("eval/results")
 
 # Same judge model as judge_answers.py: different from the generator and dated.
 JUDGE_MODEL = "gpt-5.4-mini-2026-03-17"
@@ -91,11 +90,11 @@ def load_jsonl(path):
     Reads a JSONL file (one JSON object per line).
 
     Input:
-        path (Path): e.g. Path("eval/results/answers_rerank_v2.jsonl").
+        path (Path): e.g. Path("eval/results/generation/rerank_prompt_v3/answers.jsonl").
     Output:
         list[dict]: one dict per line.
     Example:
-        >>> len(load_jsonl(Path("eval/results/answers_rerank_v2.jsonl")))
+        >>> len(load_jsonl(Path("eval/results/generation/rerank_prompt_v3/answers.jsonl")))
         102
     """
     records = []
@@ -271,14 +270,15 @@ def main():
     Checks the faithfulness of every answered question and saves the results.
 
     Input: none (uses --answers).
-    Output: none (writes faithfulness_<answers file name>.json and prints the metrics).
+    Output: none (writes faithfulness.json next to the answers file and prints the metrics).
     """
     # argparse reads options from the command line: --answers <file>.
     parser = argparse.ArgumentParser(description="Check that every sentence is backed by its citations.")
-    parser.add_argument("--answers", required=True, help="e.g. eval/results/answers_rerank_v2.jsonl")
+    parser.add_argument("--answers", required=True, help="e.g. eval/results/generation/rerank_prompt_v3/answers.jsonl")
     answers_path = Path(parser.parse_args().answers)
-    # .stem = the file name without its extension ("answers_rerank_v2").
-    output_path = RESULTS_DIR / f"faithfulness_{answers_path.stem}.json"
+    # .parent = the folder of the answers file: answers, grades and faithfulness
+    # of one configuration live together (e.g. generation/rerank_prompt_v3/).
+    output_path = answers_path.parent / "faithfulness.json"
     if output_path.exists():
         raise FileExistsError(f"{output_path} already exists. Delete it on purpose to check again.")
 
@@ -319,7 +319,7 @@ def main():
     }
 
     # Diagnostic: "incorrecta" (correctness judge) but 100% faithful.
-    graded_path = RESULTS_DIR / f"graded_{answers_path.stem}.json"
+    graded_path = answers_path.parent / "graded.json"
     incorrect_but_faithful = None
     if graded_path.exists():
         with open(graded_path, encoding="utf-8") as file:

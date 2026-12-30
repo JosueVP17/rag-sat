@@ -2,10 +2,10 @@
 build_eval_set.py — Phase 2 (Eval set): join the three question files into
 the final, frozen eval set.
 
-    reviewed_questions.jsonl     (LLM-generated, reviewed)   gen-001...
-    handwritten_questions.jsonl  (written by the user)       hw-001...
-    unanswerable_questions.jsonl (no answer in the corpus)   na-001...
-        └──> eval/eval_set.jsonl
+    eval/questions/sources/reviewed.jsonl     (LLM-generated, reviewed)   gen-001...
+    eval/questions/sources/handwritten.jsonl  (written by the user)       hw-001...
+    eval/questions/sources/unanswerable.jsonl (no answer in the corpus)   na-001...
+        └──> eval/questions/eval_set.jsonl
 
 Before writing, every question is checked (fail loud: if any check fails,
 nothing is written). The output is committed to git: from now on every
@@ -27,11 +27,11 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 INPUT_PATHS = [
-    Path("eval/reviewed_questions.jsonl"),
-    Path("eval/handwritten_questions.jsonl"),
-    Path("eval/unanswerable_questions.jsonl"),
+    Path("eval/questions/sources/reviewed.jsonl"),
+    Path("eval/questions/sources/handwritten.jsonl"),
+    Path("eval/questions/sources/unanswerable.jsonl"),
 ]
-OUTPUT_PATH = Path("eval/eval_set.jsonl")
+OUTPUT_PATH = Path("eval/questions/eval_set.jsonl")
 CHUNK_PATHS = [
     Path("data/processed/chunks_laws.jsonl"),
     Path("data/processed/chunks_rmf.jsonl"),
@@ -58,7 +58,7 @@ def load_jsonl(path):
     Output:
         list[dict]: one dict per line.
     Example:
-        >>> len(load_jsonl(Path("eval/handwritten_questions.jsonl")))
+        >>> len(load_jsonl(Path("eval/questions/sources/handwritten.jsonl")))
         20
     """
     records = []

@@ -17,10 +17,10 @@ Retrieval method (--method), the same options as evaluate_retrieval.py:
     rerank:               Phase 4 (adopted), embedding top-20 reordered by an LLM.
 The reranker's time and cost are counted as part of retrieval.
 
-Output: eval/results/answers_<method>_<PROMPT_VERSION>.jsonl, one line per
-question; e.g. answers_rerank_v2.jsonl. The script refuses to overwrite it.
-(Older prompt-v1 files keep their first names: generated_answers.jsonl and
-generated_answers_rerank.jsonl.)
+Output: eval/results/generation/<method>_prompt_<PROMPT_VERSION>/answers.jsonl,
+one line per question; e.g. generation/rerank_prompt_v3/answers.jsonl. One
+folder per configuration: the judges later write graded.json and
+faithfulness.json next to it. The script refuses to overwrite it.
 
 Usage (from the project root, after build_index.py and build_eval_set.py):
     uv run python generation/generate_answers.py --method rerank
@@ -43,8 +43,8 @@ from search import load_index, source_label
 # Configuration
 # ---------------------------------------------------------------------------
 
-EVAL_SET_PATH = Path("eval/eval_set.jsonl")
-RESULTS_DIR = Path("eval/results")
+EVAL_SET_PATH = Path("eval/questions/eval_set.jsonl")
+GENERATION_RESULTS_DIR = Path("eval/results/generation")
 
 
 # ---------------------------------------------------------------------------
@@ -56,7 +56,7 @@ def load_eval_set(path):
     Reads every question of the eval set (answerable and unanswerable).
 
     Input:
-        path (Path): e.g. Path("eval/eval_set.jsonl").
+        path (Path): e.g. Path("eval/questions/eval_set.jsonl").
     Output:
         list[dict]: the questions, in file order.
     Example:
@@ -75,13 +75,14 @@ def main():
     Answers every eval question and saves the results.
 
     Input: none (uses the configuration above and --method).
-    Output: none (writes answers_<method>_<PROMPT_VERSION>.jsonl and prints a short summary).
+    Output: none (writes <method>_prompt_<PROMPT_VERSION>/answers.jsonl and prints a short summary).
     """
     # argparse reads options from the command line: --method rerank.
     parser = argparse.ArgumentParser(description="Answer every eval question.")
     parser.add_argument("--method", choices=["embeddings", "rerank"], default="embeddings")
     method = parser.parse_args().method
-    output_path = RESULTS_DIR / f"answers_{method}_{PROMPT_VERSION}.jsonl"
+    # One folder per configuration, e.g. eval/results/generation/rerank_prompt_v3/
+    output_path = GENERATION_RESULTS_DIR / f"{method}_prompt_{PROMPT_VERSION}" / "answers.jsonl"
 
     # Same rule as generate_questions.py: never overwrite results by accident.
     if output_path.exists():

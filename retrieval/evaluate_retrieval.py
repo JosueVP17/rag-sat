@@ -24,9 +24,9 @@ Methods (--method):
 All use the SAME eval set, k and metrics, so their numbers compare directly.
 
 Output: one file per method (config + metrics + every question):
-    embeddings -> eval/results/retrieval_baseline.json
-    hybrid     -> eval/results/retrieval_hybrid.json
-    rerank     -> eval/results/retrieval_rerank.json
+    embeddings -> eval/results/retrieval/embeddings.json   (baseline)
+    hybrid     -> eval/results/retrieval/hybrid.json
+    rerank     -> eval/results/retrieval/rerank.json
 
 Usage (from the project root, after build_index.py):
     uv run python retrieval/evaluate_retrieval.py
@@ -52,12 +52,13 @@ from search import embed_questions, load_index, search, source_label
 # Configuration
 # ---------------------------------------------------------------------------
 
-EVAL_SET_PATH = Path("eval/eval_set.jsonl")
+EVAL_SET_PATH = Path("eval/questions/eval_set.jsonl")
 # One output file per method, so running one never overwrites the other.
+RETRIEVAL_RESULTS_DIR = Path("eval/results/retrieval")
 OUTPUT_PATHS = {
-    "embeddings": Path("eval/results/retrieval_baseline.json"),
-    "hybrid": Path("eval/results/retrieval_hybrid.json"),
-    "rerank": Path("eval/results/retrieval_rerank.json"),
+    "embeddings": RETRIEVAL_RESULTS_DIR / "embeddings.json",
+    "hybrid": RETRIEVAL_RESULTS_DIR / "hybrid.json",
+    "rerank": RETRIEVAL_RESULTS_DIR / "rerank.json",
 }
 
 # How each method searches, saved in the results config.

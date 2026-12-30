@@ -4,11 +4,11 @@ review_questions.py — Phase 2 (Eval set): human review of the generated questi
 Two steps, chosen with an argument:
 
     uv run python eval/review_questions.py export
-        generated_questions.jsonl -> review/questions_review.csv
+        questions/sources/generated.jsonl -> questions/review/questions_review.csv
         Open the CSV in Excel and fill in the review columns.
 
     uv run python eval/review_questions.py import
-        review/questions_review.csv -> reviewed_questions.jsonl
+        questions/review/questions_review.csv -> questions/sources/reviewed.jsonl
         Validates every row and keeps only the non-discarded questions.
 
 Review criteria (one decision per question):
@@ -17,7 +17,7 @@ Review criteria (one decision per question):
     3. Is there another valid source to add (column extra_sources)?
     decision = aceptar | corregir | descartar
 
-generated_questions.jsonl is never modified: it stays as the raw LLM output,
+generated.jsonl is never modified: it stays as the raw LLM output,
 so the review can always be compared against it.
 """
 
@@ -32,9 +32,9 @@ from pathlib import Path
 # Configuration
 # ---------------------------------------------------------------------------
 
-GENERATED_PATH = Path("eval/generated_questions.jsonl")
-REVIEW_CSV_PATH = Path("eval/review/questions_review.csv")
-REVIEWED_PATH = Path("eval/reviewed_questions.jsonl")
+GENERATED_PATH = Path("eval/questions/sources/generated.jsonl")
+REVIEW_CSV_PATH = Path("eval/questions/review/questions_review.csv")
+REVIEWED_PATH = Path("eval/questions/sources/reviewed.jsonl")
 CHUNK_PATHS = [
     Path("data/processed/chunks_laws.jsonl"),
     Path("data/processed/chunks_rmf.jsonl"),
@@ -74,7 +74,7 @@ def load_jsonl(path):
     Output:
         list[dict]: one dict per line.
     Example:
-        >>> len(load_jsonl(Path("eval/generated_questions.jsonl")))
+        >>> len(load_jsonl(Path("eval/questions/sources/generated.jsonl")))
         80
     """
     records = []

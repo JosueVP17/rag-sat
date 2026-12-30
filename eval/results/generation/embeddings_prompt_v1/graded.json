@@ -1,9 +1,10 @@
 {
   "config": {
-    "answers_file": "eval\\results\\generated_answers.jsonl",
+    "answers_file": "eval/results/generation/embeddings_prompt_v1/answers.jsonl",
     "generator_model": "gpt-6-luna",
     "judge_model": "gpt-5.4-mini-2026-03-17",
-    "date": "2026-12-21"
+    "judge_version": "v4",
+    "date": "2026-12-22"
   },
   "metrics": {
     "overall": {
@@ -12,8 +13,8 @@
       "unanswerable": 15,
       "verdicts": {
         "correcta": 47,
-        "incompleta": 1,
-        "incorrecta": 12,
+        "incompleta": 3,
+        "incorrecta": 10,
         "abstencion_falsa": 27
       },
       "answer_correct_pct": 54.0,
@@ -27,12 +28,12 @@
       "answered": 51,
       "unanswerable": 0,
       "verdicts": {
-        "correcta": 40,
-        "incompleta": 1,
-        "incorrecta": 10,
+        "correcta": 41,
+        "incompleta": 2,
+        "incorrecta": 8,
         "abstencion_falsa": 16
       },
-      "answer_correct_pct": 59.7,
+      "answer_correct_pct": 61.2,
       "citation_correct_pct": 90.2,
       "citations_outside_context": 0,
       "abstention_correct_pct": null,
@@ -43,12 +44,12 @@
       "answered": 9,
       "unanswerable": 15,
       "verdicts": {
-        "correcta": 7,
-        "incompleta": 0,
+        "correcta": 6,
+        "incompleta": 1,
         "incorrecta": 2,
         "abstencion_falsa": 11
       },
-      "answer_correct_pct": 35.0,
+      "answer_correct_pct": 30.0,
       "citation_correct_pct": 77.8,
       "citations_outside_context": 0,
       "abstention_correct_pct": 93.3,
@@ -61,7 +62,7 @@
     "cost_usd": {
       "generation_total": 0.0362,
       "generation_per_question": 0.000355,
-      "judge_total": 0.0307
+      "judge_total": 0.1141
     }
   },
   "answered_without_source": [
@@ -144,9 +145,9 @@
       "retrieval_seconds": 1.347,
       "generation_seconds": 5.153,
       "latency_seconds": 6.5,
-      "judge_reason": "Indica que si los sueldos exceden de $400,000 sí se debe presentar declaración anual, lo cual coincide con la referencia, y la información adicional no contradice esa regla general.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Repite correctamente que si los ingresos anuales por sueldos exceden de $400,000 debe presentarse la declaración anual. La mención adicional sobre la facilidad de la RMF no contradice la referencia; solo agrega una posible excepción que el texto legal puede respaldar. paso 2: Sí omite un matiz de la referencia: la respuesta de referencia dice simplemente que si se exceden $400,000, se debe presentar declaración anual, mientras que el asistente introduce una facilidad administrativa que podría hacer pensar que no siempre aplica esa regla. Sin embargo, como la referencia manda y no exige más precisión, no cambia la conclusión principal para el usuario.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00054525,
+      "judge_cost_usd": 0.00144975,
       "verdict": "correcta"
     },
     {
@@ -199,7 +200,7 @@
       "retrieval_seconds": 0.564,
       "generation_seconds": 1.189,
       "latency_seconds": 1.753,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -257,9 +258,9 @@
       "retrieval_seconds": 0.194,
       "generation_seconds": 2.775,
       "latency_seconds": 2.969,
-      "judge_reason": "Indica correctamente que debe entregarse a más tardar el 15 de febrero del año siguiente, y la mención adicional del CFDI de nómina no contradice la referencia.",
+      "judge_reasoning": "paso 1: La respuesta del asistente no afirma nada falso respecto de la referencia. Dice que el comprobante debe entregarse a más tardar el 15 de febrero del año siguiente, lo cual coincide con la referencia. También menciona que debe ser por el total de viáticos pagados el año anterior a los que se aplicó el artículo 93, fracción XVII, lo cual está respaldado por el texto legal. La frase sobre que la obligación se cumple si se recibe en tiempo y forma un CFDI de nómina con la información correspondiente no contradice la referencia y es compatible con la idea de constancia/comprobante fiscal. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; incluye el plazo y el tipo de documento requerido.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005115,
+      "judge_cost_usd": 0.00162,
       "verdict": "correcta"
     },
     {
@@ -314,9 +315,9 @@
       "retrieval_seconds": 0.536,
       "generation_seconds": 1.426,
       "latency_seconds": 1.962,
-      "judge_reason": "Responde que no deben retener impuesto si en el mes solo se recibe un salario mínimo, lo cual coincide con la referencia.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: indica que si en el mes únicamente se percibe un salario mínimo general del área geográfica, no se debe retener impuesto. El texto legal también respalda esa afirmación. paso 2: No hay omisiones relevantes frente a la referencia; responde directamente lo necesario para el caso.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00041775,
+      "judge_cost_usd": 0.0012435,
       "verdict": "correcta"
     },
     {
@@ -371,9 +372,9 @@
       "retrieval_seconds": 0.501,
       "generation_seconds": 1.932,
       "latency_seconds": 2.434,
-      "judge_reason": "Indica correctamente que el patrón no debe calcular el impuesto anual cuando los ingresos anuales por salarios exceden de $400,000, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el patrón no debe calcular el impuesto anual si los ingresos anuales por salarios exceden de $400,000, lo cual coincide con la referencia y con el artículo 97. La mención de que es una “excepción a la regla general” también es compatible con el texto legal. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la respuesta central es exactamente que el patrón no hace el cálculo anual en ese caso.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0004665,
+      "judge_cost_usd": 0.0014025,
       "verdict": "correcta"
     },
     {
@@ -428,9 +429,9 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 2.892,
       "latency_seconds": 3.117,
-      "judge_reason": "La respuesta coincide con la referencia: señala que el impuesto retenido puede ser pago definitivo si durante el año solo se obtienen ingresos por esos pagos de la cuenta de retiro, sin contradecirlo.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el impuesto retenido puede considerarse pago definitivo si el pago es de los previstos en el artículo 96-Bis y durante el ejercicio solo se obtienen ingresos por esos pagos; eso coincide con la referencia. La mención adicional a que se trata de pagos en una sola exhibición de ciertas subcuentas y que son distintos de los conceptos del artículo 93, fracción IV, también está respaldada por el texto legal. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la respuesta expresa la condición para que proceda el pago definitivo.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00053175,
+      "judge_cost_usd": 0.0014355,
       "verdict": "correcta"
     },
     {
@@ -486,10 +487,10 @@
       "retrieval_seconds": 0.228,
       "generation_seconds": 2.483,
       "latency_seconds": 2.711,
-      "judge_reason": "La respuesta omite la parte exenta de hasta 90 veces el salario mínimo por año de servicio y usa una fórmula distinta para la tasa aplicable al excedente, por lo que no reproduce correctamente el cálculo de la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta del asistente reproduce la mecánica del artículo 95: separar una cantidad igual al último sueldo mensual ordinario, sumarla a los demás ingresos gravados del año, calcular el impuesto sobre esa parte y aplicar a la parte excedente la tasa efectiva obtenida, para luego sumar ambos impuestos. Aunque no menciona la exención inicial de hasta 90 veces el salario mínimo por año de servicio, eso no contradice lo dicho; es un dato adicional de la referencia, no un error. paso 2: Sí omite una parte relevante de la referencia: no explica que primero una parte de la indemnización está exenta hasta por 90 veces el salario mínimo de la zona por cada año de servicio. Esa omisión cambia el cálculo que el usuario debe hacer cuando la indemnización es mayor que su último sueldo mensual, porque antes de aplicar la mecánica fiscal debe identificarse la porción exenta.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0006015,
-      "verdict": "incorrecta"
+      "judge_cost_usd": 0.00506925,
+      "verdict": "incompleta"
     },
     {
       "id": "gen-008",
@@ -543,9 +544,9 @@
       "retrieval_seconds": 0.235,
       "generation_seconds": 1.604,
       "latency_seconds": 1.839,
-      "judge_reason": "Indica que debe considerarse como ingreso el monto total de la deuda perdonada, lo cual coincide con la referencia y no añade una contradicción.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta dice que, tratándose de una deuda relacionada con el negocio y perdonada por una persona distinta de una institución del sistema financiero, debe acumularse el monto total; eso coincide con la referencia y con el texto legal. El añadido de “ingreso acumulable” no cambia el fondo. paso 2: No omite nada que cambie lo que el usuario debe hacer; incluye el monto total de la deuda perdonada, que es exactamente lo pedido por la referencia.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00044625,
+      "judge_cost_usd": 0.0015915,
       "verdict": "correcta"
     },
     {
@@ -600,9 +601,9 @@
       "retrieval_seconds": 0.236,
       "generation_seconds": 1.8,
       "latency_seconds": 2.036,
-      "judge_reason": "La respuesta reproduce que debes considerar tu parte proporcional de la utilidad o pérdida y acreditar esa misma proporción de los pagos provisionales hechos por el representante común, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: indica que se considera la parte proporcional de la utilidad o pérdida fiscal que corresponda y que se puede acreditar esa misma proporción de los pagos provisionales efectuados por el representante común. No contradice la referencia ni aplica una regla ajena. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Solo reformula en términos equivalentes (“representante común”, “utilidad fiscal o pérdida fiscal”, “pagos provisionales”).",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00051,
+      "judge_cost_usd": 0.00107925,
       "verdict": "correcta"
     },
     {
@@ -655,7 +656,7 @@
       "retrieval_seconds": 0.31,
       "generation_seconds": 3.014,
       "latency_seconds": 3.323,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -713,9 +714,9 @@
       "retrieval_seconds": 0.217,
       "generation_seconds": 2.959,
       "latency_seconds": 3.175,
-      "judge_reason": "La primera parte coincide con la referencia, pero añade una regla distinta del 1.25% para otro régimen, que no responde a lo preguntado y puede confundir la retención aplicable.",
+      "judge_reasoning": "paso 1: Sí hay una afirmación falsa o fuera de alcance: el asistente añade \"Si tributas en el régimen del artículo 113-E, la retención aplicable es del 1.25% sobre los pagos sin considerar el IVA, y se toma en cuenta en tu pago mensual.\" Eso no responde a la referencia, que solo habla de servicios profesionales a personas morales con retención del 10% y acreditamiento contra pagos provisionales. Además, introduce un régimen distinto que no corresponde al caso planteado. paso 2: No hace falta evaluar omisiones, porque ya hay una afirmación falsa.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005475,
+      "judge_cost_usd": 0.001569,
       "verdict": "incorrecta"
     },
     {
@@ -770,9 +771,9 @@
       "retrieval_seconds": 0.246,
       "generation_seconds": 1.208,
       "latency_seconds": 1.454,
-      "judge_reason": "Indica el 20% sobre lo recibido, sin descontar gastos, y que se paga dentro de los 15 días siguientes a obtener el ingreso, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma algo falso. Dice 20% sobre los ingresos percibidos, sin deducción alguna, mediante declaración dentro de los 15 días siguientes; eso coincide con la referencia. La frase de que aplica si no obtiene otros ingresos gravados conforme a ese capítulo también es consistente con el supuesto legal. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00053025,
+      "judge_cost_usd": 0.000978,
       "verdict": "correcta"
     },
     {
@@ -825,7 +826,7 @@
       "retrieval_seconds": 0.204,
       "generation_seconds": 2.009,
       "latency_seconds": 2.213,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -884,10 +885,10 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 6.728,
       "latency_seconds": 6.953,
-      "judge_reason": "Dice que en RESICO los pagos mensuales son definitivos y que no debes presentar declaración anual por esos ingresos, lo cual coincide con la referencia; la mención de una posible anual optativa para copropietarios no contradice la respuesta base.",
+      "judge_reasoning": "paso 1: Sí hay algo falso. La respuesta del asistente dice que, por ingresos de RESICO, “normalmente no presentas declaración anual” porque los pagos mensuales son definitivos y te relevan de presentarla. La referencia, sin embargo, señala que en RESICO la declaración anual sí está prevista en ley para abril, aunque la RMF 3.13.7 releva de presentarla únicamente por esos ingresos; la frase del asistente omite ese detalle normativo y además añade una excepción sobre copropietarios que no corresponde al caso planteado por el usuario. paso 2: Sí omite algo de la referencia que cambia lo que el usuario debe hacer: que, aunque la ley ubica la anual en abril, en RESICO persona física queda relevado de presentarla por esos ingresos porque los pagos mensuales son definitivos. También la referencia responde implícitamente a si puede restar lo ya pagado cada mes: sí, los pagos mensuales se pueden disminuir de la anual si ésta se presentara; el asistente no responde de forma directa esa parte general y la sustituye por la excepción de copropietarios.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000594,
-      "verdict": "correcta"
+      "judge_cost_usd": 0.002673,
+      "verdict": "incorrecta"
     },
     {
       "id": "gen-016",
@@ -939,7 +940,7 @@
       "retrieval_seconds": 0.268,
       "generation_seconds": 3.078,
       "latency_seconds": 3.345,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -994,7 +995,7 @@
       "retrieval_seconds": 0.274,
       "generation_seconds": 2.255,
       "latency_seconds": 2.529,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -1049,7 +1050,7 @@
       "retrieval_seconds": 0.212,
       "generation_seconds": 1.89,
       "latency_seconds": 2.102,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -1106,9 +1107,9 @@
       "retrieval_seconds": 0.231,
       "generation_seconds": 1.784,
       "latency_seconds": 2.015,
-      "judge_reason": "Indica que no puedes seguir en RESICO y que pasarías al régimen correspondiente, lo cual coincide con la referencia.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: si dejas de pagar tres mensualidades en el año, aunque no sean seguidas, dejas de tributar en RESICO y pasas al régimen que corresponda. No afirma nada contrario ni aplica una regla distinta. El texto legal también respalda esa consecuencia. paso 2: No omite nada relevante de la referencia; la única diferencia es que el asistente añade que puede ser el régimen que corresponda, lo cual es compatible con la referencia y con la ley. ",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0004365,
+      "judge_cost_usd": 0.0011145,
       "verdict": "correcta"
     },
     {
@@ -1163,9 +1164,9 @@
       "retrieval_seconds": 0.238,
       "generation_seconds": 3.303,
       "latency_seconds": 3.541,
-      "judge_reason": "Incluye que sí puedes elegir que las retenciones sean pagos definitivos y que debes avisar al SAT dentro de los 30 días siguientes a recibir tu primer ingreso, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que puedes optar por considerar definitivas las retenciones si solo obtuviste esos ingresos y no excediste de $300,000 en el ejercicio inmediato anterior, y que debes avisar al SAT dentro de los 30 días siguientes a tu primer ingreso; eso coincide con la referencia. El dato adicional de que no puedes deducir los gastos también está respaldado por la ley. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer: incluye la posibilidad de elegirlo y el plazo para avisar al SAT.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005415,
+      "judge_cost_usd": 0.00166575,
       "verdict": "correcta"
     },
     {
@@ -1218,7 +1219,7 @@
       "retrieval_seconds": 0.262,
       "generation_seconds": 1.553,
       "latency_seconds": 1.815,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -1275,9 +1276,9 @@
       "retrieval_seconds": 0.27,
       "generation_seconds": 3.012,
       "latency_seconds": 3.282,
-      "judge_reason": "Coincide con la referencia: confirma la tasa del 1% para todos los ingresos, permite acreditar retenciones y señala que el impuesto es definitivo, sin contradecir nada.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta coincide con la referencia: si el total anual de ingresos no excede de $300,000 y recibe una parte directamente de los compradores, puede optar por aplicar la tasa del 1% al total de los ingresos, acreditar las retenciones y el impuesto es definitivo. Paso 2: No omite nada relevante de la referencia que cambie lo que debe hacer el usuario.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005295,
+      "judge_cost_usd": 0.001287,
       "verdict": "correcta"
     },
     {
@@ -1332,9 +1333,9 @@
       "retrieval_seconds": 0.224,
       "generation_seconds": 3.543,
       "latency_seconds": 3.766,
-      "judge_reason": "Indica que puedes deducir el 35% en sustitución de las demás deducciones y además el predial del año o periodo correspondiente, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que al otorgar el uso o goce temporal del departamento se puede optar por deducir el 35% de los ingresos en sustitución de las demás deducciones y además deducir el predial correspondiente al año o al periodo en que se obtuvieron los ingresos; eso coincide con la referencia. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000519,
+      "judge_cost_usd": 0.0014145,
       "verdict": "correcta"
     },
     {
@@ -1389,10 +1390,10 @@
       "retrieval_seconds": 0.194,
       "generation_seconds": 1.475,
       "latency_seconds": 1.669,
-      "judge_reason": "La referencia dice que esos ingresos se consideran de la persona beneficiaria, no de la persona fideicomisaria que los recibe.",
+      "judge_reasoning": "paso 1: No hay nada falso. La respuesta del asistente coincide con la referencia: en un fideicomiso irrevocable sin derecho a readquirir el inmueble, los rendimientos/rentas son ingresos del fideicomisario desde que el fideicomitente pierde ese derecho. El texto legal lo respalda. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Aunque usa el término 'fideicomisario' en vez de 'persona beneficiaria', eso no altera el sentido. ",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00043425,
-      "verdict": "incorrecta"
+      "judge_cost_usd": 0.0011415,
+      "verdict": "correcta"
     },
     {
       "id": "gen-027",
@@ -1444,7 +1445,7 @@
       "retrieval_seconds": 0.272,
       "generation_seconds": 1.695,
       "latency_seconds": 1.967,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -1502,9 +1503,9 @@
       "retrieval_seconds": 0.22,
       "generation_seconds": 2.86,
       "latency_seconds": 3.08,
-      "judge_reason": "La respuesta coincide con la referencia: autoriza pagos provisionales trimestrales cuando solo hay ingresos por renta de inmuebles y el ingreso mensual no supera el límite señalado.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: indica que, si únicamente obtiene ingresos por arrendar el inmueble y el monto mensual no excede el límite, puede hacer pagos provisionales trimestrales. No agrega una regla falsa ni contradice la referencia. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; reproduce la condición esencial y la consecuencia correcta.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000477,
+      "judge_cost_usd": 0.001428,
       "verdict": "correcta"
     },
     {
@@ -1559,9 +1560,9 @@
       "retrieval_seconds": 0.215,
       "generation_seconds": 1.73,
       "latency_seconds": 1.944,
-      "judge_reason": "Indica que los ingresos por renta se declaran y el impuesto se calcula cuando se cobran, no cuando se generan, que coincide con la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta del asistente coincide con la referencia y con el texto legal: para ingresos por arrendamiento, los ingresos en crédito se declaran y el impuesto se calcula hasta el año de calendario en que se cobren, no cuando se generan. paso 2: No omite nada relevante de la referencia; dice esencialmente lo mismo sobre el momento de declarar y pagar el impuesto.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00044475,
+      "judge_cost_usd": 0.0009075,
       "verdict": "correcta"
     },
     {
@@ -1617,10 +1618,10 @@
       "retrieval_seconds": 0.226,
       "generation_seconds": 4.084,
       "latency_seconds": 4.31,
-      "judge_reason": "Introduce un acreditamiento contra el impuesto por ganancias por enajenación que no aparece en la referencia y además omite la exclusión específica de sueldos y de actividades empresariales o profesionales, sustituyéndola por otra clasificación distinta.",
+      "judge_reasoning": "paso 1: Sí hay una afirmación falsa o, al menos, no respaldada por la referencia: el asistente añade que “la parte restante puede acreditarse contra el impuesto correspondiente a ganancias por enajenación de bienes en esos años”. La referencia sí prevé un acreditamiento de la parte no disminuida, pero no lo formula como una “parte restante” general; además, el texto legal es más específico sobre cómo se calcula y contra qué se acredita. Sin embargo, lo dicho sobre dividir la pérdida entre los años, máximo diez, y aplicarla contra otros ingresos salvo sueldos y actividades empresariales/profesionales sí coincide con la referencia. La frase final sobre perder el derecho si no se aplica cuando pudo hacerse también está respaldada por el texto legal, aunque no aparece en la referencia. paso 2: No hay omisiones relevantes frente a la referencia, porque el asistente sí recoge la regla principal que el usuario necesita para aprovechar la pérdida.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0006015,
-      "verdict": "incorrecta"
+      "judge_cost_usd": 0.00177375,
+      "verdict": "correcta"
     },
     {
       "id": "gen-031",
@@ -1674,9 +1675,9 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 1.898,
       "latency_seconds": 2.123,
-      "judge_reason": "Indica que el costo es lo que pagó la persona de quien se heredó y que la fecha es la de adquisición de esa persona, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el costo es el que pagó la persona de quien heredaste la casa y que la fecha es la que le habría correspondido a esa persona; eso coincide con la regla de herencia. La frase adicional de que si esa persona también la adquirió gratuitamente se aplica la misma regla también está respaldada por el texto legal. paso 2: No omite nada relevante de la referencia: menciona tanto el costo como la fecha, y agrega correctamente la excepción de adquisición gratuita previa.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00048525,
+      "judge_cost_usd": 0.00150825,
       "verdict": "correcta"
     },
     {
@@ -1731,9 +1732,9 @@
       "retrieval_seconds": 0.209,
       "generation_seconds": 1.892,
       "latency_seconds": 2.1,
-      "judge_reason": "Indica que sí puede pagarse conforme se recibe el dinero, condicionándolo a garantizar el interés fiscal y señalando que se calcula proporcionalmente a lo cobrado cada año, lo cual coincide con la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el impuesto de la parte no acumulable puede pagarse en los años en que se reciban los ingresos si el plazo es mayor a 18 meses y se garantiza el interés fiscal; eso coincide con la referencia y con el texto legal. También es correcta la idea de calcularlo en proporción a lo efectivamente recibido. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer: menciona la condición de garantizar el interés fiscal y el pago proporcional anual conforme se recibe el dinero.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005385,
+      "judge_cost_usd": 0.00145125,
       "verdict": "correcta"
     },
     {
@@ -1786,7 +1787,7 @@
       "retrieval_seconds": 0.233,
       "generation_seconds": 1.606,
       "latency_seconds": 1.84,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -1844,9 +1845,9 @@
       "retrieval_seconds": 0.227,
       "generation_seconds": 1.662,
       "latency_seconds": 1.889,
-      "judge_reason": "Indica que la diferencia total se considera ingreso y que además se suma al costo del bien, coincidiendo con la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que la diferencia total se considera ingreso por adquisición de bienes y que se incrementa el costo del bien por esa misma diferencia; eso coincide con la referencia y con el artículo 125. El dato adicional de que es conforme al Capítulo V del Título IV también está respaldado por el texto legal. paso 2: No omite nada relevante de la referencia; incluye tanto que la diferencia completa es ingreso como que se suma al costo del bien.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0004305,
+      "judge_cost_usd": 0.00104925,
       "verdict": "correcta"
     },
     {
@@ -1901,9 +1902,9 @@
       "retrieval_seconds": 0.223,
       "generation_seconds": 1.796,
       "latency_seconds": 2.019,
-      "judge_reason": "Indica el plazo correcto para avisar al SAT (a más tardar el día 17 del mes siguiente a la venta) y también menciona la posible excepción de casos en que no sea necesario informar.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: indica que debe avisarse al SAT a más tardar el día 17 del mes siguiente a la venta y que pueden existir casos en que no sea necesario presentar la información. No afirma nada contrario ni aplica una regla distinta. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Aunque no menciona expresamente que el aviso es por medios electrónicos, sí conserva el plazo y la salvedad sobre supuestos en que no sea necesario informar; además, la referencia y el texto legal respaldan esa formulación general.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000525,
+      "judge_cost_usd": 0.00117525,
       "verdict": "correcta"
     },
     {
@@ -1956,7 +1957,7 @@
       "retrieval_seconds": 0.202,
       "generation_seconds": 1.394,
       "latency_seconds": 1.595,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -2013,9 +2014,9 @@
       "retrieval_seconds": 0.25,
       "generation_seconds": 4.291,
       "latency_seconds": 4.541,
-      "judge_reason": "La referencia dice de forma general que esos ingresos no se incluyen en el cálculo anual, mientras que la respuesta del asistente lo restringe al Régimen Simplificado de Confianza y además introduce una obligación de determinar renta gravable que contradice la respuesta directa.",
+      "judge_reasoning": "paso 1: Sí hay algo falso. La referencia dice de forma general que el cálculo anual del artículo 152 no se aplica a los ingresos por los que no se esté obligado al pago del impuesto y por los que ya se pagó impuesto definitivo. El asistente, en cambio, lo limita a ingresos del Régimen Simplificado de Confianza y afirma que esa facilidad no es una regla general para cualquier ingreso exento o con impuesto definitivo. Esa limitación contradice la regla general de la ley y responde sobre un supuesto no pedido. paso 2: No aplica, porque ya hubo una afirmación falsa; además la respuesta de referencia es más amplia y directa que lo dicho por el asistente.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000564,
+      "judge_cost_usd": 0.00148125,
       "verdict": "incorrecta"
     },
     {
@@ -2072,9 +2073,9 @@
       "retrieval_seconds": 0.223,
       "generation_seconds": 4.863,
       "latency_seconds": 5.086,
-      "judge_reason": "Aunque menciona el 30% general, añade una regla del 50% para computadoras que contradice la referencia, que solo indica hasta 30% cada año sin esa excepción.",
+      "judge_reasoning": "paso 1: Sí afirma algo falso respecto a la referencia: dice que, si aplicara el capítulo/artículo 209 y las inversiones del ejercicio no exceden de $3 millones, para computadoras personales de escritorio o portátiles el porcentaje es 50%. Eso no responde a la pregunta y contradice la referencia, que indica 30% anual sin distinguir ese supuesto. El resto de su primera frase (“hasta el 30% anual...”) sí coincide con la referencia. paso 2: No hay omisiones relevantes de la referencia, porque la respuesta ya incluye el porcentaje y la limitación de no rebasar el monto total de la inversión, aunque añade una excepción ajena.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00052575,
+      "judge_cost_usd": 0.00149625,
       "verdict": "incorrecta"
     },
     {
@@ -2130,9 +2131,9 @@
       "retrieval_seconds": 0.308,
       "generation_seconds": 1.423,
       "latency_seconds": 1.731,
-      "judge_reason": "Es compatible con la referencia al decir que no pagas ISR por la herencia, pero omite la condición de que debes declararla en la anual si tus ingresos totales del año, incluidos los exentos, exceden $500,000.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Decir que los bienes recibidos por herencia están exentos del ISR coincide con la fracción XXII del artículo 93. Paso 2: Omite un dato relevante de la referencia: si los ingresos totales del año, incluyendo los exentos, superan $500,000, la herencia debe declararse en la anual. Esa omisión cambia lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00053475,
+      "judge_cost_usd": 0.00451725,
       "verdict": "incompleta"
     },
     {
@@ -2188,9 +2189,9 @@
       "retrieval_seconds": 0.199,
       "generation_seconds": 3.648,
       "latency_seconds": 3.847,
-      "judge_reason": "Indica correctamente que los préstamos y premios que en conjunto superan $600,000 deben informarse en la declaración anual y no contradice la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que si el préstamo y el premio superan juntos $600,000, deben informarse en la declaración anual, lo cual coincide con la referencia y con el artículo 90/LRMF. La frase sobre que si hubo otros ingresos “los fragmentos no establecen aquí” no contradice la referencia; solo limita lo que afirma. paso 2: Omite un matiz de la referencia/RMF: que la obligación aplica para préstamos, donativos y premios cuando, por separado o en conjunto, excedan $600,000, y que la RMF menciona expresamente el caso de contribuyentes que únicamente hayan obtenido esos ingresos. Sin embargo, esa omisión no cambia la respuesta práctica al caso planteado, porque el usuario pregunta precisamente por un préstamo y un premio que juntos superan $600,000.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0004845,
+      "judge_cost_usd": 0.00232425,
       "verdict": "correcta"
     },
     {
@@ -2243,7 +2244,7 @@
       "retrieval_seconds": 0.298,
       "generation_seconds": 4.297,
       "latency_seconds": 4.595,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -2300,9 +2301,9 @@
       "retrieval_seconds": 0.234,
       "generation_seconds": 2.356,
       "latency_seconds": 2.59,
-      "judge_reason": "Indica que el SAT puede notificar la diferencia y otorga 20 días desde el día siguiente para explicar por escrito y probar el origen del dinero, y también que, si no se aclara, puede considerarlo ingreso gravado y cobrar el impuesto.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el SAT puede iniciar un procedimiento de discrepancia fiscal, notificar el monto de las erogaciones, la información usada y la diferencia, y dar 20 días desde el día siguiente a la notificación para explicar por escrito el origen de los recursos y ofrecer pruebas; eso coincide con la referencia y con el artículo 91. También es correcto que, si no se aclara, las erogaciones no aclaradas se presumen ingresos gravados y se determina el impuesto correspondiente. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; incluye el aviso, el plazo de 20 días y la consecuencia fiscal si no aclara la diferencia.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00062475,
+      "judge_cost_usd": 0.0018045,
       "verdict": "correcta"
     },
     {
@@ -2357,9 +2358,9 @@
       "retrieval_seconds": 0.224,
       "generation_seconds": 1.663,
       "latency_seconds": 1.887,
-      "judge_reason": "Indica que el reembolso de gastos médicos está exento si se concede de manera general conforme a la ley o al contrato de trabajo, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: dice que el reembolso de gastos médicos está exento del ISR cuando se concede de manera general conforme a las leyes o contratos de trabajo. El texto legal respalda expresamente esa exención en el artículo 93, fracción VI. No introduce una regla falsa ni aplica una norma incorrecta. paso 2: No omite nada relevante de la referencia; mantiene la condición de que el reembolso sea general y conforme a la ley o contrato de trabajo, que es precisamente lo que cambia la respuesta del usuario. No falta ningún elemento que altere lo que debe hacer el usuario.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000468,
+      "judge_cost_usd": 0.0044655,
       "verdict": "correcta"
     },
     {
@@ -2412,7 +2413,7 @@
       "retrieval_seconds": 0.191,
       "generation_seconds": 1.152,
       "latency_seconds": 1.343,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -2470,9 +2471,9 @@
       "retrieval_seconds": 0.229,
       "generation_seconds": 1.298,
       "latency_seconds": 1.528,
-      "judge_reason": "Dice que el reintegro del costo del boleto no se considera premio, lo cual coincide con la referencia.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: indica que el reintegro del costo del boleto/billete que permitió participar no se considera premio. No hay afirmación falsa; solo usa una redacción equivalente (“reintegro” por “reembolso”, “billete” por “boleto”). paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00039225,
+      "judge_cost_usd": 0.00090375,
       "verdict": "correcta"
     },
     {
@@ -2527,9 +2528,9 @@
       "retrieval_seconds": 0.246,
       "generation_seconds": 1.715,
       "latency_seconds": 1.96,
-      "judge_reason": "Indica que deben entregarte un comprobante fiscal con el monto del premio y el impuesto retenido/enterado, lo esencial coincide con la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que deben entregar un comprobante fiscal con el monto de la operación y el impuesto retenido que fue enterado, lo cual coincide con la referencia y con el artículo 139 de la LISR. \"Enterado\" al SAT equivale a que fue enterado, así que no hay contradicción. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; solo usa una redacción más breve y no menciona explícitamente que también debe indicarse cuánto fue el premio, pero eso queda cubierto por \"monto de la operación\".",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000438,
+      "judge_cost_usd": 0.00112125,
       "verdict": "correcta"
     },
     {
@@ -2584,9 +2585,9 @@
       "retrieval_seconds": 0.247,
       "generation_seconds": 4.918,
       "latency_seconds": 5.165,
-      "judge_reason": "Indica el 1% como regla general y la excepción de 21% si el impuesto local estatal supera el 6%, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que se descuenta 1% si el impuesto local no existe o no excede 6%, y 21% si excede 6%; eso coincide con la referencia y con el artículo 138. El dato adicional sobre que se calcula sobre el valor del premio sin deducciones y que lo retiene quien paga también está respaldado por la ley. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Incluye las dos tasas y la condición del impuesto local.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00048675,
+      "judge_cost_usd": 0.00129,
       "verdict": "correcta"
     },
     {
@@ -2641,9 +2642,9 @@
       "retrieval_seconds": 0.21,
       "generation_seconds": 1.465,
       "latency_seconds": 1.674,
-      "judge_reason": "La respuesta coincide con la referencia al indicar que se retiene 10% sobre los dividendos y que ese pago es definitivo, sin contradecirla.",
+      "judge_reasoning": "paso 1: No afirma algo falso. La respuesta coincide con la referencia al decir que, si la empresa mexicana distribuye dividendos, debe retener un 10% adicional y ese pago es definitivo. Añadir que aplica a una persona física y a una persona moral residente en México no contradice la referencia; solo precisa el supuesto. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00044925,
+      "judge_cost_usd": 0.00132375,
       "verdict": "correcta"
     },
     {
@@ -2696,7 +2697,7 @@
       "retrieval_seconds": 0.237,
       "generation_seconds": 1.977,
       "latency_seconds": 2.214,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -2753,9 +2754,9 @@
       "retrieval_seconds": 0.189,
       "generation_seconds": 3.023,
       "latency_seconds": 3.212,
-      "judge_reason": "la respuesta omite que una persona moral debe entregar un comprobante con el pago y el impuesto retenido, lo cual es parte esencial de la referencia.",
+      "judge_reasoning": "paso 1: Sí afirma algo falso/inexacto respecto de la referencia: dice que no encontró una obligación expresa de entregar un comprobante, pero la referencia sí establece que la persona moral debe proporcionar un comprobante fiscal en el que conste el monto de la operación y el impuesto retenido. La parte sobre la retención sí coincide con la referencia. paso 2: No hay omisiones adicionales relevantes de la referencia, porque la referencia principal ya fue cubierta: retención por persona moral y entrega de comprobante fiscal. ",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00046575,
+      "judge_cost_usd": 0.001893,
       "verdict": "incorrecta"
     },
     {
@@ -2810,9 +2811,9 @@
       "retrieval_seconds": 0.246,
       "generation_seconds": 2.31,
       "latency_seconds": 2.556,
-      "judge_reason": "Incluye que el notario debe consultar al SAT, incorporar el resultado a la escritura o apéndice y avisar que informará el monto recibido y, en su caso, el ISR retenido, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No hay nada falso. La respuesta del asistente coincide con la referencia y con la RMF: indica que el notario debe consultar al SAT si hubo otra enajenación de casa habitación en los tres años anteriores, que se cumple incorporando el resultado a la escritura o al apéndice, y que debe avisar que informará al SAT el monto de la contraprestación y, en su caso, el ISR retenido. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00056475,
+      "judge_cost_usd": 0.00111825,
       "verdict": "correcta"
     },
     {
@@ -2867,9 +2868,9 @@
       "retrieval_seconds": 0.238,
       "generation_seconds": 2.343,
       "latency_seconds": 2.581,
-      "judge_reason": "Indica correctamente que solo toman como máximo 260 semanas y que equivalen a 5 años, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta del asistente coincide con la referencia: el máximo son 260 semanas, que al dividirse entre 52 equivalen a 5 años. La cita a RMF 3.11.2 también es consistente con el texto legal.\npaso 2: No omite nada relevante de la referencia. La referencia solo pide indicar que toman como máximo 260 semanas y que eso da 5 años, y eso está incluido.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00043875,
+      "judge_cost_usd": 0.00182025,
       "verdict": "correcta"
     },
     {
@@ -2924,9 +2925,9 @@
       "retrieval_seconds": 0.219,
       "generation_seconds": 1.652,
       "latency_seconds": 1.871,
-      "judge_reason": "Indica que debe acudir a una oficina del SAT para presentar sus declaraciones, lo cual coincide con la referencia, y la mención de medios electrónicos no contradice la respuesta correcta.",
+      "judge_reasoning": "paso 1: No hay nada falso. La respuesta del asistente dice que se debe acudir a cualquier ADSC, lo cual coincide con la referencia de acudir a cualquier oficina de atención del SAT; además, el detalle de presentar declaraciones por Internet o en medios electrónicos está respaldado por la RMF para estas zonas rurales sin Internet. paso 2: No omite nada que cambie lo que el usuario debe hacer, porque la referencia solo exige acudir a cualquier oficina de atención del SAT y eso está incluido en la respuesta del asistente.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0004545,
+      "judge_cost_usd": 0.000975,
       "verdict": "correcta"
     },
     {
@@ -2982,9 +2983,9 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 2.868,
       "latency_seconds": 3.093,
-      "judge_reason": "Indica correctamente que el pago mensual se presenta a más tardar el día 17 del mes siguiente y que es definitivo, por lo que no se presenta declaración anual por esos ingresos de RESICO; la mención adicional no contradice la referencia.",
+      "judge_reasoning": "paso 1: Sí hay algo falso. La respuesta del asistente dice que el pago mensual “se considera definitivo y te releva de presentar la declaración anual únicamente por tus ingresos de RESICO”, pero añade que “si aplicas las reglas 3.13.20 o 3.13.21, puedes optar por presentarla”. La referencia indica que precisamente esos contribuyentes pueden optar por presentar su declaración anual; esa parte no es falsa. En cambio, la frase “La regla no te exime de determinar la renta gravable cuando corresponda” sí está respaldada por el texto legal y no es falsa. También la frase sobre el día 17 del mes inmediato posterior es correcta. paso 2: No omite algo que cambie lo que el usuario debe hacer, porque la referencia principal ya quedó cubierta: fecha límite y que el pago es definitivo, sin anual por esos ingresos, salvo la opción para quienes apliquen 3.13.20 o 3.13.21 y la precisión sobre renta gravable.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000582,
+      "judge_cost_usd": 0.00204225,
       "verdict": "correcta"
     },
     {
@@ -3039,9 +3040,9 @@
       "retrieval_seconds": 0.512,
       "generation_seconds": 1.743,
       "latency_seconds": 2.255,
-      "judge_reason": "La respuesta coincide con la referencia: permite acreditar el IVA del gasto si es deducible para ISR, aun cuando no se aplique en pagos mensuales o declaración anual de ISR.",
+      "judge_reasoning": "paso 1: No. La respuesta del asistente coincide con la referencia: dice que sí puede acreditar el IVA si el gasto es deducible para ISR, aunque no pueda aplicarlo en pagos mensuales o en la declaración anual de ISR. Eso está respaldado por la referencia y el texto legal. paso 2: No omite nada que cambie lo que el usuario debe hacer; solo reformula el mismo criterio. ",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00051825,
+      "judge_cost_usd": 0.0010425,
       "verdict": "correcta"
     },
     {
@@ -3097,9 +3098,9 @@
       "retrieval_seconds": 0.268,
       "generation_seconds": 2.218,
       "latency_seconds": 2.485,
-      "judge_reason": "Añade una condición y referencia al ejercicio fiscal 2026 que no aparecen en la referencia, y omite el requisito esencial de que la renta de casa habitación no exceda de diez salarios mínimos al mes.",
+      "judge_reasoning": "paso 1: Sí hay algo falso: la respuesta del asistente agrega que “la autoridad actualizará la obligación con base en tu primera declaración provisional presentada en tiempo y forma del ejercicio fiscal 2026”. Eso no forma parte de la referencia que responde a la pregunta del usuario y además fija un dato temporal específico que no se desprende de la referencia como condición para poder optar hoy por pagos trimestrales. El núcleo de la respuesta (“sí puedes optar por pagos provisionales trimestrales si rentas casa habitación y además recibes sueldos e intereses”) sí coincide con la referencia. paso 2: No aplica porque ya encontré un elemento falso. ",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005535,
+      "judge_cost_usd": 0.0016485,
       "verdict": "incorrecta"
     },
     {
@@ -3152,7 +3153,7 @@
       "retrieval_seconds": 0.233,
       "generation_seconds": 1.529,
       "latency_seconds": 1.762,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -3210,9 +3211,9 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 4.778,
       "latency_seconds": 5.004,
-      "judge_reason": "Explica el recalculo del costo promedio con cada compra, incorpora el ajuste por INPC al vender y no contradice la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que la primera compra fija el costo por acción por sociedad emisora y serie, que con cada compra posterior se recalcula combinando el valor de las nuevas acciones con el costo promedio anterior y dividiendo entre el total, y que al vender se actualiza el costo promedio por INPC; todo eso coincide con la referencia. La mención de “hasta el mes inmediato anterior a la venta” también es consistente con la regla. El dato adicional sobre acciones adquiridas antes del 1 de enero de 2014 y la opción de la regla 3.23.7 está respaldado por el texto legal. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; incluye el recálculo con cada compra y la actualización por INPC al vender.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00052125,
+      "judge_cost_usd": 0.0018135,
       "verdict": "correcta"
     },
     {
@@ -3267,9 +3268,9 @@
       "retrieval_seconds": 0.185,
       "generation_seconds": 2.362,
       "latency_seconds": 2.547,
-      "judge_reason": "Responde que sí puede usarse la UDI en lugar del INPC para calcular los intereses reales deducibles, lo cual coincide con la referencia y no la contradice.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta dice que, si el crédito está contratado en pesos con un integrante del sistema financiero, puede usarse el valor de la UDI en lugar del INPC para calcular los intereses reales deducibles; eso coincide con la referencia y con la RMF citada. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la respuesta contiene la regla aplicable esencial para ese tipo de crédito.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000492,
+      "judge_cost_usd": 0.00117825,
       "verdict": "correcta"
     },
     {
@@ -3324,9 +3325,9 @@
       "retrieval_seconds": 0.174,
       "generation_seconds": 2.224,
       "latency_seconds": 2.398,
-      "judge_reason": "Indica correctamente que no estás obligado a presentarla, aunque puedes hacerlo voluntariamente, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que no estás obligado a presentar la declaración anual del ISR 2025, que puedes presentarla voluntariamente y que aplica porque recibiste solo salarios de un empleador, sin ISR a cargo, con intereses financieros de hasta $20,000 y sin las բացառiones de jubilación/pensión/liquidación/indemnización ni de informar préstamos, donativos o premios. Todo eso coincide con la referencia. paso 2: No omite nada relevante de la referencia que cambie lo que debes hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00045825,
+      "judge_cost_usd": 0.00128475,
       "verdict": "correcta"
     },
     {
@@ -3381,9 +3382,9 @@
       "retrieval_seconds": 0.231,
       "generation_seconds": 1.826,
       "latency_seconds": 2.057,
-      "judge_reason": "Indica que debe revisarse el listado de instituciones autorizadas publicado por el SAT y que se da a conocer a más tardar en marzo de cada año, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice consultar el listado de instituciones autorizadas publicado por el SAT, que se da a conocer anualmente a más tardar en marzo, y verificar que la aseguradora aparezca en él. Eso coincide con la referencia y con la regla citada. La frase sobre que la inclusión en el listado no otorga derechos distintos también está respaldada por el texto legal. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la indicación principal es revisar el listado del SAT antes de contratar o para verificar la autorización, y eso sí lo menciona.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005055,
+      "judge_cost_usd": 0.00141825,
       "verdict": "correcta"
     },
     {
@@ -3440,9 +3441,9 @@
       "retrieval_seconds": 0.197,
       "generation_seconds": 2.161,
       "latency_seconds": 2.358,
-      "judge_reason": "La respuesta coincide con la referencia al indicar que sí debes presentar la declaración anual en el Portal del SAT y no añade nada que la contradiga.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que, si solo hubo ingresos por intereses y los intereses reales excedieron $100,000, debe presentarse la declaración anual por el Portal del SAT, lo cual coincide con la referencia y con la RMF/LISR citadas. Paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la referencia solo añade que se use el programa para declaraciones anuales de personas físicas, y el asistente lo señala de forma equivalente.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00044625,
+      "judge_cost_usd": 0.001392,
       "verdict": "correcta"
     },
     {
@@ -3497,9 +3498,9 @@
       "retrieval_seconds": 0.19,
       "generation_seconds": 3.924,
       "latency_seconds": 4.115,
-      "judge_reason": "Explica correctamente que las aportaciones deducidas y los intereses reales se actualizan desde diciembre del año de origen hasta el mes anterior al retiro, y también contempla la विकल्प de considerar los intereses reales recibidos actualizados en el mismo periodo, sin contradicciones.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que las aportaciones deducidas se actualizan desde diciembre del año en que se hicieron hasta el mes anterior al retiro, y que los intereses reales devengados también se actualizan desde diciembre del año en que se generaron hasta el mes anterior; eso coincide con la referencia. También es correcto que, en lugar de los intereses devengados, pueden considerarse los intereses reales efectivamente percibidos, actualizados desde diciembre del año en que se recibieron hasta el mes anterior al retiro. Paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000636,
+      "judge_cost_usd": 0.0013545,
       "verdict": "correcta"
     },
     {
@@ -3554,9 +3555,9 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 3.669,
       "latency_seconds": 3.894,
-      "judge_reason": "Contradice la referencia al negar que el banco deba anotar el nombre y RFC del primer titular en los formatos cuando la cuenta se usa para actividad empresarial.",
+      "judge_reasoning": "paso 1: Sí afirma algo falso. La referencia dice que, cuando una persona física usa la cuenta para el desarrollo de su actividad empresarial, el banco debe anotar el nombre y RFC del primer titular en los esqueletos para expedición de cheques. El asistente niega esa obligación y además la sustituye por una regla distinta sobre cheques para pago de contribuciones y accesorios, que no responde a la pregunta ni corresponde al supuesto. paso 2: No aplica, porque ya encontró una afirmación falsa; además, no hay una omisión relevante que cambie la respuesta del usuario.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00052425,
+      "judge_cost_usd": 0.00209325,
       "verdict": "incorrecta"
     },
     {
@@ -3611,9 +3612,9 @@
       "retrieval_seconds": 0.204,
       "generation_seconds": 2.062,
       "latency_seconds": 2.267,
-      "judge_reason": "La respuesta coincide con la referencia al indicar que sí puede solicitar el ajuste por el periodo entre la autorización y la disponibilidad del dinero, sin contradecir la regla esencial.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que si durante ese mes se publica un nuevo INPC, puede solicitar la actualización correspondiente, calculada sobre la cantidad cuya devolución se autorizó y conforme al factor del artículo 17-A del CFF. Eso coincide con la referencia y con el texto legal, aunque la referencia usa “total autorizado” y el texto legal habla de “cantidad total cuya devolución se autorizó”. Paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; incluye la posibilidad de solicitar el ajuste, el cálculo sobre el total autorizado y el periodo entre la autorización y la disponibilidad del dinero.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00050175,
+      "judge_cost_usd": 0.00272025,
       "verdict": "correcta"
     },
     {
@@ -3668,9 +3669,9 @@
       "retrieval_seconds": 0.219,
       "generation_seconds": 2.586,
       "latency_seconds": 2.805,
-      "judge_reason": "La respuesta incluye que debes entregar la información de tus proveedores y la relacionada con tu contabilidad que tengas en esos medios, sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: Sí afirma algo falso. Dice que debe entregar la información en “medios procesables que utilizas”, lo cual no contradice la referencia, pero añade que no tiene que proporcionar información sobre sus clientes “conforme a este fragmento”. Eso es correcto en el caso planteado solo porque vende al público en general; sin embargo, la referencia pide específicamente entregar la información sobre proveedores y la relacionada con la contabilidad, así que esa aclaración extra no es falsa. No encuentro una afirmación falsa que contradiga la referencia. paso 2: Sí omite un elemento de la referencia: no menciona de forma expresa que también debe entregar la información sobre sus proveedores y la relacionada con su contabilidad “que tengas en dichos medios”; aunque lo dice en sustancia, no omite el punto relevante para cambiar la conducta. Por tanto, no hay omisión material.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00046875,
+      "judge_cost_usd": 0.0014775,
       "verdict": "correcta"
     },
     {
@@ -3723,7 +3724,7 @@
       "retrieval_seconds": 0.193,
       "generation_seconds": 1.293,
       "latency_seconds": 1.486,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -3780,9 +3781,9 @@
       "retrieval_seconds": 0.239,
       "generation_seconds": 4.77,
       "latency_seconds": 5.009,
-      "judge_reason": "La respuesta introduce una regla y un plazo no mencionados en la referencia y no afirma claramente que sí puedes compensar el saldo a favor contra el ISR a pagar, además de omitir la actualización de cantidades y el posible remanente a devolver.",
+      "judge_reasoning": "paso 1: Sí afirma algo falso o no respaldado por la referencia. La referencia solo dice que, si tienes saldo a favor y adeudo por el mismo ISR, puedes compensarlo, actualizando las cantidades, y si sobra remanente puedes pedir devolución. En cambio, el asistente habla de elegir “compensación” en la declaración anual, de corregir una supuesta elección “devolución” mediante declaración complementaria antes del 31 de julio, y de que “los fragmentos” no detallan otras condiciones. Esas precisiones no aparecen en la referencia y no responden directamente a la pregunta; además, el plazo del 31 de julio no está en la referencia proporcionada. paso 2: No procede evaluar omisión porque ya hay un dato falso/no respaldado.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00056775,
+      "judge_cost_usd": 0.00267825,
       "verdict": "incorrecta"
     },
     {
@@ -3837,9 +3838,9 @@
       "retrieval_seconds": 0.198,
       "generation_seconds": 1.486,
       "latency_seconds": 1.684,
-      "judge_reason": "Indica que se puede pedir una prórroga de cinco días por el buzón tributario, solo una vez, antes de que venza el plazo original, y que se otorga automáticamente; no contradice la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que la prórroga es por una sola ocasión, de cinco días, por buzón tributario, que debe pedirse dentro del plazo original y que se entiende otorgada sin confirmación del SAT; todo eso coincide con la referencia. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer. Solo deja fuera que la prórroga empieza a contarse al día siguiente del vencimiento, pero eso no altera la respuesta práctica ni contradice la referencia.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00055575,
+      "judge_cost_usd": 0.00270375,
       "verdict": "correcta"
     },
     {
@@ -3892,7 +3893,7 @@
       "retrieval_seconds": 0.221,
       "generation_seconds": 1.778,
       "latency_seconds": 1.999,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -3947,7 +3948,7 @@
       "retrieval_seconds": 0.183,
       "generation_seconds": 3.026,
       "latency_seconds": 3.21,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4002,7 +4003,7 @@
       "retrieval_seconds": 0.254,
       "generation_seconds": 1.158,
       "latency_seconds": 1.412,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4059,9 +4060,9 @@
       "retrieval_seconds": 0.247,
       "generation_seconds": 1.799,
       "latency_seconds": 2.045,
-      "judge_reason": "Indica la misma exención hasta 15 días de salario mínimo general si se otorga de forma general y que el excedente paga ISR, sin contradicciones.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que la prima vacacional está exenta hasta el equivalente a 15 días de salario mínimo general si se otorga en forma general, y que el excedente paga ISR; eso coincide con la referencia. El uso de “área geográfica del trabajador” en vez de “zona” es equivalente y el texto legal respalda la exención y el excedente. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000456,
+      "judge_cost_usd": 0.0043275,
       "verdict": "correcta"
     },
     {
@@ -4114,7 +4115,7 @@
       "retrieval_seconds": 0.181,
       "generation_seconds": 3.244,
       "latency_seconds": 3.424,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4171,9 +4172,9 @@
       "retrieval_seconds": 0.249,
       "generation_seconds": 4.893,
       "latency_seconds": 5.143,
-      "judge_reason": "Da un umbral y reglas de ISR distintos a la referencia: habla de un exento anual de $125,900 y de tasas de 15% o 30%, mientras que la referencia exenta la pensión solo hasta 15 veces el salario mínimo diario de la zona y grava solo el excedente.",
+      "judge_reasoning": "paso 1: Sí afirma algo falso. La referencia dice que la pensión IMSS está exenta mientras el monto diario no exceda de 15 veces el salario mínimo general de la zona, y que por el excedente se paga ISR. El asistente cambia esa regla por “los primeros $125,900 del año” y además menciona tasas de 15% o 30% y reglas de retención/declaración que no corresponden a la referencia ni se desprenden de ella. paso 2: No aplica, porque ya hay una afirmación falsa.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.000633,
+      "judge_cost_usd": 0.004419,
       "verdict": "incorrecta"
     },
     {
@@ -4230,10 +4231,10 @@
       "retrieval_seconds": 0.267,
       "generation_seconds": 2.636,
       "latency_seconds": 2.903,
-      "judge_reason": "Indica correctamente que la declaración anual se presenta en abril del año siguiente y no contradice la referencia; solo omite las excepciones, pero la respuesta sigue siendo compatible con lo esencial preguntado.",
+      "judge_reasoning": "paso 1: La respuesta del asistente no afirma nada falso respecto de la referencia. Dice que la declaración anual se presenta en abril del año siguiente, lo cual coincide con la referencia y con el artículo 150. La mención de que no se precisa un día límite dentro de ese mes no contradice la referencia. La referencia también incluye excepciones (ingresos de sueldo e intereses dentro de ciertos límites, y RESICO), y el asistente no las niega ni las contradice; solo añade una acotación sobre la Sección del artículo 113-F que no cambia la regla general. paso 2: Sí omite información de la referencia que cambiaría lo que el usuario debe hacer: no menciona las excepciones de que puede optar por no presentarla si solo tuvo sueldo e intereses que en conjunto no exceden $400,000, con intereses reales de hasta $100,000 y retención aplicada, ni que si está en RESICO la RMF 3.13.7 lo releva de presentarla por esos ingresos.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005355,
-      "verdict": "correcta"
+      "judge_cost_usd": 0.00204375,
+      "verdict": "incompleta"
     },
     {
       "id": "hw-007",
@@ -4288,9 +4289,9 @@
       "retrieval_seconds": 0.224,
       "generation_seconds": 2.624,
       "latency_seconds": 2.848,
-      "judge_reason": "Incluye que solo son deducibles los intereses reales efectivamente pagados por un crédito hipotecario para casa habitación, contratado con el sistema financiero, y respeta el límite de 750,000 UDIS sin contradecir la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. La respuesta coincide con la referencia al decir que sí son deducibles los intereses reales pagados en el año por un crédito hipotecario destinado a casa habitación, contratado con una institución del sistema financiero y sujeto al tope de 750,000 UDIS. La mención a la RMF sobre usar UDI para créditos en moneda nacional no contradice la referencia ni parece aplicar una regla incorrecta, aunque es un detalle adicional. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0006,
+      "judge_cost_usd": 0.0031245,
       "verdict": "correcta"
     },
     {
@@ -4345,9 +4346,9 @@
       "retrieval_seconds": 0.2,
       "generation_seconds": 2.573,
       "latency_seconds": 2.774,
-      "judge_reason": "Indica que los gastos funerarios de la mamá son deducibles hasta el límite del salario mínimo general anual y no contradice la referencia; añade requisitos compatibles aunque no menciona la condición de que ella no haya tenido ingresos iguales o mayores a esa cantidad.",
+      "judge_reasoning": "paso 1: No afirma algo falso. Dice que los gastos funerarios de la mamá son deducibles hasta el límite del salario mínimo general del área geográfica elevado al año, lo cual coincide con la referencia y con la LISR. También menciona que debe haber comprobante fiscal y que el pago fue a una institución o persona residente en México, lo cual es compatible con el texto legal. El detalle de “ascendiente en línea recta” no es falso, porque la norma permite los gastos funerarios para las personas señaladas en la fracción I, que incluye ascendientes. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la referencia solo añade que la mamá no haya tenido ingresos iguales o mayores a ese límite, y el asistente no lo menciona, pero esa condición está implícita en el límite descrito y no altera la respuesta práctica de manera sustancial en este caso.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00056925,
+      "judge_cost_usd": 0.00343125,
       "verdict": "correcta"
     },
     {
@@ -4402,9 +4403,9 @@
       "retrieval_seconds": 0.202,
       "generation_seconds": 2.461,
       "latency_seconds": 2.663,
-      "judge_reason": "Indica el mismo límite que la referencia: el menor entre 5 veces la UMA anual o el 15% de los ingresos totales incluidos los exentos, y no lo contradice.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Reproduce correctamente el límite general de deducciones personales del artículo 151: el menor entre 5 veces la UMA anual y el 15% de los ingresos totales, incluyendo exentos. Además, la aclaración de que no aplica a las aportaciones de retiro de la fracción V está respaldada por la ley. paso 2: No omite nada de la referencia que cambie lo que el usuario debe hacer; la referencia solo enuncia el límite general, y el asistente lo expresa correctamente.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00050925,
+      "judge_cost_usd": 0.00306075,
       "verdict": "correcta"
     },
     {
@@ -4457,7 +4458,7 @@
       "retrieval_seconds": 0.241,
       "generation_seconds": 1.451,
       "latency_seconds": 1.692,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4514,9 +4515,9 @@
       "retrieval_seconds": 0.288,
       "generation_seconds": 4.093,
       "latency_seconds": 4.381,
-      "judge_reason": "Indica correctamente que la devolución debe realizarse dentro de los 40 días siguientes a presentar la solicitud completa con datos bancarios, y no contradice la referencia.",
+      "judge_reasoning": "paso 1: No afirma nada falso. Dice que el plazo es de 40 días desde que la autoridad recibe la solicitud completa, con datos y cuenta bancaria, y que si la autoridad pide información el plazo se suspende mientras el contribuyente la entrega. Eso coincide con la referencia y con el texto legal. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0004725,
+      "judge_cost_usd": 0.002484,
       "verdict": "correcta"
     },
     {
@@ -4569,7 +4570,7 @@
       "retrieval_seconds": 0.206,
       "generation_seconds": 1.991,
       "latency_seconds": 2.197,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4624,7 +4625,7 @@
       "retrieval_seconds": 0.216,
       "generation_seconds": 2.198,
       "latency_seconds": 2.414,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4679,7 +4680,7 @@
       "retrieval_seconds": 0.221,
       "generation_seconds": 1.89,
       "latency_seconds": 2.111,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4734,7 +4735,7 @@
       "retrieval_seconds": 0.269,
       "generation_seconds": 1.414,
       "latency_seconds": 1.682,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4789,7 +4790,7 @@
       "retrieval_seconds": 0.211,
       "generation_seconds": 1.202,
       "latency_seconds": 1.413,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4845,7 +4846,7 @@
       "retrieval_seconds": 0.206,
       "generation_seconds": 2.12,
       "latency_seconds": 2.326,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -4904,9 +4905,9 @@
       "retrieval_seconds": 0.208,
       "generation_seconds": 3.694,
       "latency_seconds": 3.902,
-      "judge_reason": "Contradice la referencia porque afirma que sí puede imponerse la multa, cuando la regla correcta dice que si cumples espontáneamente antes de que la autoridad descubra la omisión o te requiera, no se imponen multas.",
+      "judge_reasoning": "paso 1: Sí hay algo falso. La referencia dice expresamente que no se impondrán multas cuando el cumplimiento sea espontáneo, antes de que la autoridad descubra la omisión o notifique requerimiento/gestión. El asistente afirma lo contrario al decir que “sí, pueden imponerte la multa correspondiente” y que presentarlo antes de que el SAT lo requiera no la elimina. Además, es falso que la regla sobre cumplimiento espontáneo se refiera a que no se formule querella penal: el texto legal habla de multas administrativas. También es falso el dato de que la multa se “reduce al 100%”; eso no está respaldado por la referencia ni por el texto legal citado. paso 2: No aplica, porque ya hubo afirmaciones falsas; además, la referencia no omite nada relevante para cambiar la respuesta.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.0005775,
+      "judge_cost_usd": 0.0014955,
       "verdict": "incorrecta"
     },
     {
@@ -4959,7 +4960,7 @@
       "retrieval_seconds": 0.201,
       "generation_seconds": 1.588,
       "latency_seconds": 1.789,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_falsa"
@@ -5016,9 +5017,9 @@
       "retrieval_seconds": 0.19,
       "generation_seconds": 2.273,
       "latency_seconds": 2.464,
-      "judge_reason": "Indica el plazo de cinco años y el cómputo desde la presentación o fecha en que debió presentarse la declaración, que coincide con la referencia.",
+      "judge_reasoning": "paso 1: No afirma algo falso. Dice que la documentación relacionada con el cumplimiento fiscal se conserva cinco años desde que se presentó o debió presentarse la declaración relacionada, lo cual coincide con la referencia. Que mencione “documentación” en vez de “facturas” no contradice la respuesta correcta, porque la pregunta es sobre facturas y la regla legal aplica a la documentación relacionada; además, no agrega una regla distinta. paso 2: No omite nada relevante de la referencia que cambie lo que el usuario debe hacer; la referencia solo indica cinco años contados desde la fecha de la declaración presentada o debida de presentar.",
       "judge_model_used": "gpt-5.4-mini-2026-03-17",
-      "judge_cost_usd": 0.00045375,
+      "judge_cost_usd": 0.00233775,
       "verdict": "correcta"
     },
     {
@@ -5069,7 +5070,7 @@
       "retrieval_seconds": 0.214,
       "generation_seconds": 1.25,
       "latency_seconds": 1.464,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5122,7 +5123,7 @@
       "retrieval_seconds": 0.351,
       "generation_seconds": 1.383,
       "latency_seconds": 1.733,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5175,7 +5176,7 @@
       "retrieval_seconds": 0.169,
       "generation_seconds": 1.073,
       "latency_seconds": 1.242,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5228,7 +5229,7 @@
       "retrieval_seconds": 0.236,
       "generation_seconds": 1.583,
       "latency_seconds": 1.819,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5281,7 +5282,7 @@
       "retrieval_seconds": 0.28,
       "generation_seconds": 0.979,
       "latency_seconds": 1.259,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5334,7 +5335,7 @@
       "retrieval_seconds": 0.205,
       "generation_seconds": 1.061,
       "latency_seconds": 1.266,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5387,7 +5388,7 @@
       "retrieval_seconds": 0.218,
       "generation_seconds": 0.972,
       "latency_seconds": 1.19,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5440,7 +5441,7 @@
       "retrieval_seconds": 0.181,
       "generation_seconds": 0.829,
       "latency_seconds": 1.01,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5493,7 +5494,7 @@
       "retrieval_seconds": 0.231,
       "generation_seconds": 1.047,
       "latency_seconds": 1.278,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5551,7 +5552,7 @@
       "retrieval_seconds": 0.228,
       "generation_seconds": 2.228,
       "latency_seconds": 2.457,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "respondio_sin_respuesta"
@@ -5606,7 +5607,7 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 1.345,
       "latency_seconds": 1.57,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5661,7 +5662,7 @@
       "retrieval_seconds": 0.225,
       "generation_seconds": 1.106,
       "latency_seconds": 1.331,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5716,7 +5717,7 @@
       "retrieval_seconds": 0.234,
       "generation_seconds": 1.129,
       "latency_seconds": 1.363,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5772,7 +5773,7 @@
       "retrieval_seconds": 0.275,
       "generation_seconds": 1.357,
       "latency_seconds": 1.632,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"
@@ -5827,7 +5828,7 @@
       "retrieval_seconds": 0.241,
       "generation_seconds": 1.671,
       "latency_seconds": 1.912,
-      "judge_reason": null,
+      "judge_reasoning": null,
       "judge_model_used": null,
       "judge_cost_usd": 0.0,
       "verdict": "abstencion_correcta"

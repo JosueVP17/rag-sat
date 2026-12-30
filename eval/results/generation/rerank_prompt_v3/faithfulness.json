@@ -1,6 +1,6 @@
 {
   "config": {
-    "answers_file": "eval\\results\\answers_rerank_v3.jsonl",
+    "answers_file": "eval/results/generation/rerank_prompt_v3/answers.jsonl",
     "judge_model": "gpt-5.4-mini-2026-03-17",
     "date": "2026-12-24"
   },

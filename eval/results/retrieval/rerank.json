@@ -6,7 +6,7 @@
     "embedding_model_used": "text-embedding-3-small",
     "embedded_text": "chunk text only (no headings)",
     "search": "embeddings top-20, reordered listwise by gpt-6-luna",
-    "eval_set": "eval\\eval_set.jsonl",
+    "eval_set": "eval/questions/eval_set.jsonl",
     "date": "2026-12-23"
   },
   "metrics": {

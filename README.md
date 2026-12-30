@@ -111,8 +111,8 @@ Reproduce the evaluation. The index is already in the repo. Output files are nev
 ```bash
 uv run python retrieval/evaluate_retrieval.py --method rerank                       # Recall@5
 uv run python generation/generate_answers.py --method rerank                        # answers to the 102 questions
-uv run python eval/judge_answers.py --answers eval/results/answers_rerank_v3.jsonl  # correctness
-uv run python eval/judge_faithfulness.py --answers eval/results/answers_rerank_v3.jsonl
+uv run python eval/judge_answers.py --answers eval/results/generation/rerank_prompt_v3/answers.jsonl  # correctness
+uv run python eval/judge_faithfulness.py --answers eval/results/generation/rerank_prompt_v3/answers.jsonl
 ```
 
 Rebuild the index from the PDFs:
@@ -131,8 +131,9 @@ uv run python retrieval/build_index.py
 ingestion/    PDF → clean text → chunks per article / rule
 retrieval/    embeddings index, cosine search, hybrid (experiment), LLM reranker
 generation/   pipeline.py (the RAG itself) and generate_answers.py (runs it on the eval set)
-eval/         eval set construction, LLM judges, human validation of the judge
-eval/results/ every run's answers, verdicts and metrics (kept for reproducibility)
+eval/         scripts: eval set construction, LLM judges, human validation of the judge
+eval/questions/  the frozen eval set (eval_set.jsonl), its sources and review notes
+eval/results/    retrieval/, generation/<config>/ (answers, grades, faithfulness), judge/
 api/          FastAPI app + static UI (index.html, app.js)
 data/         source PDFs and the embeddings index
 ```

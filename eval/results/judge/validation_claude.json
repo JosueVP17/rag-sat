@@ -28,7 +28,7 @@
     "v1": {
       "agree": 14,
       "of": 20,
-      "file": "eval/results/generation_judge_v1.json",
+      "file": "eval/results/judge/v1.json",
       "disagreements": {
         "gen-007": "incorrecta",
         "gen-050": "incorrecta",
@@ -41,7 +41,7 @@
     "v2": {
       "agree": 13,
       "of": 20,
-      "file": "eval/results/generation_judge_v2.json",
+      "file": "eval/results/judge/v2.json",
       "disagreements": {
         "gen-037": "correcta",
         "gen-038": "correcta",
@@ -55,7 +55,7 @@
     "v3": {
       "agree": 14,
       "of": 20,
-      "file": "eval/results/generation_judge_v3.json",
+      "file": "eval/results/judge/v3.json",
       "disagreements": {
         "gen-050": "incorrecta",
         "gen-061": "incorrecta",
@@ -68,7 +68,7 @@
     "v4": {
       "agree": 16,
       "of": 20,
-      "file": "eval/results/generation_baseline.json",
+      "file": "eval/results/generation/embeddings_prompt_v1/graded.json",
       "disagreements": {
         "gen-050": "incorrecta",
         "gen-061": "incorrecta",

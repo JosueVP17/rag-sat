@@ -5,7 +5,7 @@
     "embedding_model_used": "text-embedding-3-small",
     "embedded_text": "chunk text only (no headings)",
     "search": "exact (cosine, numpy)",
-    "eval_set": "eval\\eval_set.jsonl",
+    "eval_set": "eval/questions/eval_set.jsonl",
     "date": "2026-12-20"
   },
   "metrics": {

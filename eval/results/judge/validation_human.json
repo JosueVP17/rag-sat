@@ -1,7 +1,7 @@
 {
   "labeled_by": "human (project owner), blind to the judge's label",
   "judge_version": "v4",
-  "answers": "eval\\results\\graded_answers_rerank_v3.json",
+  "answers": "eval/results/generation/rerank_prompt_v3/graded.json",
   "selection": "20 answered answerable questions at random (seed 42), excluding the 20 ids of judge_validation.json",
   "date": "2026-12-29",
   "agreement": {

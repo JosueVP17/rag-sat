@@ -11,7 +11,7 @@ For each topic:
     2. Pick QUOTA different chunks at random (fixed SEED -> always the same).
     3. Ask the LLM for one question + answer per chunk.
 
-Output: eval/generated_questions.jsonl, one question per line. This file is
+Output: eval/questions/sources/generated.jsonl, one question per line. This file is
 the RAW material: the user reviews every question before it enters the
 final eval set.
 
@@ -35,7 +35,7 @@ from question_generator import generate_question, source_label, word_overlap
 
 LAWS_CHUNKS_PATH = Path("data/processed/chunks_laws.jsonl")
 RMF_CHUNKS_PATH = Path("data/processed/chunks_rmf.jsonl")
-OUTPUT_PATH = Path("eval/generated_questions.jsonl")
+OUTPUT_PATH = Path("eval/questions/sources/generated.jsonl")
 
 MODEL = "gpt-6-luna"
 # USD per 1M tokens (input, output). Unverified estimate (no official rate
