@@ -21,7 +21,9 @@ data/processed/*
 eval/review/*.csv
 
 # Personal files: kept locally, not published (Claude instructions and the
-# personal learning log). The technical decisions are in FLUJO_DE_DATOS.md.
+# personal learning log, experiments log, detailed data flow in Spanish).
+# The public summary is README.md.
 CLAUDE.md
 APRENDIZAJES.md
 EXPERIMENTOS.md
+FLUJO_DE_DATOS.md
