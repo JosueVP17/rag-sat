@@ -1,0 +1,36 @@
+# Phase 7 (CI): runs the small retrieval eval on every push to main and every
+# pull request. If it fails, the GitHub check is red and Render does not deploy
+# (Render's Auto-Deploy is set to "After CI Checks Pass").
+name: eval
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: the job only needs to read the code.
+permissions:
+  contents: read
+
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    # A stuck run must not wait forever (normal run: about 2 minutes).
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # The same uv version as the Dockerfile; uv also installs the Python
+      # version written in .python-version.
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+
+      # --frozen: install exactly what uv.lock says (fails if it is outdated).
+      - run: uv sync --frozen
+
+      # The key is a repository secret. GitHub does not pass secrets to pull
+      # requests from forks, so a stranger's PR cannot spend the API budget.
+      - run: uv run python eval/ci_retrieval_check.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

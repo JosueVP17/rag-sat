@@ -62,7 +62,7 @@ Answering a question (online, one function shared by the API and the eval)
            ──> FastAPI (POST /ask) ──> web page with the answer and the cited legal text
 ```
 
-Deployed as a single Docker image (API + static UI) on Render. The OpenAI key enters at run time as an environment variable. A global daily cap protects the API budget, backed by a spending limit set on the OpenAI account.
+Deployed as a single Docker image (API + static UI) on Render, only after the CI check passes (see below). The OpenAI key enters at run time as an environment variable. A global daily cap protects the API budget, backed by a spending limit set on the OpenAI account.
 
 ---
 
@@ -82,6 +82,17 @@ Every experiment, with hypothesis, numbers and decision, plus the full current p
 
 ---
 
+## Continuous integration
+
+Every push to `main` and every pull request runs [`eval/ci_retrieval_check.py`](eval/ci_retrieval_check.py) in GitHub Actions ([workflow](.github/workflows/eval.yml)):
+- The deployed retrieval (large embeddings + LLM reranker) on the 20 hand-written questions.
+- It fails if fewer than **17 of 20** have an expected source in the top 5. Today: 18–19 of 20; one question of slack absorbs the reranker's noise.
+- About $0.03 and 2 minutes per run. The OpenAI key is a repository secret, which GitHub does not pass to pull requests from forks.
+
+Render's auto-deploy is set to **After CI Checks Pass**: a red check means the demo doesn't change.
+
+---
+
 ## Limitations
 
 - **Between 5% and 11% of answers are wrong** (4 to 10 of 87, after and before reviewing the judge). For tax questions that is not production-ready: always check the cited text.
@@ -92,6 +103,7 @@ Every experiment, with hypothesis, numbers and decision, plus the full current p
 - **The judge was validated on 20 cases.** 19/19 correct verdicts means a precision of about 84% or more (rule of three), not 100%. Its "wrong" label is much weaker: only 13 of 33 confirmed, and that review was done by an LLM (Claude), not by a human.
 - **Retrieval ceiling.** In 3 of 87 questions, the right chunk doesn't reach the top 20, and no reranker can fix that.
 - **Latency of 8–15 s, without streaming.** The answer is structured JSON (sentences, citations and an abstention flag), which can't be shown half-written.
+- **CI checks retrieval only.** A worse generation prompt would pass it; prompt changes still go through the full eval (answers + judges) by hand.
 - **Corpus.** Only LISR, CFF and RMF 2026: no SAT guides and no other years.
 
 ---
@@ -141,6 +153,7 @@ eval/         scripts: eval set construction, LLM judges, human validation of th
 eval/questions/  the frozen eval set (eval_set.jsonl), its sources and review notes
 eval/results/    retrieval/, generation/<config>/ (answers, grades, faithfulness), judge/
 api/          FastAPI app + static UI (index.html, app.js)
+.github/      CI workflow: the small retrieval eval on every push
 data/         source PDFs and the embeddings index
 ```
 
