@@ -4,6 +4,12 @@
 
   Only structure and style live here. The logic (call POST /ask, draw the
   answer) is in app.js. Every element the JS touches has an id.
+
+  Visual idea: "official paperwork". The answer is a sheet of paper, citations
+  look like highlighter marks, the legal text is set in a book serif, and the
+  abstention is a violet rubber stamp. The stamp is the ONE bold element; the
+  rest stays quiet. The government's maroon is avoided on purpose: this page
+  must not look like an official SAT site.
 -->
 <html lang="es">
 <head>
@@ -11,90 +17,245 @@
   <!-- Makes the page fit the phone screen instead of a zoomed-out desktop view. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asistente fiscal — personas físicas</title>
+
+  <!-- Two fonts: Atkinson Hyperlegible (made for legibility) for the interface and
+       the answer; Source Serif 4 only for the text of the law, so law and answer
+       never look alike. "preconnect" opens the connection to Google early. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
   <style>
-    body {
-      font-family: system-ui, sans-serif;
-      max-width: 720px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      line-height: 1.5;
-      color: #1f2328;
+    /* Design tokens: every color and font is named once here and reused below. */
+    :root {
+      --paper: #F7F8FA;        /* page background: cool white, like printer paper */
+      --sheet: #FFFFFF;        /* the answer and the law excerpts */
+      --ink: #1B2A4A;          /* main text and the main button: navy ink */
+      --ink-muted: #556070;    /* secondary text */
+      --rule: #D5DBE3;         /* thin borders */
+      --stamp: #5B3FA0;        /* rubber-stamp violet: abstention + keyboard focus */
+      --marker: #FFF2A8;       /* highlighter yellow: citations */
+      --error: #B42318;
+      --font-ui: "Atkinson Hyperlegible", system-ui, sans-serif;
+      --font-law: "Source Serif 4", Georgia, serif;
     }
-    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-    .subtitle { color: #59636e; margin-top: 0; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 1.0625rem;    /* 17 px: comfortable for reading answers */
+      line-height: 1.55;
+    }
+    /* One centered column, left-aligned text, about 70 characters per line. */
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+    .subtitle { color: var(--ink-muted); margin: 0 0 0.75rem; }
+    /* The English block for visitors who don't read Spanish (e.g. recruiters). */
+    .intro-en {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      border-left: 3px solid var(--rule);
+      padding-left: 0.75rem;
+      margin: 0 0 2rem;
+    }
+    .intro-en p { margin: 0 0 0.35rem; }
+    a { color: var(--ink); text-underline-offset: 0.15em; }
+
+    /* Keyboard focus is always visible, in the stamp color. */
+    :focus-visible {
+      outline: 3px solid var(--stamp);
+      outline-offset: 2px;
+    }
+
+    label.question-label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
     textarea {
       width: 100%;
       box-sizing: border-box;  /* the padding counts inside the 100% width */
       font: inherit;
-      padding: 0.6rem;
-      border: 1px solid #d1d9e0;
-      border-radius: 6px;
+      color: var(--ink);
+      background: var(--sheet);
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #B8C1CE;
+      border-radius: 4px;
+      resize: vertical;
     }
+    textarea:focus { border-color: var(--ink); }
+
     button {
-      margin-top: 0.5rem;
-      padding: 0.5rem 1.2rem;
       font: inherit;
-      border: none;
-      border-radius: 6px;
-      background: #1f6feb;
-      color: white;
+      border-radius: 4px;
       cursor: pointer;
     }
-    button:disabled { background: #8c959f; cursor: wait; }
-    #status { color: #59636e; min-height: 1.5rem; }
-    #status.error { color: #cf222e; }
-    #answer p { margin: 0.4rem 0; }
-    /* The abstention ("no lo encontré") looks different from a real answer. */
-    #answer.abstained {
-      background: #fff8c5;
-      border-left: 4px solid #d4a72c;
-      padding: 0.5rem 0.8rem;
+    #ask-button {
+      margin-top: 0.6rem;
+      padding: 0.55rem 1.4rem;
+      border: none;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
     }
-    .citation {
-      display: inline-block;
+    #ask-button:disabled { background: #8C95A3; cursor: wait; }
+
+    #examples { margin: 1.25rem 0 0; }
+    .examples-label { color: var(--ink-muted); font-size: 0.9375rem; margin: 0 0 0.4rem; }
+    /* Example buttons: outlined, so they read as secondary to "Preguntar". */
+    button.example {
+      margin: 0 0.4rem 0.4rem 0;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.9375rem;
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    button.example:hover { background: var(--paper); }
+    button.example:disabled { color: #8C95A3; border-color: #B8C1CE; cursor: wait; }
+
+    #status { color: var(--ink-muted); min-height: 1.5rem; font-size: 0.9375rem; margin: 1.25rem 0 0.5rem; }
+    #status.error { color: var(--error); }
+
+    /* The answer: a sheet of paper. Empty until there is an answer. */
+    #answer:not(:empty) {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 1rem 1.25rem;
+    }
+    #answer p { margin: 0.35rem 0; }
+    #answer.abstained p { color: var(--ink-muted); }
+
+    /* Citation: a highlighter mark over the source label. It is a button:
+       clicking it opens that source's legal text below. */
+    button.citation {
       margin-left: 0.3rem;
-      padding: 0 0.4rem;
-      font-size: 0.8rem;
-      background: #ddf4ff;
-      border-radius: 4px;
-      color: #0969da;
+      padding: 0 0.3rem;
+      border: none;
+      border-radius: 2px;
+      background: var(--marker);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      white-space: nowrap;     /* "LISR 93" never breaks across two lines */
     }
-    details {
-      border: 1px solid #d1d9e0;
+    button.citation:hover { text-decoration: underline; }
+
+    /* The rubber stamp for "it's not in the corpus": the one bold element. */
+    .stamp {
+      display: inline-block;
+      margin: 0.25rem 0 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border: 3px solid var(--stamp);
       border-radius: 6px;
-      padding: 0.4rem 0.8rem;
-      margin: 0.4rem 0;
+      color: var(--stamp);
+      font-size: 1.125rem;
+      font-weight: 700;
+      transform: rotate(-3deg);
+      animation: stamp-down 220ms ease-out;
     }
-    summary { cursor: pointer; font-weight: 600; }
+    /* The stamp lands: starts bigger and transparent, ends at its size. */
+    @keyframes stamp-down {
+      from { transform: rotate(-3deg) scale(1.6); opacity: 0; }
+      to   { transform: rotate(-3deg) scale(1);   opacity: 1; }
+    }
+
+    /* The law excerpts: one collapsible box per cited source. */
+    details {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--ink);
+      border-radius: 2px;
+      padding: 0.5rem 1rem;
+      margin: 0 0 0.6rem;
+    }
+    summary { cursor: pointer; font-weight: 700; }
     /* pre-wrap: keeps the line breaks of the legal text but wraps long lines. */
-    .source-text { white-space: pre-wrap; font-size: 0.85rem; }
-    .disclaimer { margin-top: 2rem; font-size: 0.8rem; color: #59636e; }
+    .source-text {
+      font-family: var(--font-law);
+      font-size: 1rem;
+      line-height: 1.65;       /* serif text gets a bit more line height */
+      white-space: pre-wrap;
+      margin-top: 0.5rem;
+    }
+    /* Shown for a moment after a citation click, so the eye finds the opened source. */
+    details.just-opened { animation: marker-flash 1.2s ease-out; }
+    @keyframes marker-flash {
+      from { background: var(--marker); }
+      to   { background: var(--sheet); }
+    }
+
+    .disclaimer { margin-top: 2.5rem; font-size: 0.875rem; color: var(--ink-muted); }
+
+    /* People who asked their system for less motion get none. */
+    @media (prefers-reduced-motion: reduce) {
+      .stamp, details.just-opened { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Asistente fiscal para personas físicas</h1>
-  <p class="subtitle">Responde con citas a la LISR, el CFF y la Resolución Miscelánea Fiscal 2026.</p>
+  <main>
+    <h1>Asistente fiscal para personas físicas</h1>
+    <p class="subtitle">Responde con citas a la Ley del Impuesto sobre la Renta (LISR), el Código Fiscal de la Federación (CFF) y la Resolución Miscelánea Fiscal 2026 (RMF).</p>
 
-  <form id="ask-form">
-    <!-- maxlength mirrors the API limit (1000) for comfort; the API still validates. -->
-    <textarea id="question" rows="3" maxlength="1000" required
-              placeholder="Ej.: Me dieron 15 días de aguinaldo, ¿cuánto está libre de impuestos?"></textarea>
-    <button id="ask-button" type="submit">Preguntar</button>
-  </form>
+    <!-- The numbers below are copied from the README (Recall@5 with reranker and
+         large embeddings; abstention on the 15 unanswerable questions).
+         If the system changes, update them here too. -->
+    <div class="intro-en" lang="en">
+      <p>A RAG demo over Mexican tax law. It answers in Spanish, cites the exact article,
+         and says "I don't know" when the law doesn't cover the question.</p>
+      <p>Evaluated on 102 questions: for 95.4% of the 87 answerable ones, the source that
+         answers it is among the 5 the model reads, and it declined 14 of the 15 out-of-scope ones.
+         <a href="https://github.com/JosueVP17/rag-sat">Code and full metrics on GitHub</a>.</p>
+    </div>
 
-  <p id="status"></p>
+    <form id="ask-form">
+      <label class="question-label" for="question">Tu pregunta</label>
+      <!-- maxlength mirrors the API limit (1000) for comfort; the API still validates. -->
+      <textarea id="question" rows="3" maxlength="1000" required
+                placeholder="Ej.: ¿La prima vacacional paga impuestos?"></textarea>
+      <button id="ask-button" type="submit">Preguntar</button>
+    </form>
 
-  <section id="answer"></section>
+    <!-- Example questions from the eval set, right in both runs:
+         hw-001 (one citation), hw-007 (two citations), na-013 (outside the corpus → abstains).
+         type="button": a plain button, it never submits a form by itself. -->
+    <div id="examples">
+      <p class="examples-label">O prueba un ejemplo:</p>
+      <button type="button" class="example"
+              data-question="Me dieron 15 días de aguinaldo, ¿cuánto de eso está libre de impuestos?">Aguinaldo libre de ISR</button>
+      <button type="button" class="example"
+              data-question="¿Puedo deducir los intereses de mi crédito hipotecario?">Deducir crédito hipotecario</button>
+      <button type="button" class="example"
+              data-question="¿Cuántos días de aguinaldo me debe dar mi patrón como mínimo?">Fuera de la ley fiscal: aguinaldo mínimo</button>
+    </div>
 
-  <section id="sources-section" hidden>
-    <h2>Fuentes citadas</h2>
-    <div id="sources"></div>
-  </section>
+    <!-- aria-live: screen readers announce the status when it changes. -->
+    <p id="status" aria-live="polite"></p>
 
-  <p class="disclaimer">
-    Herramienta educativa, no es asesoría fiscal. Verifica siempre el texto legal
-    citado o consulta a un contador.
-  </p>
+    <section id="answer"></section>
+
+    <section id="sources-section" hidden>
+      <h2>Texto de la ley citado</h2>
+      <div id="sources"></div>
+    </section>
+
+    <p class="disclaimer">
+      Herramienta educativa, no es asesoría fiscal. Verifica siempre el texto legal
+      citado o consulta a un contador.
+    </p>
+  </main>
 
   <script src="/static/app.js"></script>
 </body>
